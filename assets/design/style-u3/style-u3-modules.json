@@ -1,0 +1,209 @@
+{
+  "schema": "haiwell-style-u3-modules/1.0",
+  "status": "reference_only",
+  "native_acceptance": "unverified",
+  "canvas_px": [
+    1024,
+    600
+  ],
+  "layout_note": "六模块共用 .business-area 内容区；非总览模块时总览专属图层 display:none",
+  "modules": [
+    {
+      "id": "overview",
+      "name": "工艺总览",
+      "zones": [
+        "process-title 工艺标题 + 主线/支路计数",
+        "graph 8 节点拓扑 + 双层管路 + 4 支路标签",
+        "branch-tabs 支路页签 + 时序相段条",
+        "metrics 4 格关键读数"
+      ],
+      "components": [
+        "node（SVG 设备 + 名称 + 位号 + 状态）",
+        "pipe-shadow / pipe-main / pipe-branch",
+        "branch-tab",
+        "metric"
+      ],
+      "states": [
+        "正常",
+        "设备故障 data-fault",
+        "通信中断",
+        "数据陈旧",
+        "支路选中"
+      ],
+      "haiwell_native": [
+        "Shape(底图/设备拆件)",
+        "TxtBlock(标题/位号/读数)",
+        "BitLamp(状态点)",
+        "FunBtn / WinOpBtn(页签/跳转)"
+      ],
+      "deferred": [
+        "折线趋势",
+        "仪表"
+      ]
+    },
+    {
+      "id": "control",
+      "name": "设备控制",
+      "zones": [
+        "左侧 8 行设备清单（序号 / 对象·位号 / 反馈状态）",
+        "右侧详情：设备缩略图 + 数据质量/运行模式/作用对象",
+        "模式选择（自动/手动/模拟命令）+ 命令反馈条 + 强制值区"
+      ],
+      "components": [
+        "ctrl-device-row",
+        "ctrl-detail-panel",
+        "ctrl-mode-row",
+        "ctrl-command-buttons",
+        "ctrl-command-feedback",
+        "ctrl-force-panel"
+      ],
+      "states": [
+        "自动/手动",
+        "命令等待/成功/拒绝/超时",
+        "只读角色",
+        "被动单元仅查看",
+        "强制值解除"
+      ],
+      "haiwell_native": [
+        "BitSw / MutiSw(模式)",
+        "FunBtn(命令)",
+        "TxtBlock(反馈)",
+        "NumShowIput(强制值)",
+        "BitLamp(执行反馈)"
+      ],
+      "deferred": [
+        "命令回执动画",
+        "权限校验"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "水质监测",
+      "zones": [
+        "左上 4×2 通道卡（q01~q08，含来源/单位/质量）",
+        "左下本地采样记录表",
+        "右侧选中通道详情 + 编辑模拟值"
+      ],
+      "components": [
+        "quality-channel",
+        "quality-channel-value",
+        "quality-table",
+        "quality-detail"
+      ],
+      "states": [
+        "模拟有效",
+        "数据陈旧",
+        "只读",
+        "输入范围校验",
+        "选中态 inset 3px 左色条"
+      ],
+      "haiwell_native": [
+        "TxtBlock",
+        "NumShowIput",
+        "BitLamp",
+        "Shape(卡片底)"
+      ],
+      "deferred": [
+        "软键盘",
+        "采样记录滚动浏览"
+      ]
+    },
+    {
+      "id": "trends",
+      "name": "运行趋势",
+      "zones": [
+        "顶部测点下拉 + 15/30/60 分钟窗 + 暂停",
+        "中部曲线区（虚线网格 + 单通道实线）",
+        "底部游标读数 + 前后样本翻页"
+      ],
+      "components": [
+        "trend-chart",
+        "trend-grid",
+        "trend-line",
+        "trend-cursor",
+        "trend-window-button"
+      ],
+      "states": [
+        "模拟有效",
+        "数据缺口",
+        "暂停/继续",
+        "游标选中"
+      ],
+      "haiwell_native": [
+        "TxtBlock(轴标签/读数)",
+        "FunBtn(时间窗)"
+      ],
+      "deferred": [
+        "实时趋势控件（15 类采集类型中无原生趋势，不得用 MoveShape 冒充）"
+      ]
+    },
+    {
+      "id": "alarms",
+      "name": "报警记录",
+      "zones": [
+        "顶部三计数（活动 / 未确认 / 已恢复）",
+        "筛选页签 + 报警表格",
+        "右侧记录详情 + 确认/模拟恢复按钮",
+        "底部说明条"
+      ],
+      "components": [
+        "alarm-counts",
+        "alarm-filter",
+        "alarm-row",
+        "alarm-detail"
+      ],
+      "states": [
+        "活动",
+        "已确认",
+        "已恢复",
+        "事件/已记录",
+        "筛选范围确认"
+      ],
+      "haiwell_native": [
+        "TxtBlock",
+        "FunBtn",
+        "BitLamp",
+        "Shape(边框)"
+      ],
+      "deferred": [
+        "报警浏览原生控件（无采集样本）",
+        "历史滚动"
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "系统设置",
+      "zones": [
+        "左侧显示与采样表单（站名/周期/趋势窗/亮度/角色）",
+        "右侧当前已生效对照表 + 说明 + 恢复默认"
+      ],
+      "components": [
+        "settings-field",
+        "settings-select",
+        "settings-summary",
+        "settings-note"
+      ],
+      "states": [
+        "保存反馈",
+        "恢复默认",
+        "只读角色说明"
+      ],
+      "haiwell_native": [
+        "TxtShowIput / NumShowIput",
+        "MutiSw(下拉)",
+        "FunBtn",
+        "TxtBlock"
+      ],
+      "deferred": [
+        "真实权限认证",
+        "永久存储"
+      ]
+    }
+  ],
+  "shared_chrome": {
+    "header": "水滴 logo（29×36 线稿）+ 主标题 21px/650 + 副标题 12px 字距 .7px + 右侧署名/演示标记/时钟",
+    "statusbar": "通信质量圆点 + 模拟读数时刻 + 右侧自动·处理中·无活动报警",
+    "nav": "六项图标+文字，当前页 --accent-wash 底 + --accent 3px 指示条",
+    "footer": "A/B 底部说明文字，C 状态栏下移到底部"
+  }
+}

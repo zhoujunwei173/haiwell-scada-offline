@@ -1,0 +1,427 @@
+{
+ "schema": "haiwell-pfd-routing-rules/1.0",
+ "updated": "2026-11-23",
+ "title": "工艺流程图（P&ID）布管与设备旁读数 · 强制规则",
+ "scope": "带管路的总览 / 工艺流程页：接管位置、折线走向、介质线宽、穿墙套管、在线加药点、仪表取压点与读数块落位",
+ "applies_when": [
+  "页面里同时有设备件图与工艺管路",
+  "画面要表达流向、支路或测点（工艺总览 / 流程页 / 撬装流程页）"
+ ],
+ "not_for": [
+  "手动页 / 阀门页 / 参数页 / IO 页 / 报警页：没有管路，走各自的配方与样式库",
+  "纯示意图（无 P&ID 依据）：先拿到 P&ID，再按本规则落位"
+ ],
+ "evidence": {
+  "project": "大连理工物料浓缩系统（二段）UF+NF · 海为 A10-G 六页",
+  "source_docs": [
+   "工艺流程图2026-4-28.pdf",
+   "大连理工浓缩项目设备控制系统要求说明 2026-04-28"
+  ],
+  "user_feedback": [
+   "有的管子没连起来",
+   "参考PID图的管路走向",
+   "右侧数据等，改到设备旁，对字进行缩小，然后重新排版整个布局"
+  ],
+  "lesson": "第三版把管路画成一条水平直线贯穿所有设备：看着整齐，实际 17 条路由里 9 条端点不在管口上（断口藏在 9px 管嘴空档里），反洗 / 循环 / 浓排三条支路整条缺失。第四版改成「端口命名 + 折线路由表」，同类问题变成可机检。",
+  "native_acceptance": "unverified"
+ },
+ "tokens": {
+  "canvas": [
+   1024,
+   600
+  ],
+  "content": {
+   "l": 137,
+   "r": 1006,
+   "w": 869
+  },
+  "lane": {
+   "note": "泳道 = 工艺段（UF 段 / NF 段）。设备纵向以 cy 居中、横向等距，水平支管才可能同高",
+   "UF": {
+    "panel": [
+     137,
+     93,
+     1006,
+     277
+    ],
+    "cy": 188,
+    "x0": 145,
+    "x1": 982,
+    "label_rows": [
+     252,
+     261,
+     270
+    ]
+   },
+   "NF": {
+    "panel": [
+     137,
+     281,
+     1006,
+     451
+    ],
+    "cy": 363,
+    "x0": 145,
+    "x1": 982,
+    "label_rows": [
+     423,
+     432,
+     441
+    ]
+   }
+  },
+  "pipe": {
+   "width": {
+    "main": 3.8,
+    "branch": 3.2,
+    "concentrate": 3.0
+   },
+   "medium_class": {
+    "uf": "main",
+    "nf": "main",
+    "branch": "branch",
+    "concentrate": "concentrate"
+   },
+   "color": {
+    "uf": "#609EC4",
+    "nf": "#4E90BC",
+    "branch": "#78B0D0",
+    "concentrate": "#B68658"
+   },
+   "casing_extra": 1.9,
+   "casing_color": "#869CB4",
+   "highlight_width": 0.7,
+   "highlight_rule": "只给水平段画左上高光，竖段不画（否则转角出现十字亮线）"
+  },
+  "chevron": {
+   "step": 40,
+   "size": 2.4,
+   "gap": 14,
+   "min_run": 36,
+   "horizontal_only": true
+  },
+  "sleeve": {
+   "w": 6.8,
+   "h": 13.2,
+   "radius": 1.4,
+   "note": "穿墙套管压在泳道面板边界，读作「接往画面外 / 接往下一段」"
+  },
+  "port": {
+   "note": "件图接管与画布坐标必须由同一个 frac 决定：port(pid, side, frac)",
+   "gutter": 9,
+   "nozzle_out": 1.2,
+   "flange": [
+    6.4,
+    11.4
+   ],
+   "size_h": 4.8,
+   "size_v": 4.6,
+   "v_extent": [
+    -2.0,
+    11.0
+   ],
+   "v_flange": [
+    9.0,
+    13.4
+   ],
+   "sides": [
+    "l",
+    "r",
+    "t",
+    "b"
+   ]
+  },
+  "readout": {
+   "num": 48,
+   "tag_pt": 6,
+   "value_pt": 14,
+   "unit_pt": 6,
+   "bar_w": 2.2,
+   "bar_h": 34,
+   "lead_w": 1.8,
+   "face_fill": "#FAFDFF",
+   "gap_up": 3,
+   "gap_down": 15,
+   "near_px": 60,
+   "offset": {
+    "up": {
+     "num": [
+      -24,
+      -51,
+      24,
+      -3
+     ],
+     "head": [
+      -26,
+      -49,
+      26,
+      -38
+     ],
+     "unit": [
+      -26,
+      -14,
+      26,
+      -3
+     ],
+     "bar": [
+      -28.6,
+      -49,
+      -26.4,
+      -15
+     ],
+     "lead": [
+      -0.9,
+      -2,
+      0.9,
+      4
+     ],
+     "dot": [
+      -3.4,
+      -0.6,
+      3.4,
+      6.2
+     ]
+    },
+    "down": {
+     "num": [
+      -24,
+      15,
+      24,
+      63
+     ],
+     "head": [
+      -26,
+      2,
+      26,
+      13
+     ],
+     "unit": [
+      -26,
+      65,
+      26,
+      75
+     ],
+     "bar": [
+      -28.6,
+      2,
+      -26.4,
+      75
+     ],
+     "lead": [
+      -0.9,
+      -4,
+      0.9,
+      1
+     ],
+     "dot": [
+      -3.4,
+      -6.2,
+      3.4,
+      0.6
+     ]
+    }
+   },
+   "note": "偏移量以取压点 (cx,cy) 为原点；up = 标注在管上，down = 标注在管下（本项目 6 个测点全为 up，down 偏移表备用）",
+   "dot_rule": "圆点直径 6.8px，中心骑管心、上下偏 2.8px（up 偏下 / down 偏上）",
+   "dot_radius": 3.4,
+   "text_inset": 12,
+   "text_inset_note": "num_rect 是 48×48 触区，数字本体只占中央约 33×19；四边各留 12 的 padding，管子走 padding 不算压字（P15 用）"
+  },
+  "label": {
+   "tag_pt": 6,
+   "name_pt": 6,
+   "design_px": {
+    "tag": 6,
+    "name": 7
+   },
+   "pad": 10,
+   "rows": 3,
+   "note": "设计按 6px/7px，经 fs()=floor(px/1.3333) 与 6pt 下限后两行都是 6pt——小字被下限吃掉了，墨迹必须按 6pt 量，否则 P04 会高估文字宽度"
+  },
+  "thresholds": {
+   "port_tol": 1.0,
+   "endpoint_tol": 1.0,
+   "body_tol": 2.0,
+   "label_tol": 0.0,
+   "lane_center_tol": 1.0,
+   "lane_gap_tol": 1.5,
+   "min_horizontal": 10,
+   "min_vertical": 4,
+   "sleeve_tol": 1.5,
+   "sleeve_reach": 40,
+   "tap_tol": 2.5,
+   "pin_tol": 2.5
+  }
+ },
+ "rules": [
+  {
+   "id": "P01",
+   "name": "端口坐标由 rect + side + frac 唯一算出",
+   "severity": "fail",
+   "check": "port_anchor",
+   "why": "件图上的管嘴画在 frac 上，画布坐标若另写一套，两边必然错开——错开的那几像素就是「管子没连起来」",
+   "fix": "只调 port(pid, side, frac)；改设备尺寸后重新导出端口，不手改坐标"
+  },
+  {
+   "id": "P02",
+   "name": "路由首末点必须落在端口或泳道边界，且每段正交",
+   "severity": "fail",
+   "check": "route_endpoints",
+   "why": "端点差 1px 就成断口；P&ID 里没有斜管，斜段在组态里也画不出箭头",
+   "fix": "端点直接取端口坐标，中间只加水平 / 竖直折点；出画面端点写到 x<137 或 x>1006"
+  },
+  {
+   "id": "P03",
+   "name": "任何管段不得进入别的设备件图墨迹框",
+   "severity": "fail",
+   "check": "no_body_cross",
+   "why": "横穿设备体的直线是「一条管贯穿所有设备」的病根，P&ID 里每台设备都是顶/底/侧接管",
+   "fix": "竖段落在设备间隙，横段走设备上方或下方的空档"
+  },
+  {
+   "id": "P04",
+   "name": "任何管段不得压设备标签",
+   "severity": "fail",
+   "check": "no_label_cross",
+   "why": "竖直下折穿标签，位号与名称读不出来（本项目第三版实际发生）",
+   "fix": "标签统一退到管路下方一行：UF 252/261/270、NF 423/432/441"
+  },
+  {
+   "id": "P05",
+   "name": "设备纵向以泳道中心线居中",
+   "severity": "fail",
+   "check": "lane_center",
+   "why": "居中后同泳道的水平支管天然同高，支路少折一次、不会被读成两段",
+   "fix": "top = cy - h/2；高罐可以超出面板，但中心线不许挪"
+  },
+  {
+   "id": "P06",
+   "name": "同泳道设备横向等距",
+   "severity": "fail",
+   "check": "lane_even",
+   "why": "间距不均时段长忽长忽短，仪表和箭头会挤在一处",
+   "fix": "gap = (x1 - x0 - Σw) / n，逐件累加，不平分坐标"
+  },
+  {
+   "id": "P07",
+   "name": "线宽与介质成对",
+   "severity": "fail",
+   "check": "pipe_token",
+   "why": "支路用主线宽，反洗 / 循环会被读成主管，图上分不出主次",
+   "fix": "main 3.8 / branch 3.2 / concentrate 3.0，颜色按介质取令牌"
+  },
+  {
+   "id": "P08",
+   "name": "不许留碎段：水平 ≥ 10px、竖直 ≥ 4px",
+   "severity": "fail",
+   "check": "min_stub",
+   "why": "更短的段放不下流向箭头，转角读成一撮毛刺（实测最短 10px，出现在 P-204 进口）",
+   "fix": "把碎折点并到相邻段，或整体平移 4px 以上"
+  },
+  {
+   "id": "P09",
+   "name": "出画面端点必须压穿墙套管",
+   "severity": "fail",
+   "check": "sleeve_on_exit",
+   "why": "裸线到面板边缘读作断头管；套管是「接往画面外」的唯一符号",
+   "fix": "在泳道面板边界压 6.8×13.2 圆角套管；多余套管不判 fail，但要登记"
+  },
+  {
+   "id": "P10",
+   "name": "在线加药 / 取样点必须落在管段上",
+   "severity": "fail",
+   "check": "inline_tap",
+   "why": "加药橇悬空 39px 时，现场读成一块悬空黑块，且管路被切断",
+   "fix": "tap 取管心坐标；橇块坐在管上方，件图下半透明让管穿过"
+  },
+  {
+   "id": "P11",
+   "name": "每个设备端口必须被路由使用，或显式声明 unused",
+   "severity": "fail",
+   "check": "ports_declared",
+   "why": "画了管嘴却没有管，等于一个悬空接口；台数一多没人逐个数",
+   "fix": "补路由；确实预留的口写进 unused_ports 并注明用途"
+  },
+  {
+   "id": "P12",
+   "name": "仪表取压点必须落在管段上",
+   "severity": "fail",
+   "check": "readout_pin",
+   "why": "引线悬空时读数与工艺脱节，现场无法判断量的是哪一段",
+   "fix": "pin 取管心点（端口或段上的点），不取设备中心"
+  },
+  {
+   "id": "P13",
+   "name": "读数块必须贴设备（≤60px）且不压件图 / 标签",
+   "severity": "fail",
+   "check": "readout_near",
+   "why": "右侧读数面板要让视线来回跳（用户第 2 轮反馈），贴设备的标注才读得懂归属",
+   "fix": "标注落在两设备之间的管路间隙正中，块与设备留 1~30px"
+  },
+  {
+   "id": "P14",
+   "name": "读数块几何：48×48 触区、色条 2.2×34、圆点骑管心、块与管留 3~16px",
+   "severity": "fail",
+   "check": "readout_geometry",
+   "why": "触区不足 48 点不到（C07）；块压住管路就看不见液流与箭头",
+   "fix": "照 readout.offset 的 up / down 偏移表生成，不逐点手调"
+  },
+  {
+   "id": "P15",
+   "name": "任何管段不得穿过读数块（num_rect / bar_rect）",
+   "severity": "fail",
+   "check": "readout_clear",
+   "why": "读数块从取压点向上/下展开 48×48，取压点又必须落在管上（P12），所以竖段很容易从块中央穿过。组态里读数数字是文字控件、水流在它下面一层，竖管穿框时数字的字缝里会看见水在跑；本项目第三版 LT-101（竖段 x=255）与 PT-201（竖段 x=425）实际发生，靠下游渲染遮罩才看不出来。",
+   "fix": "把竖段挪到读数块外侧再折：块宽 48，竖段落在框左右各 5px 以外；挪完复核测点仍在管段上（P12 不失效）。LT-101 竖段 x=255→285，PT-201 x=425→393。"
+  }
+ ],
+ "plan_schema": {
+  "schema": "haiwell-pfd-route-plan/1.0",
+  "required": [
+   "canvas",
+   "lanes",
+   "devices",
+   "labels",
+   "routes",
+   "sleeves",
+   "readouts"
+  ],
+  "device": {
+   "id": "unique",
+   "kind": "件图类型",
+   "rect": "[l,t,r,b]",
+   "ink": "件图墨迹框（不含管嘴与投影）",
+   "ports": {
+    "side@frac": "[x,y]"
+   }
+  },
+  "route": {
+   "id": "unique",
+   "medium": "uf|nf|branch|concentrate",
+   "width": "px",
+   "from": "dev:side@frac 或 boundary",
+   "to": "同上",
+   "points": "[[x,y],…] 正交折线"
+  },
+  "readout": {
+   "id": "unique",
+   "pin": "[x,y]",
+   "side": "up|down",
+   "num_rect": "[l,t,r,b]",
+   "bar_rect": "…",
+   "lead": "…",
+   "dot": "…"
+  }
+ },
+ "deviations_policy": {
+  "when": "交付版已存在、且缺陷不影响粘贴与判读时",
+  "how": "在路由表的 deviations[] 登记 {rule, what, why}；规则仍按 fail 判新画面",
+  "not_allowed": "用 deviations 掩盖断口（P02）、穿设备（P03）或压标签（P04）"
+ },
+ "commands": {
+  "self_check": "python scripts/verify_pfd_routing.py",
+  "check_plan": "python scripts/verify_pfd_routing.py --routes 项目/routes.json",
+  "workflow": "先出路由表并通过 --routes，再渲染底图；顺序反过来就只剩肉眼对位"
+ },
+ "native_acceptance": "unverified"
+}

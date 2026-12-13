@@ -1,0 +1,19 @@
+<hwsymbol id="HWWordLamp"><group text="颜色" text-zh-cn="颜色" text-zh-tw="顏色" text-en="Color"><property name="HWBackColor1" text="填充颜色1" type="color" default="#DDDDDD" scriptid="HWBackColor1Change" onchange="HWBackColor1Change()" text-zh-cn="填充颜色1" text-zh-tw="填充顏色1" text-en="Fill color1" /><property name="HWBackColor2" text="填充颜色2" type="color" default="#000000" scriptid="HWBackColor2Change" onchange="HWBackColor2Change()" text-zh-cn="填充颜色2" text-zh-tw="填充顏色2" text-en="Fill color2" /><property name="HWBackColor3" text="填充颜色3" type="color" default="#006000" scriptid="HWBackColor3Change" onchange="HWBackColor3Change()" text-zh-cn="填充颜色3" text-zh-tw="填充顏色3" text-en="Fill color3" /></group><scripts><script id="HWBackColor1Change"><![CDATA[
+						function HWBackColor1Change(){
+							var value = CurrentElement.GetSymbolAttr("HWBackColor1");
+							CurrentElement.SelectByLocalId("SymColor1").SetAttr("fill",value);
+							
+						}
+					]]></script><script id="HWBackColor2Change"><![CDATA[
+						function HWBackColor2Change(){
+							var value = CurrentElement.GetSymbolAttr("HWBackColor2");
+							CurrentElement.SelectByLocalId("SymColor2").SetAttr("fill",value);
+							
+						}
+					]]></script><script id="HWBackColor3Change"><![CDATA[
+						function HWBackColor3Change(){
+							var value = CurrentElement.GetSymbolAttr("HWBackColor3");
+							CurrentElement.SelectByLocalId("SymColor3").SetAttr("fill",value);
+							
+						}
+					]]></script></scripts></hwsymbol>

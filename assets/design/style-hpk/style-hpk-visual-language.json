@@ -1,0 +1,133 @@
+{
+  "schema": "haiwell-hpk-visual-language/1.0",
+  "source": "assets/preview/*.png (4 rendered 1024x600 screenshots, byte-exact archive)",
+  "evidence_level": "reference_only",
+  "native_acceptance": "unverified",
+  "review_method": "human_visual_review",
+  "review_session": "2026-11-12",
+  "review_note": "4 张图由本次会话逐张查看并记录可见元素；这是人工视觉复核，不是机器断言，也不构成排版验收。",
+  "style_verdict": {
+    "category": "扁平细描边工业风",
+    "is_pseudo_3d": false,
+    "explanation": "卡片为纯色底 + 1px 描边 + 6px 圆角，无渐变、无内阴影、无凸起按钮；仅设备工艺链图形用双色金属圆与高光表达轻微体积感。来源包不是伪 3D 立体面板风格，不得顺着使用者偏好改写这一事实。",
+    "pseudo_3d_if_needed": "若海为项目要伪 3D 设备，必须走原厂图片库 PNG / 设备等轴测母版，不能把浏览器 CSS 圆角或 SVG 渐变说成原生立体控件。"
+  },
+  "global_tokens": {
+    "corner_radius_px": 6,
+    "border_px": 1,
+    "gradients_on_cards": false,
+    "drop_shadow_on_cards": false,
+    "font_stack": "Microsoft YaHei UI / Arial；数值用 Bahnschrift / Consolas 等宽",
+    "type_scale_px": {
+      "h1": 21,
+      "company": 16,
+      "command": 16,
+      "body": 14,
+      "panel_title": 14,
+      "table": 13,
+      "secondary": 12,
+      "footnote": 11,
+      "nav_en": 9
+    },
+    "numeric_reading_px": {
+      "metric": 25,
+      "device_card": 22,
+      "parameter_value": 15
+    },
+    "nav": "深色反白底；选中项 3px accent 边 + 半透明白底，图标为 20px 线性 SVG",
+    "state_color": "accent 表当前/可操作/运行；故障用独立红 #b3261e；强制 ON 用独立琥珀 #8a5a00",
+    "dual_channel": "状态一律色 + 文字，不得仅靠颜色区分",
+    "tabular_nums": true,
+    "no_overflow": "值框按符号+最大位数+小数位预留，禁止 #### 或截断"
+  },
+  "touch_conflict": {
+    "declared_minimum_px": [
+      40,
+      40
+    ],
+    "actual_compact_rows_px": [
+      24,
+      29
+    ],
+    "source_note": "来源承认 IO 行与参数值按钮低于 40px 属紧凑表格取舍；手套 / 强振动场景须提到 34–36px 并接受滚动或拆页。",
+    "haiwell_rule": "本技能 C07 要求可点击控件触区 ≥48×48，严于来源；不得引用来源的紧凑尺寸作为豁免依据。"
+  },
+  "previews": [
+    {
+      "file": "01-总览-深蓝-底部.png",
+      "theme": "navy",
+      "layout": "bottom",
+      "module": "overview",
+      "sha256": "455c89f50a0c83831055582ad3f1dccacd06f60ae695c65add8bdd16cba9a05b",
+      "bytes": 71942,
+      "visual_points": [
+        "顶部 44px 深墨蓝状态栏：24px 方框标识 + 16px 粗工艺名 + 12px 代号 + 右侧本地模拟说明与时分秒",
+        "标题区左侧 4px 竖条强调，h1 21px，下方 12px 面包屑；右侧三枚徽标（自动模式 / 自动运行 / 报警）",
+        "内容区左 1fr 工艺链卡 + 右 300px 侧栏；工艺链 6 台等距设备在 viewBox 680×292 内，青蓝管路在相邻设备都运行时点亮",
+        "侧栏 2×2 指标网格，25px 青蓝等宽数字 + 12px 单位；下方配方卡键值行右对齐",
+        "4 步工序条第 2 项青蓝实底，其余浅描边；底部操作区消息条 + 4 枚 92×52 主命令",
+        "底部 1024×64 深墨蓝导航 5 项，选中项 3px 青蓝顶边 + 图标 + 中文 + 9px 英文小字"
+      ],
+      "module_cross_check": "overview"
+    },
+    {
+      "file": "02-参数-浅灰-左侧.png",
+      "theme": "light",
+      "layout": "left",
+      "module": "parameters",
+      "sha256": "f42343a3014096275f0d549443b7171698eb4b82ddeeb8be0d98938a4e228d05",
+      "bytes": 64780,
+      "visual_points": [
+        "左侧 120px 深绿竖栏，5 项图标+中文竖排，选中项 3px 左边框 + 半透明白底",
+        "浅灰底 + 纯白卡，1px 浅描边、6px 圆角、无渐变无投影（除整体舞台阴影）",
+        "参数表 6 列：表头 12px 次要色浅灰底；行分隔线 1px；设定值框白底描边右对齐 15px 等宽数字",
+        "工具栏『撤销修改』次级按钮 +『写入参数』强调色实底按钮，高 28px",
+        "底部提示行左右分置：操作说明在左，生效配方号在右"
+      ],
+      "module_cross_check": "parameters"
+    },
+    {
+      "file": "03-IO-石墨-顶部.png",
+      "theme": "graphite",
+      "layout": "top",
+      "module": "io",
+      "sha256": "07d8e5530c159df61c00ccdea0d8820c15a6337e68ad442f4ad84ebd5c7278ae",
+      "bytes": 78631,
+      "visual_points": [
+        "顶部 1024×56 导航与状态栏连成深色带，选中项 3px 琥珀顶边",
+        "石墨灰底 + 略浅卡片，琥珀色只用于运行 / 当前态 / 主命令，不用于故障",
+        "三栏同屏 DI/DO/AI，每栏约 324px；行高约 24–26px，1px 分隔线",
+        "DI/DO 位号 12px 等宽 + 9×9 圆形 LED（ON 琥珀 / OFF 灰）+ ON/OFF 文字双通道",
+        "DO 行末 58×24 强制按钮；静态占位行名称带 *，栏底脚注声明需外部信号",
+        "每栏底部 11px 次要色注释行：静态占位 / 强制门禁 / 实时刷新"
+      ],
+      "module_cross_check": "io"
+    },
+    {
+      "file": "04-手动-浅灰-底部.png",
+      "theme": "light",
+      "layout": "bottom",
+      "module": "manual",
+      "sha256": "a3feee535ec1115b8caf964868217dfb34def4df075de3c052925ad9f0322d10",
+      "bytes": 69792,
+      "visual_points": [
+        "3×2 设备卡网格，白卡 1px 描边 6px 圆角，卡内 9~11px 内边距",
+        "卡内自上而下：14px 设备名 + 状态徽标（绿底白字，运行/已打开/故障）、22px 等宽读数 + 12px 单位、12px 条件文字、三等分 29px 高按钮",
+        "禁用按钮 0.4 透明度且无按下态；『故障』按钮略强调，用于演示状态派生",
+        "工具栏自动/手动模式双按钮，选中项强调色实底；下方 12px 说明行",
+        "底部深绿导航与总览同构，选中项 3px 顶边"
+      ],
+      "module_cross_check": "manual"
+    }
+  ],
+  "haiwell_adaptation": [
+    "这些是浏览器渲染截图，不是海为原生控件外观；原生控件外观由平台决定。",
+    "取色须映射到 44 色令牌 recolor 白名单，并针对目标主题重算对比度（C10 / C11）。",
+    "几何只作参考：slots [x,y,w,h] → 项目源 rect [l,t,r,b]，由 design_plan 实算越界（C04 / C12）。",
+    "浏览器缩放、CSS 变量、悬浮提示、模态框都不属于原生能力，登记 deferred。"
+  ],
+  "limitations": [
+    "jsdom / 截图都不等于海为端粘贴、保存、重开、编译、下载、运行验证。",
+    "native_acceptance: unverified；变量槽 unbound；不生成 PLC 地址或脚本。"
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "schema": "haiwell-design-tokens/1.0",
+  "status": "proposed",
+  "canvas_px": [
+    1024,
+    600
+  ],
+  "origin": "重写适配：结构参考来源技能的主题/令牌分层，色值与字段按海为 44 色令牌及 15 类控件重写；不是来源文件的副本",
+  "grid": {
+    "base_unit_px": 8,
+    "spacing_px": [
+      4,
+      8,
+      16,
+      24,
+      32
+    ],
+    "page_margin_px": 16,
+    "panel_gap_px": 16,
+    "corner_radius_px": 7,
+    "touch_min_px": [
+      48,
+      48
+    ],
+    "touch_gap_px": 8,
+    "note": "8px 栅格是设计建议，不是海为吸附设置；写入 rect 时按 [l,t,r,b] 落绝对坐标"
+  },
+  "typography": {
+    "family": "微软雅黑 / Microsoft YaHei",
+    "native_family_note": "采集模板默认宋体/SimSun；control_factory 已写入 font-family 与 state config 的 f/fe 字段，海为端是否按该字段换字体仍未验证",
+    "font_size_px": {
+      "caption": 12,
+      "label": 16,
+      "body": 16,
+      "section_title": 20,
+      "primary_value": 20
+    },
+    "observed_native_font_sizes_px": [
+      10,
+      12,
+      16,
+      20
+    ],
+    "editable_font_size_range_px": [
+      6,
+      72
+    ],
+    "larger_size_policy": ">20px 无实测采集样本；需要更大读数时改用加粗/加框或登记 deferred，不得宣称已验证",
+    "line_height_ratio": 1.4,
+    "numeric_alignment": "right",
+    "estimate_cjk_em": 1.0,
+    "estimate_ascii_em": 0.55,
+    "estimate_note": "design_plan.py 只做估算并标 estimate，字宽实测须在原厂或本机浏览器用 measureText 完成"
+  },
+  "contrast": {
+    "text_min_ratio": 4.5,
+    "large_text_min_ratio": 3.0,
+    "method": "WCAG 2.1 relative luminance, (L1+0.05)/(L2+0.05)",
+    "redundant_channel_required": true,
+    "redundant_channel_note": "颜色不得是唯一的状态通道：运行/停止/故障必须同时有文字或形状差异"
+  },
+  "recolor_rules": {
+    "mechanism": "组件 colors 字段对模板做逐字节十六进制替换，同时作用于 symCache 的 HWBackColor",
+    "key_whitelist": "recolor 的键必须来自 assets/platform/style-tokens.json 的 44 色令牌中的 #RRGGBB 项",
+    "forbidden_keys": [
+      "#FFFFFF",
+      "#000000"
+    ],
+    "forbidden_reason": "纯白/纯黑同时用于文字与图元，全局替换会把白字一起改掉，造成不可读",
+    "target_must_be_hex": true
+  },
+  "themes": [
+    {
+      "id": "clear-blue",
+      "version": "1.0.0",
+      "status": "proposed",
+      "name": "清蓝·运行总览",
+      "tone": "light",
+      "description": "浅底深蓝主色，适合以设备状态与关键工艺量为主的总览页",
+      "semantic": {
+        "background": "#EDF2F8",
+        "surface": "#FFFFFF",
+        "surface_alt": "#F5F8FC",
+        "text_primary": "#17212B",
+        "text_secondary": "#455A64",
+        "divider": "#B4C7DC",
+        "accent": "#2E68AA",
+        "text_on_accent": "#FFFFFF",
+        "button_s0": "#16305A",
+        "button_s1": "#0C3F7A",
+        "text_on_button": "#FFFFFF",
+        "indicator_on": "#2E9E5B",
+        "indicator_off": "#647884",
+        "warning": "#B4761F",
+        "fault": "#C62828"
+      },
+      "recolor": {
+        "#77C34F": "#16305A",
+        "#0080FF": "#2E68AA",
+        "#DB9019": "#2E68AA",
+        "#EACF02": "#4A7FC1",
+        "#C7E1F0": "#F2F7FC",
+        "#DDDDDD": "#E5EAF0",
+        "#28FF28": "#2E9E5B",
+        "#006000": "#1B5E3A",
+        "#FF2D2D": "#C62828",
+        "#750000": "#7F1D1D",
+        "#666666": "#B4C7DC",
+        "#778899": "#5B6B7C"
+      },
+      "frame": {
+        "color": "#B4C7DC",
+        "width": 1,
+        "radius": 7,
+        "inner": "#FFFFFF"
+      },
+      "contrast_pairs": [
+        {
+          "foreground": "#17212B",
+          "background": "#EDF2F8",
+          "min_ratio": 4.5,
+          "role": "正文/底"
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#16305A",
+          "min_ratio": 4.5,
+          "role": "按钮字/按钮底"
+        }
+      ]
+    },
+    {
+      "id": "graphite",
+      "version": "1.0.0",
+      "status": "proposed",
+      "name": "石墨·参数控制",
+      "tone": "dark",
+      "description": "深底青绿强调色，适合参数分组、设定值与操作反馈密集的页面",
+      "semantic": {
+        "background": "#111923",
+        "surface": "#1C2937",
+        "surface_alt": "#233444",
+        "text_primary": "#E8EFF6",
+        "text_secondary": "#B4C4D4",
+        "divider": "#536B82",
+        "accent": "#12BFA5",
+        "text_on_accent": "#12212F",
+        "button_s0": "#2D6CA9",
+        "button_s1": "#16436D",
+        "text_on_button": "#FFFFFF",
+        "indicator_on": "#4ED695",
+        "indicator_off": "#8395A7",
+        "warning": "#FFC857",
+        "fault": "#FF746C"
+      },
+      "recolor": {
+        "#77C34F": "#12BFA5",
+        "#0080FF": "#2D6CA9",
+        "#DB9019": "#D48A29",
+        "#C7E1F0": "#233444",
+        "#DDDDDD": "#2B3B48",
+        "#28FF28": "#4ED695",
+        "#006000": "#1B5E3A",
+        "#FF2D2D": "#FF746C",
+        "#666666": "#536B82",
+        "#778899": "#9EB5C0",
+        "#C1A075": "#3A4C58"
+      },
+      "frame": {
+        "color": "#536B82",
+        "width": 1,
+        "radius": 7,
+        "inner": "#1C2937"
+      },
+      "contrast_pairs": [
+        {
+          "foreground": "#E8EFF6",
+          "background": "#111923",
+          "min_ratio": 4.5,
+          "role": "正文/底"
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#2D6CA9",
+          "min_ratio": 4.5,
+          "role": "按钮字/按钮底"
+        }
+      ]
+    },
+    {
+      "id": "warm-grey",
+      "version": "1.0.0",
+      "status": "proposed",
+      "name": "暖灰·报警趋势",
+      "tone": "light",
+      "description": "米灰底琥珀强调色，适合报警、事件与历史信息密度高的页面",
+      "semantic": {
+        "background": "#F4F1EA",
+        "surface": "#FFFEFA",
+        "surface_alt": "#EDE9DF",
+        "text_primary": "#282C2F",
+        "text_secondary": "#575F63",
+        "divider": "#B9AE9B",
+        "accent": "#286C6B",
+        "text_on_accent": "#FFFFFF",
+        "button_s0": "#286C6B",
+        "button_s1": "#174B4A",
+        "text_on_button": "#FFFFFF",
+        "indicator_on": "#26754B",
+        "indicator_off": "#737B7C",
+        "warning": "#B4761F",
+        "fault": "#C62828"
+      },
+      "recolor": {
+        "#77C34F": "#286C6B",
+        "#0080FF": "#174B4A",
+        "#DB9019": "#B4761F",
+        "#EACF02": "#D9A441",
+        "#C7E1F0": "#FAF4E7",
+        "#DDDDDD": "#EDE9DF",
+        "#28FF28": "#26754B",
+        "#FF2D2D": "#C62828",
+        "#666666": "#B9AE9B",
+        "#778899": "#575F63"
+      },
+      "frame": {
+        "color": "#B9AE9B",
+        "width": 1,
+        "radius": 7,
+        "inner": "#FFFEFA"
+      },
+      "contrast_pairs": [
+        {
+          "foreground": "#282C2F",
+          "background": "#F4F1EA",
+          "min_ratio": 4.5,
+          "role": "正文/底"
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#286C6B",
+          "min_ratio": 4.5,
+          "role": "按钮字/按钮底"
+        }
+      ]
+    },
+    {
+      "id": "metal-steel",
+      "version": "1.0.0",
+      "status": "proposed",
+      "name": "深钢·工艺流程",
+      "tone": "dark",
+      "description": "深钢灰底 + 青蓝强调，靠明暗与倒角做伪3D，适合以设备与管路走向为主的工艺流程页",
+      "semantic": {
+        "background": "#0E141A",
+        "surface": "#1C2632",
+        "surface_alt": "#222E3C",
+        "text_primary": "#E6EDF4",
+        "text_secondary": "#A9BDCE",
+        "divider": "#3B4E62",
+        "accent": "#3FA9D8",
+        "text_on_accent": "#08121A",
+        "button_s0": "#243447",
+        "button_s1": "#18232F",
+        "text_on_button": "#F2F7FC",
+        "indicator_on": "#35D07A",
+        "indicator_off": "#2A3742",
+        "warning": "#E0A24A",
+        "fault": "#E0664A"
+      },
+      "recolor": {
+        "#77C34F": "#3FA9D8",
+        "#0080FF": "#2E7FA8",
+        "#DB9019": "#E0A24A",
+        "#EACF02": "#6FB6D9",
+        "#C7E1F0": "#222E3C",
+        "#DDDDDD": "#2A3742",
+        "#28FF28": "#35D07A",
+        "#006000": "#1B5E3A",
+        "#FF2D2D": "#E0664A",
+        "#750000": "#7F1D1D",
+        "#666666": "#3B4E62",
+        "#778899": "#8FA3B6",
+        "#C1A075": "#3A4C58"
+      },
+      "frame": {
+        "color": "#3B4E62",
+        "width": 1,
+        "radius": 7,
+        "inner": "#1C2632"
+      },
+      "contrast_pairs": [
+        {
+          "foreground": "#E6EDF4",
+          "background": "#0E141A",
+          "min_ratio": 4.5,
+          "role": "正文/底"
+        },
+        {
+          "foreground": "#A9BDCE",
+          "background": "#1C2632",
+          "min_ratio": 4.5,
+          "role": "次文/面板"
+        },
+        {
+          "foreground": "#08121A",
+          "background": "#3FA9D8",
+          "min_ratio": 4.5,
+          "role": "强调字/强调底"
+        }
+      ]
+    },
+    {
+      "id": "metal-light",
+      "version": "1.0.0",
+      "status": "proposed",
+      "name": "银钢·工艺流程",
+      "tone": "light",
+      "description": "冷银白底 + 深蓝强调。立体感靠压暗与贴地投影（不是发光）：浅底上提亮会糊成一片，只能把筒壁下缘、件图底边、接触影三处往下压一档。适合以设备与管路走向为主的工艺流程页",
+      "semantic": {
+        "background": "#DFE8F1",
+        "surface": "#FFFFFF",
+        "surface_alt": "#F2F7FB",
+        "text_primary": "#16232F",
+        "text_secondary": "#40566B",
+        "divider": "#B7C9D9",
+        "accent": "#2A74A3",
+        "text_on_accent": "#FFFFFF",
+        "button_s0": "#EAF2F9",
+        "button_s1": "#D5E2EE",
+        "text_on_button": "#16232F",
+        "indicator_on": "#1FA35C",
+        "indicator_off": "#C3D1DD",
+        "warning": "#D98A2B",
+        "fault": "#C0553F"
+      },
+      "recolor": {
+        "#77C34F": "#2A74A3",
+        "#0080FF": "#1B5B84",
+        "#DB9019": "#D98A2B",
+        "#EACF02": "#7FA9C4",
+        "#C7E1F0": "#F2F7FB",
+        "#DDDDDD": "#C3D1DD",
+        "#28FF28": "#1FA35C",
+        "#006000": "#14663C",
+        "#FF2D2D": "#C0553F",
+        "#750000": "#8A3A2C",
+        "#666666": "#B7C9D9",
+        "#778899": "#6E8799",
+        "#C1A075": "#C6B49C"
+      },
+      "frame": {
+        "color": "#B7C9D9",
+        "width": 1,
+        "radius": 7,
+        "inner": "#FFFFFF"
+      },
+      "contrast_pairs": [
+        {
+          "foreground": "#16232F",
+          "background": "#DFE8F1",
+          "min_ratio": 4.5,
+          "role": "正文/底"
+        },
+        {
+          "foreground": "#40566B",
+          "background": "#FFFFFF",
+          "min_ratio": 4.5,
+          "role": "次文/面板"
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#2A74A3",
+          "min_ratio": 4.5,
+          "role": "强调字/强调底"
+        }
+      ]
+    }
+  ]
+}

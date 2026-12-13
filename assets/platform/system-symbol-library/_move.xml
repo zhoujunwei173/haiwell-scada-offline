@@ -1,0 +1,274 @@
+<symbol id="MoveShape" title="移动图形" v="0.3" appendMode="directAppend" title-zh-cn="移动图形" title-zh-tw="移動圖形" title-en="Move shape">
+		<g>
+			<hwsymbol id="MoveShape" newsym="true" defGId="btn032" IsShowSafe="false" IsShowRemoteControl="false" IsShowShortcutKey="false">
+				<events>
+					<event onupdate="UpdateSymbol()" scriptid="UpdateSymbol"/>
+				</events>
+				<group ColCount="1" text="移动位置" text-zh-cn="移动位置" text-zh-tw="位置移動" text-en="Location move">
+					<variable name="XVar" type="num" text="X变量" scriptid="XYVarChg" onchange="XYVarChg()" text-zh-cn="X变量" text-zh-tw="X變量" text-en="X variable"/>
+					<variable name="YVar" show-with-prop-name="YSameX" show-with-prop-value="false" type="num" text="Y变量" scriptid="XYVarChg" onchange="XYVarChg()" text-zh-cn="Y变量" text-zh-tw="Y變量" text-en="Y variable"/>
+					<property name="YSameX" type="bool" default="false" text="Y变量与X变量相同" text-zh-cn="Y变量与X变量相同" text-zh-tw="Y變量與X變量相同" text-en="The Y variable is the same as the X variable"/>
+				</group>
+        <group ColCount="1" text="调整大小" text-zh-cn="调整大小" text-zh-tw="調整大小" text-en="Adjust size">
+          <property name="HwAdjustSizeEnable"  cmd="{'true':[{'r':'HwAdjustBase,HwPixelLabel,HwRatioLabel,HwWidthVar,HwHeigthVar,HwKeepAspectRatio','type':'Enabled','value':'true'}],
+		                                                 'false':[{'r':'HwAdjustBase,HwPixelLabel,HwRatioLabel,HwWidthVar,HwHeigthVar,HwKeepAspectRatio','type':'Enabled','value':'false'}]}" text="启用" type="bool" default="false" text-zh-cn="启用" text-zh-tw="啟用" text-en="Enable"/>
+          <property name="HwAdjustBase" HwControl="HwControlItemRadioButton" type="combo" cmd="{'pixel':[{'r':'HwPixelLabel','type':'Visible','value':'true'},{'r':'HwRatioLabel','type':'Visible','value':'false'}],
+		                                                 'ratio':[{'r':'HwPixelLabel','type':'Visible','value':'false'},{'r':'HwRatioLabel','type':'Visible','value':'true'}]}" text="调整依据" text-zh-cn="调整依据" text-zh-tw="調整依據" text-en="Adjustment basis" items="pixel=像素,ratio=百分比" default="pixel" items-zh-cn="pixel=像素,ratio=百分比" items-zh-tw="pixel=像素,ratio=百分比" items-en="pixel=Pixel,ratio=Ratio" />
+          <property name="HwPixelLabel"  text="像素输入范围：1 ~ 2000" type="label"   text-zh-cn="像素输入范围：1 ~ 2000" text-zh-tw="像素輸入範圍：1 ~ 2000" text-en="Pixel input range: 1 ~ 2000" />
+          <property name="HwRatioLabel"  text="百分比输入范围：1 ~ 500" type="label"   ShowPositionWithPropertyName="HwPixelLabel" IsNeedVisiable="true" text-zh-cn="百分比输入范围：1 ~ 500" text-zh-tw="百分比輸入範圍：1 ~ 500" text-en="Percentage input range: 1 ~ 500" />
+          <variable name="HwWidthVar" type="num" text="水平 (长)" scriptid="WHVarChg" onchange="WHVarChg()" text-zh-cn="水平 (长)" text-zh-tw="水平 (長)" text-en="Horizontal (length)"/>
+          <variable name="HwHeigthVar" show-with-prop-name="HwKeepAspectRatio" show-with-prop-value="false" type="num" text="垂直 (宽度)" scriptid="WHVarChg" onchange="WHVarChg()" text-zh-cn="垂直 (宽度)" text-zh-tw="垂直 (寬度)" text-en="Vertical (width)"/>
+          <property name="HwKeepAspectRatio" type="bool" default="false" text="保持长宽比" text-zh-cn="保持长宽比" text-zh-tw="保持長寬比" text-en="Keep aspect ratio"/>
+        </group>
+				<group ColCount="1" text="状态设置" text-zh-cn="状态设置" text-zh-tw="狀態設置" text-en="State set">
+					<variable name="RdVar" type="num" text="状态变量" scriptid="RdVarChg" onchange="RdVarChg()" text-zh-cn="状态变量" text-zh-tw="狀態變量" text-en="State variable"/> 
+					<property name="StCt" cmd="{'this':[{'r':'SpcfSt','type':'StateCountChanged','value':'this'}]}" HwControl="HwControlItemStateCount" type="combo" default="1" text="状态个数" text-zh-cn="状态个数" text-zh-tw="狀態個數" text-en="State count" />
+					<property name="OutOfRngDispSet" cmd="{'not_disp':[{'r':'SpcfSt','type':'Enabled','value':'false'}],      'disp_spcf_st':[{'r':'SpcfSt','type':'Enabled','value':'true'}]}" HwControl="HwControlItemRadioButton" type="combo" text="超出范围显示设置" text-zh-cn="超出范围显示设置" text-zh-tw="超出範圍顯示設置" text-en="Out of range display setting" items="disp_spcf_st=显示指定状态,not_disp=不显示" default="disp_spcf_st" items-zh-cn="disp_spcf_st=显示指定状态,not_disp=不显示" items-zh-tw="disp_spcf_st=顯示指定狀態,not_disp=不顯示" items-en="disp_spcf_st=Display the specified status,not_disnot_dispplay=Do not show" />
+                    <property name="SpcfSt" type="combo" default="0" text="指定状态" text-zh-cn="指定状态" text-zh-tw="指定狀態" text-en="Specify the status" />
+				</group>
+				<scripts>
+					<script id="UpdateSymbol">
+						<![CDATA[
+							function UpdateSymbol(){
+								if(!CurrentElement.HasAttr("v"))
+								{
+									var fontName = CurrentElement.SelectByLocalId("st").GetAttr("font-family");
+									if(CurrentElement.HashFont(fontName))
+									{
+										CurrentElement.SelectByLocalId("st").SetAttr("fonten",CurrentElement.GetFontEnglishName(fontName));
+									}
+									else
+									{
+										CurrentElement.SelectByLocalId("st").SetAttr("font-family","宋体");
+										CurrentElement.SelectByLocalId("st").SetAttr("fonten","SimSun");
+									}
+									CurrentElement.SetAttr("v","0.1");
+								}
+                var version = CurrentElement.GetAttr("v");
+                if(version == "0.1" || version == "0.2")
+								{
+                    CurrentElement.SetAttr("HwAdjustBase","pixel");
+                    version = "0.3";
+                    CurrentElement.SetAttr("v",version);
+								}
+							}
+						]]>
+					</script>
+					<script id="RdVarChg">
+						<![CDATA[
+							function RdVarChg(){
+								var readVarId = CurrentElement.GetAttrInt("RdVar-id");
+								var value = parseFloat(Variable.GetById(readVarId));
+								if(!isNaN(value))
+								{
+									value = CurrentElement.GetStateValue(value,-1);
+								}
+								else
+								{
+									value = -1;
+								}
+								var isDisplay = CurrentElement.GetAttr("OutOfRngDispSet");
+								if(isDisplay == "disp_spcf_st")
+								{
+									if(value == -1)
+									{
+										value = CurrentElement.GetAttrInt("SpcfSt");
+									}
+								}
+								CurrentElement.SetSymbolState(value);
+							}
+						]]>
+					</script>
+					<!--script id="XVarChg">
+						<![CDATA[
+							function XVarChg(){
+								var xVarId = CurrentElement.GetAttrInt("XVar-id");
+								var x = parseFloat(Variable.GetById(xVarId));
+								var both = CurrentElement.GetAttrBool("YSameX");
+								if(both)
+								{
+									CurrentElement.SetSymbolPosition(x,x);
+								}
+								else
+								{
+									CurrentElement.SetSymbolXPosition(x);
+								}
+							}
+						]]>
+					</script>
+					<script id="YVarChg">
+						<![CDATA[
+							function YVarChg(){
+								var both = CurrentElement.GetAttrBool("YSameX");
+								if(!both)
+								{
+									var yVarId = CurrentElement.GetAttrInt("YVar-id");
+									var y = parseFloat(Variable.GetById(yVarId));
+									CurrentElement.SetSymbolYPosition(y);
+								}
+							}
+						]]>
+					</script-->
+					<script id="XYVarChg">
+						<![CDATA[
+							function XYVarChg(){
+								var x = 0;
+								var y = 0;
+								var xVarId = CurrentElement.GetAttrInt("XVar-id");
+								if(xVarId > 0)
+								{
+									x =  parseFloat(Variable.GetById(xVarId));
+								}
+								var both = CurrentElement.GetAttrBool("YSameX");
+								if(both)
+								{
+									y = x;
+								}
+								else
+								{
+									var yVarId = CurrentElement.GetAttrInt("YVar-id");
+									if(yVarId > 0)
+									{
+										var y = parseFloat(Variable.GetById(yVarId));
+									}
+								}
+								CurrentElement.SetSymbolPosition(x,y);
+							}
+						]]>
+					</script>
+          <script id="WHVarChg" terminal="true">
+            <![CDATA[
+							function WHVarChg(){
+                var enable = CurrentElement.GetAttrBool("HwAdjustSizeEnable");
+                if(!enable) return;
+                var adjustBase = CurrentElement.GetAttr("HwAdjustBase");
+								var winId = CurrentElement.GetWinId();
+								var hmirote = document.body.getAttribute("hmirote");
+								// var width = CurrentElement.style.width;
+								// var heigth = CurrentElement.style.height;
+								var width = CurrentElement.GetAttr("positionwidth");
+								var heigth = CurrentElement.GetAttr("positionheight");
+								var winWidth, winheight;
+								if(width.indexOf('px') > -1){
+									// width = CurrentElement.style.width.replace(/px/,'');
+									// heigth = CurrentElement.style.height.replace(/px/,'');
+								} else if(width.indexOf('%')){
+									if (hmirote != "90" && hmirote != "270") {
+									winWidth = parseInt(document.getElementById("win-" + winId).GetAttr("winwidth"));
+									winheight = parseInt(document.getElementById("win-" + winId).GetAttr("winheight"));
+									} else {
+									winWidth = parseInt(document.getElementById("win-" + winId).GetAttr("winheight"));
+									winheight = parseInt(document.getElementById("win-" + winId).GetAttr("winwidth"));
+									width = CurrentElement.GetAttr("positionheight");
+									heigth = CurrentElement.GetAttr("positionwidth");
+									}
+									// width = ((CurrentElement.style.width.replace(/%/,'') / 100 )* winWidth).toFixed(2);
+									// heigth = ((CurrentElement.style.height.replace(/%/,'') / 100 ) * winheight).toFixed(2);
+								}
+								var wVarId = CurrentElement.GetAttrInt("HwWidthVar-id");
+                var both = CurrentElement.GetAttrBool("HwKeepAspectRatio");
+                var oldWidth = width;
+                if(adjustBase == "pixel")
+                {
+                    if(wVarId > 0)
+								    {
+									      var inputW =  parseFloat(Variable.GetById(wVarId));
+                        if(inputW < 1 || inputW > 2000 ) return;
+                        width = inputW;
+                        if(both)
+								        {
+											var curProH = (width / oldWidth).toFixed(2); 
+									          heigth = (curProH * heigth).toFixed(2);
+								        }
+								        else{
+									        var hVarId = CurrentElement.GetAttrInt("HwHeigthVar-id");
+									        if(hVarId > 0)
+									        {
+										         var inputH = parseFloat(Variable.GetById(hVarId));
+                             if(inputH < 1 || inputH > 2000 ) return;
+                             heigth = inputH;
+									        }
+                          else { return;}
+								        }
+                        if(!!CurrentElement.SetSymbolWidthAndHeight){
+							CurrentElement.SetSymbolWidthAndHeight(width,heigth);
+						}
+								    }
+                }
+                else if (adjustBase == "ratio")
+                {
+                    if(wVarId > 0)
+								    {
+									      var inputW =  parseFloat(Variable.GetById(wVarId));
+                        if(inputW < 1 || inputW > 500 ) return;
+						var ratOldW = CurrentElement.GetAttr("ratioWidth");
+						var ratOldH = CurrentElement.GetAttr("ratioHeight");
+						var hVarId = CurrentElement.GetAttrInt("HwHeigthVar-id");
+						var inputH = parseFloat(Variable.GetById(hVarId));
+						if(!both){
+							if(inputH < 1 || inputH > 500 ) return;
+						}
+						if((ratOldW != inputW)){
+							width = width * inputW / 100.0;
+							heigth = !!ratOldH ?  heigth * ratOldH / 100.0 : heigth;
+							CurrentElement.SetAttr("ratioWidth", inputW);
+							if(!!CurrentElement.SetSymbolWidthAndHeight && !both){
+							CurrentElement.SetSymbolWidthAndHeight(+width, +heigth);
+						}
+						}
+                        if(both || wVarId == hVarId )
+								        {
+									          heigth = heigth * inputW / 100.0;
+											  if(!!CurrentElement.SetSymbolWidthAndHeight && (ratOldW != inputW)){
+													CurrentElement.SetSymbolWidthAndHeight(+width, +heigth);
+												}
+								        }
+								        else{
+									        if(hVarId > 0)
+									        {
+                             if(inputH < 1 || inputH > 500 ) return;
+							 if((ratOldH != inputH)){
+								 width = !!ratOldW ? width * ratOldW / 100.0 : width;
+								heigth = heigth * inputH / 100.0;
+								 CurrentElement.SetAttr("ratioHeight", inputH);
+								 if(!!CurrentElement.SetSymbolWidthAndHeight && !both){
+							CurrentElement.SetSymbolWidthAndHeight(+width, +heigth);
+						}
+							 }
+									        }
+                          else { return;}
+								        }
+								    }
+                }
+							}
+						]]>
+          </script>
+				</scripts>
+			</hwsymbol>
+			<g>
+				<g sign="state">
+					<g sign="svg">
+						<defs>
+							<radialGradient id="HWIDDirone" fx="1" fy="1">
+								<stop stop-color="#FFFFFF" offset="0" />
+								<stop stop-color="#004080" offset="1" localid="one1" />
+							</radialGradient>
+						</defs>
+						<g>
+							<rect x="0" y="0" rx="50" ry="50" width="100" height="100" stroke="none" fill="url(#HWIDDirone)" />
+							<!--path d="M 50 5 L 30 25 L 70 25 L 50 5" stroke="none" fill="#FFFFFF" fill-opacity="0.7" />
+							<path d="M 95 50 L 75 30 L 75 70 L 95 50" stroke="none" fill="#FFFFFF" fill-opacity="0.7" />
+							<path d="M 50 95 L 30 75 L 70 75 L 50 95" stroke="none" fill="#FFFFFF" fill-opacity="0.7" />
+							<path d="M 5 50 L 25 30 L 25 70 L 5 50" stroke="none" fill="#FFFFFF" fill-opacity="0.7" />
+							<rect x="40" y="25" width="20" height="50" stroke="none" fill="#FFFFFF" fill-opacity="0.7" />
+							<rect x="25" y="40" width="50" height="20" stroke="none" fill="#FFFFFF" fill-opacity="0.7" /-->
+							<path d="M 45 45 L 45 25 L 30 25 L 50 5 L 70 25 L 55 25 L 55 45 L 75 45 L 75 30 L 95 50 L 75 70 L 75 55 L 55 55 L 55 75 L 70 75 L 50 95 L 30 75 L 45 75 L 45 55 L 25 55 L 25 70 L 5 50 L 25 30 L 25 45 L 45 45" stroke="none" fill="#FFFFFF" fill-opacity="0.7"/>
+						</g>
+					</g>
+					<g sign="text">
+						<textBlock localid="st" x="0" y="0" width="100" height="100" fill="none" stroke="none" text-color="red" text-anchor="center" font-family="宋体" fonten="SimSun" font-size="10" sh="13" />
+					</g>
+				</g>
+			</g>
+		</g>
+	</symbol>

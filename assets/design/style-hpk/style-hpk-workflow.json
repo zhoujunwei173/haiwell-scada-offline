@@ -1,0 +1,134 @@
+{
+  "schema": "haiwell-hpk-workflow/1.0",
+  "source": "SKILL.md + scripts/new-project.py + references/boundaries.md (archive)",
+  "evidence_level": "adapted_from_source",
+  "native_acceptance": "unverified",
+  "source_version": "1.0.0",
+  "source_starting_point": "不是从零画界面，而是填一个 PROC 对象得到五页可点画面；改版不得退化为逐页手绘。",
+  "task_entries": [
+    {
+      "request": "给某工艺做一套 HMI 画面",
+      "source_files": "references/data-contract.md + assets/template.html",
+      "source_output": "五模块单文件画面",
+      "haiwell_mapping": "design-intake → design_plan --suggest → 项目源 → build_project"
+    },
+    {
+      "request": "定配色 / 换主题 / 对比度存疑",
+      "source_files": "references/design-tokens.md + assets/themes.json",
+      "source_output": "选定主题或达标替换色",
+      "haiwell_mapping": "design-tokens.json + C10/C11 实算，键命中 recolor 白名单"
+    },
+    {
+      "request": "定版面 / 导航位置 / 换布局",
+      "source_files": "references/layout-geometry.md + assets/layouts.json",
+      "source_output": "四区矩形与组件最小尺寸",
+      "haiwell_mapping": "layouts.json + C12 越界/重叠实算"
+    },
+    {
+      "request": "定各页内容与门禁规则",
+      "source_files": "references/module-recipes.md",
+      "source_output": "每页字段、交互与权限矩阵",
+      "haiwell_mapping": "page-recipes.json + C20 design_simulation"
+    },
+    {
+      "request": "要设备外观图",
+      "source_files": "references/assets.md + assets/equipment/",
+      "source_output": "61 份可编辑 SVG",
+      "haiwell_mapping": "picture_library lookup → autoplace --apply → Shape + picture + is_part"
+    },
+    {
+      "request": "交付前自检",
+      "source_files": "scripts/verify.cjs + references/boundaries.md",
+      "source_output": "交互冒烟报告 + 边界口径",
+      "haiwell_mapping": "check_skill.py / verify_style_hpk.py / scan_style_hpk_gaps.py"
+    }
+  ],
+  "source_workflow": [
+    "复制 assets/template.html 到目标目录（原生 HTML/CSS/JS，离线可开）。",
+    "替换唯一必改对象 const PROC = {...}，字段见数据契约。",
+    "定 S.theme（6 选 1）/ S.layout（3 选 1），或 URL ?theme=&layout=&module=。",
+    "node scripts/verify.cjs <html>，期望 FAIL 0。",
+    "可选 scripts/new-project.py --spec --out 从 JSON 规格生成骨架。",
+    "用真实浏览器按 1024×600 逐页截图复核（jsdom 只验证逻辑，不验证排版）。"
+  ],
+  "generator_rules": [
+    {
+      "id": "partial_override",
+      "rule": "规格是部分覆盖：只写要改的字段，其余用 deep_merge 继承 DEFAULTS。"
+    },
+    {
+      "id": "proc_span",
+      "rule": "find_proc_span 用括号深度 + 字符串状态机定位 const PROC={...};，避免正则截断嵌套对象。"
+    },
+    {
+      "id": "kinds",
+      "rule": "devices[].kind 白名单 7 种：motor / pump / valve / axis / heater / instrument / tank。"
+    },
+    {
+      "id": "counts",
+      "rule": "metrics 必须 4 项（AI 通道固定 4）；parameters 非空；io_di / io_do 各最多 8 点；devices 建议 6 台（仅警告）。"
+    },
+    {
+      "id": "reference_integrity",
+      "rule": "DI.from、DO.maps、alarms.trigger.device 必须指向存在的 devices[].id；@alarm / @ready 为保留语义键。"
+    },
+    {
+      "id": "trigger_state",
+      "rule": "alarms.trigger.state 只能是 run / stop / fault；trigger:null 仅作字典。"
+    },
+    {
+      "id": "parameter_range",
+      "rule": "min ≤ value ≤ max 且 step > 0。"
+    },
+    {
+      "id": "silent_devices",
+      "rule": "未被任何 trigger 引用的设备列为警告：注入故障不会产生报警，属正确行为。"
+    },
+    {
+      "id": "refuse_overwrite",
+      "rule": "输出 index.html 已存在即拒绝覆盖，不删不改旧批次。"
+    },
+    {
+      "id": "assets_copy",
+      "rule": "--no-assets 跳过复制 61 份 SVG；--example 只打印规格示例。"
+    }
+  ],
+  "three_hard_rules": [
+    "IO 由状态派生，不靠猜；外部信号标静态占位。",
+    "报警是状态机，确认与恢复分离。",
+    "命令有门禁，反馈不等于执行。"
+  ],
+  "five_breakpoints_fixed": [
+    "报警计数硬编码 → trigger 派生活动报警",
+    "信号名正则猜 ON/OFF → from 绑定设备",
+    "DO 按数组下标对齐 → maps 语义绑定",
+    "只更新 values[0] → 4 项指标全部实时",
+    "43 套图内联成 1.31MB 单 JS → 资产分文件按需引用"
+  ],
+  "boundaries_must_declare": [
+    "不连 PLC，所有数值与状态为本地模拟。",
+    "位号是界面逻辑位号，不是 PLC 地址。",
+    "参数范围、报警策略、维护周期为设计推拟，须由工艺与设备负责人核实。",
+    "软件启停不可替代安全回路、实体急停与能量隔离。"
+  ],
+  "not_done_not_passed": [
+    "10 寸实机触控命中 / 手套 / 强光可读性",
+    "目标面板浏览器内核兼容与性能",
+    "全页面 × 全配色 × 全布局视觉复核",
+    "现场网络、PLC 通信、真实配方与联锁",
+    "厂商工程软件导入"
+  ],
+  "haiwell_workflow": [
+    "design_plan.py --suggest <recipe> 列模块与 requirements 骨架（不写项目源）。",
+    "design_plan.py --source 项目/project.json 做设计审查，退出码 0/3/1。",
+    "check_project_coverage.py 逐项核对需求覆盖。",
+    "build_project.py 输出目录必须不存在，追加式批次留痕。",
+    "open-editor / start_editor 打开设计视图，复制 svgdata 后由人工粘贴到厂商软件。"
+  ],
+  "haiwell_added_boundaries": [
+    "画布恒 1024×600；15 类原生控件；变量槽 unbound。",
+    "浏览器 DOM/SVG 不注入 svgdata；无原生类型模块 deferred + reason。",
+    "设计检查通过 != 海为渲染通过；native_acceptance: unverified。"
+  ],
+  "gap_discovery": "源技能有新增/变更时运行 scripts/scan_style_hpk_gaps.py --source <源技能路径>，见 style-hpk-gap-policy.md。"
+}

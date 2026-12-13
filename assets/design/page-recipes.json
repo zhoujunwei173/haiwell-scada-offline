@@ -1,0 +1,107 @@
+{
+  "schema": "haiwell-design-recipes/1.0",
+  "status": "proposed",
+  "native_acceptance": "unverified",
+  "canvas_px": [1024, 600],
+  "origin": "重写适配：配方分层（主要任务 / 核心与可选模块 / 布局建议 / 内容检查）参考来源技能，控件枚举、角色与 deferred 判定按海为 15 类重写",
+  "usage": "scripts/design_plan.py --suggest <recipe_id> 输出该配方的模块清单与 requirements 骨架；role 必须与 scripts/project_source.py 的 ROLES 一致",
+  "recipes": [
+    {
+      "id": "overview",
+      "version": "1.0.0",
+      "name": "运行总览",
+      "operator_tasks": ["确认当前对象与模式", "读取关键工艺量并判断可信度", "决定下一步去哪一页操作"],
+      "layout": "bottom-balanced",
+      "theme": "clear-blue",
+      "modules": [
+        { "id": "object_state", "name": "对象与状态", "priority": "core", "role": "indicator", "native_types": ["BitLamp", "WordLamp"], "check": "每个设备一行：位号 + 运行/停止/故障 + 通信状态，颜色不是唯一通道" },
+        { "id": "key_values", "name": "关键工艺量", "priority": "core", "role": "reading", "native_types": ["NumShowIput", "DataShowIput"], "check": "数值 + 单位 + 小数位；失联时标数据陈旧而不是显示 0" },
+        { "id": "primary_actions", "name": "主操作入口", "priority": "by_task", "role": "command", "native_types": ["FunBtn", "BitSw"], "check": "互斥动作成组，热区不相交，按下反馈即时" },
+        { "id": "production_summary", "name": "生产 / 任务摘要", "priority": "by_task", "role": "static", "native_types": ["TxtBlock"], "check": "摘要文字必须可单独复制与改字" },
+        { "id": "device_sketch", "name": "设备简图", "priority": "optional", "role": "graphic", "native_types": ["Shape"], "check": "设备与管路逐件 is_part:true，不烧进底图" },
+        { "id": "diagnostic_entry", "name": "诊断入口", "priority": "optional", "role": "navigation", "native_types": ["WinOpBtn"], "check": "目标页必须在本项目 pages 内存在" }
+      ],
+      "content_checks": ["什么设备", "什么模式", "读数是否可信", "关键量是多少", "下一步做什么"]
+    },
+    {
+      "id": "manual",
+      "version": "1.0.0",
+      "name": "手动 / 点动",
+      "operator_tasks": ["选择对象并切换手自动", "执行点动与保持动作", "确认动作是否被接受与生效"],
+      "layout": "bottom-balanced",
+      "theme": "clear-blue",
+      "modules": [
+        { "id": "object_mode", "name": "对象选择与模式", "priority": "core", "role": "command", "native_types": ["MutiSw", "BitSw"], "check": "手/自动档位必须有文字，不能只靠颜色或旋钮位置" },
+        { "id": "actions", "name": "动作与反馈", "priority": "core", "role": "command", "native_types": ["FunBtn", "BitSw"], "check": "按住点动，松开/取消/失焦/切页停止请求；请求已发与实际生效分开" },
+        { "id": "conditions", "name": "操作条件", "priority": "core", "role": "indicator", "native_types": ["BitLamp", "WordLamp"], "check": "禁止条件必须在附近可见，权限不足显示只读" },
+        { "id": "position", "name": "位置 / 工况", "priority": "by_task", "role": "reading", "native_types": ["NumShowIput", "DataShowIput"], "check": "数值单位与量程边界值逐项核对" },
+        { "id": "operation_events", "name": "操作事件", "priority": "optional", "role": "alarm", "native_types": ["TxtBlock", "FunBtn"], "check": "事件记录只做设计登记，不伪造已发生的成功" }
+      ],
+      "content_checks": ["能否看清当前选中对象", "点动是否会因切页而卡住", "条件不满足时按钮是否有可见原因"]
+    },
+    {
+      "id": "parameters",
+      "version": "1.0.0",
+      "name": "工艺参数",
+      "operator_tasks": ["按工艺分组找到参数", "在约束范围内编辑", "确认提交结果"],
+      "layout": "left-process",
+      "theme": "graphite",
+      "modules": [
+        { "id": "grouped_list", "name": "参数分组列表", "priority": "core", "role": "static", "native_types": ["TxtBlock"], "check": "分组标题与行标签分别用 TxtBlock，不能烘进底图" },
+        { "id": "editors", "name": "编辑与约束", "priority": "core", "role": "parameter", "native_types": ["NumShowIput", "WordSw"], "check": "读取值与编辑值分开；min/max/step 与小数位逐项登记" },
+        { "id": "commit_result", "name": "提交结果", "priority": "core", "role": "indicator", "native_types": ["WordLamp", "BitLamp"], "check": "输入中 / 未保存 / 已提交 / 已应用是四个不同状态" },
+        { "id": "identity_conditions", "name": "身份与条件", "priority": "by_task", "role": "static", "native_types": ["TxtBlock"], "check": "权限不足时输入框显示只读，不隐藏" },
+        { "id": "recipe_transfer", "name": "配方 / 传输", "priority": "optional", "role": "command", "native_types": ["FunBtn"], "check": "取消不写入；有后果操作需二次确认文案" }
+      ],
+      "content_checks": ["每个参数的单位与量程", "键盘弹出是否遮住正在编辑的对象", "取消后是否回到读取值"]
+    },
+    {
+      "id": "alarms",
+      "version": "1.0.0",
+      "name": "报警与事件",
+      "operator_tasks": ["区分当前报警与历史报警", "定位报警对象与优先级", "确认报警而不误清故障"],
+      "layout": "top-metrics",
+      "theme": "warm-grey",
+      "modules": [
+        { "id": "scope", "name": "当前 / 历史范围", "priority": "core", "role": "navigation", "native_types": ["WinOpBtn", "MutiSw"], "check": "实时与历史是两个独立范围，不能共用一个未标注的开关" },
+        { "id": "alarm_table", "name": "报警表", "priority": "core", "role": "static", "native_types": ["TxtBlock"], "check": "时间 / 对象 / 描述 / 优先级 / 活动 / 确认 / 恢复 七列逐项登记" },
+        { "id": "detail", "name": "报警详情", "priority": "core", "role": "indicator", "native_types": ["WordLamp", "BitLamp"], "check": "选中行与详情指向同一对象" },
+        { "id": "filter_ack", "name": "筛选与确认", "priority": "by_task", "role": "command", "native_types": ["FunBtn"], "check": "模拟确认只改确认状态，不清除故障条件" },
+        { "id": "trend_history", "name": "趋势 / 历史曲线", "priority": "optional", "role": "graphic", "native_types": [], "deferred": true, "reason": "无原生趋势或报警浏览控件采集样本", "check": "必须写 status:deferred + reason，不得映射到 MoveShape/RotateShape 后计为完成" }
+      ],
+      "content_checks": ["活动报警是否被确认", "确认操作是否改变故障状态", "空列表时是否有明确的空态文字"]
+    },
+    {
+      "id": "io",
+      "version": "1.0.0",
+      "name": "IO 通道",
+      "operator_tasks": ["按 DI/DO/AI/AO 定位通道", "区分基础值与有效值", "执行并解除强制"],
+      "layout": "left-process",
+      "theme": "graphite",
+      "modules": [
+        { "id": "type_selector", "name": "通道类型与对象选择", "priority": "core", "role": "navigation", "native_types": ["WinOpBtn", "MutiSw"], "check": "四类通道切换后表头同步变化" },
+        { "id": "channel_list", "name": "通道清单", "priority": "core", "role": "static", "native_types": ["TxtBlock"], "check": "位号 / 名称 / 类型 / 基础值 / 有效值逐列可编辑" },
+        { "id": "force", "name": "输出来源与强制", "priority": "core", "role": "command", "native_types": ["BitSw", "WordSw"], "check": "auto / on / off 三态；解除强制回基础值" },
+        { "id": "analog", "name": "模拟量", "priority": "by_task", "role": "reading", "native_types": ["NumShowIput", "DataShowIput"], "check": "断线、超量程、未知单独表达，不显示为 0" },
+        { "id": "quality", "name": "通道质量", "priority": "optional", "role": "indicator", "native_types": ["BitLamp", "WordLamp"], "check": "离线 / 陈旧与正常值分开" }
+      ],
+      "content_checks": ["强制状态是否醒目", "解除强制后是否回到基础值", "断线是否被误读为 0"]
+    },
+    {
+      "id": "maintenance",
+      "version": "1.0.0",
+      "name": "维护与诊断",
+      "operator_tasks": ["确认设备与软件信息", "查看连接诊断", "按权限执行维护动作"],
+      "layout": "top-metrics",
+      "theme": "warm-grey",
+      "modules": [
+        { "id": "system_info", "name": "系统设备信息", "priority": "core", "role": "static", "native_types": ["TxtBlock"], "check": "型号、版本、位号逐项写实际值；未知写待核实，不编造" },
+        { "id": "connection_diag", "name": "连接诊断", "priority": "core", "role": "indicator", "native_types": ["BitLamp", "WordLamp"], "check": "通信质量与设备状态分开；不显示伪成功" },
+        { "id": "maintenance_items", "name": "维护项目", "priority": "by_task", "role": "static", "native_types": ["TxtBlock"], "check": "周期未知时不虚构标准值" },
+        { "id": "session_permission", "name": "会话与权限", "priority": "optional", "role": "indicator", "native_types": ["WordLamp"], "check": "权限不足显示只读与原因" },
+        { "id": "event_aid", "name": "事件辅助", "priority": "optional", "role": "alarm", "native_types": ["TxtBlock", "FunBtn"], "check": "导出/复位等动作需登记，不生成脚本" }
+      ],
+      "content_checks": ["版本号是否可核对", "连接失败是否可定位到对象", "是否存在未验证却被写成已通过的检查项"]
+    }
+  ]
+}

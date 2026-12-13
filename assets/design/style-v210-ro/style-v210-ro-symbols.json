@@ -1,0 +1,951 @@
+{
+  "schema": "haiwell-scada-import/style-v210-ro-symbols/1.0",
+  "status": "reference_only",
+  "master_count": 8,
+  "drawing_rules": {
+    "style": "refined_pseudo_3d: 5-step steel/blue/light linear gradients, 3px outlines, elliptical ground shadow at 13% opacity, mechanical <g> layers kept separate",
+    "design_space": "240x280 for pumps/valves, 240x416 for tanks/filter, 304x416 for RO rack",
+    "ui_scale": "tanks 60x104, pumps 60x70, RO rack 76x104, valves 46x54",
+    "dynamic_parts": "level windows, indicator lamps, flow arrows and text are separate components layered above the neutral mechanical master",
+    "port_anchors": "declared in design-space pixels; converted to screen coordinates when instanced",
+    "engineering_caveat": "建议流程，仅用于本地模拟；预处理内部级数、阀组与实际管路待核实"
+  },
+  "masters": [
+    {
+      "id": "raw_tank",
+      "item_kind": "equipment",
+      "flow_node_ids": [
+        "raw_tank"
+      ],
+      "representation": "refined_pseudo_3d",
+      "source_file": "equipment/raw_tank.svg",
+      "plain_svg_copy": "equipment/raw_tank.svg",
+      "sha256": "b27479b5bdb81d7a91fde904756a0d6b833232564579eb7d810e31883135c181",
+      "design_size_px": [
+        240,
+        416
+      ],
+      "ui_size_px": [
+        60,
+        104
+      ],
+      "mechanical_layers": [
+        "shadow",
+        "legs",
+        "body",
+        "cover",
+        "gauge",
+        "ports"
+      ],
+      "svg_group_ids": [
+        "shadow",
+        "legs",
+        "body",
+        "cover",
+        "gauge",
+        "ports"
+      ],
+      "gradient_stops": {
+        "raw_tank_steel": [
+          "#94AAB7",
+          "#F4FAFC",
+          "#C8D8E0",
+          "#9CB3C0",
+          "#6E8D9E"
+        ],
+        "raw_tank_blue": [
+          "#225E8D",
+          "#5098C9",
+          "#367BA8",
+          "#184E75"
+        ],
+        "raw_tank_light": [
+          "#EEF6F9",
+          "#8EA7B5"
+        ]
+      },
+      "outline_colors": [
+        "#6B8999",
+        "#718E9E",
+        "#718F9E",
+        "#7894A3",
+        "#7895A4",
+        "#F1F8FB",
+        "#F6FCFF"
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "anchor_px": [
+            0,
+            280
+          ]
+        },
+        {
+          "id": "out",
+          "anchor_px": [
+            240,
+            280
+          ]
+        }
+      ],
+      "states": [
+        "neutral_mechanical"
+      ],
+      "instances": [
+        {
+          "page_id": "overview",
+          "component_id": "eq_raw_tank",
+          "rect": [
+            198,
+            354,
+            60,
+            104
+          ]
+        }
+      ],
+      "separate_indicator_layers": [],
+      "separate_label_layers": [
+        "eq_label_raw_tank"
+      ]
+    },
+    {
+      "id": "feed_pump",
+      "item_kind": "equipment",
+      "flow_node_ids": [
+        "feed_pump"
+      ],
+      "representation": "refined_pseudo_3d",
+      "source_file": "equipment/feed_pump.svg",
+      "plain_svg_copy": "equipment/feed_pump.svg",
+      "sha256": "3d5d94609f57e53b9198b9b3fae2d17b50c038f9b86a5400e35c039878f11005",
+      "design_size_px": [
+        240,
+        280
+      ],
+      "ui_size_px": [
+        60,
+        70
+      ],
+      "mechanical_layers": [
+        "shadow",
+        "outlet",
+        "base",
+        "motor",
+        "casing",
+        "inlet"
+      ],
+      "svg_group_ids": [
+        "shadow",
+        "outlet",
+        "base",
+        "motor",
+        "casing",
+        "inlet"
+      ],
+      "gradient_stops": {
+        "feed_pump_steel": [
+          "#94AAB7",
+          "#F4FAFC",
+          "#C8D8E0",
+          "#9CB3C0",
+          "#6E8D9E"
+        ],
+        "feed_pump_blue": [
+          "#225E8D",
+          "#5098C9",
+          "#367BA8",
+          "#184E75"
+        ],
+        "feed_pump_light": [
+          "#EEF6F9",
+          "#8EA7B5"
+        ]
+      },
+      "outline_colors": [
+        "#225F89",
+        "#245D83",
+        "#336F95",
+        "#718FA2",
+        "#71ACD0",
+        "#7493A5",
+        "#CCDEE7"
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "anchor_px": [
+            0,
+            160
+          ]
+        },
+        {
+          "id": "out",
+          "anchor_px": [
+            240,
+            160
+          ]
+        }
+      ],
+      "states": [
+        "neutral_mechanical"
+      ],
+      "instances": [
+        {
+          "page_id": "overview",
+          "component_id": "eq_feed_pump",
+          "rect": [
+            286,
+            384,
+            60,
+            70
+          ]
+        },
+        {
+          "page_id": "manual",
+          "component_id": "eq_feed_pump",
+          "rect": [
+            196,
+            298,
+            46,
+            54
+          ]
+        }
+      ],
+      "separate_indicator_layers": [
+        "feed_feedback_lamp"
+      ],
+      "separate_label_layers": [
+        "eq_label_feed_pump"
+      ]
+    },
+    {
+      "id": "pre_filter",
+      "item_kind": "equipment",
+      "flow_node_ids": [
+        "pre_filter"
+      ],
+      "representation": "refined_pseudo_3d",
+      "source_file": "equipment/pre_filter.svg",
+      "plain_svg_copy": "equipment/pre_filter.svg",
+      "sha256": "5fc0baa6fc06fced3f529fe2f19e44638828b6c71229770529c76ee4e0fae070",
+      "design_size_px": [
+        240,
+        416
+      ],
+      "ui_size_px": [
+        60,
+        104
+      ],
+      "mechanical_layers": [
+        "shadow",
+        "stand",
+        "vessel",
+        "head",
+        "ports"
+      ],
+      "svg_group_ids": [
+        "shadow",
+        "stand",
+        "vessel",
+        "head",
+        "ports"
+      ],
+      "gradient_stops": {
+        "pre_filter_steel": [
+          "#94AAB7",
+          "#F4FAFC",
+          "#C8D8E0",
+          "#9CB3C0",
+          "#6E8D9E"
+        ],
+        "pre_filter_blue": [
+          "#225E8D",
+          "#5098C9",
+          "#367BA8",
+          "#184E75"
+        ],
+        "pre_filter_light": [
+          "#EEF6F9",
+          "#8EA7B5"
+        ]
+      },
+      "outline_colors": [
+        "#1F5B7D",
+        "#275D7D",
+        "#7897A7",
+        "#7D9DAF",
+        "#8BBBD5"
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "anchor_px": [
+            0,
+            280
+          ]
+        },
+        {
+          "id": "out",
+          "anchor_px": [
+            240,
+            280
+          ]
+        }
+      ],
+      "states": [
+        "neutral_mechanical"
+      ],
+      "instances": [
+        {
+          "page_id": "overview",
+          "component_id": "eq_pre_filter",
+          "rect": [
+            374,
+            354,
+            60,
+            104
+          ]
+        }
+      ],
+      "separate_indicator_layers": [],
+      "separate_label_layers": [
+        "eq_label_pre_filter"
+      ]
+    },
+    {
+      "id": "hp_pump",
+      "item_kind": "equipment",
+      "flow_node_ids": [
+        "hp_pump"
+      ],
+      "representation": "refined_pseudo_3d",
+      "source_file": "equipment/hp_pump.svg",
+      "plain_svg_copy": "equipment/hp_pump.svg",
+      "sha256": "f0616e73c0e295bc226f2b1f121bed1160b73e2b20c9cd784c676843c4169789",
+      "design_size_px": [
+        240,
+        280
+      ],
+      "ui_size_px": [
+        60,
+        70
+      ],
+      "mechanical_layers": [
+        "shadow",
+        "base",
+        "stack",
+        "motor",
+        "ports"
+      ],
+      "svg_group_ids": [
+        "shadow",
+        "base",
+        "stack",
+        "motor",
+        "ports"
+      ],
+      "gradient_stops": {
+        "hp_pump_steel": [
+          "#94AAB7",
+          "#F4FAFC",
+          "#C8D8E0",
+          "#9CB3C0",
+          "#6E8D9E"
+        ],
+        "hp_pump_blue": [
+          "#225E8D",
+          "#5098C9",
+          "#367BA8",
+          "#184E75"
+        ],
+        "hp_pump_light": [
+          "#EEF6F9",
+          "#8EA7B5"
+        ]
+      },
+      "outline_colors": [
+        "#285F85",
+        "#4B6F84",
+        "#698798",
+        "#718FA2",
+        "#728F9F",
+        "#7F9EAF",
+        "#80B1D0"
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "anchor_px": [
+            0,
+            160
+          ]
+        },
+        {
+          "id": "out",
+          "anchor_px": [
+            240,
+            160
+          ]
+        }
+      ],
+      "states": [
+        "neutral_mechanical"
+      ],
+      "instances": [
+        {
+          "page_id": "overview",
+          "component_id": "eq_hp_pump",
+          "rect": [
+            462,
+            384,
+            60,
+            70
+          ]
+        },
+        {
+          "page_id": "manual",
+          "component_id": "eq_hp_pump",
+          "rect": [
+            196,
+            355,
+            46,
+            54
+          ]
+        }
+      ],
+      "separate_indicator_layers": [
+        "hp_feedback_lamp"
+      ],
+      "separate_label_layers": [
+        "eq_label_hp_pump"
+      ]
+    },
+    {
+      "id": "ro_membrane",
+      "item_kind": "equipment",
+      "flow_node_ids": [
+        "ro_membrane"
+      ],
+      "representation": "refined_pseudo_3d",
+      "source_file": "equipment/ro_membrane.svg",
+      "plain_svg_copy": "equipment/ro_membrane.svg",
+      "sha256": "8e2df231f5c337990e7be1ec4a1c313732a20d0688825804fc3f11fa22cd9003",
+      "design_size_px": [
+        304,
+        416
+      ],
+      "ui_size_px": [
+        76,
+        104
+      ],
+      "mechanical_layers": [
+        "shadow",
+        "rack",
+        "tubes",
+        "manifolds"
+      ],
+      "svg_group_ids": [
+        "shadow",
+        "rack",
+        "tubes",
+        "manifolds"
+      ],
+      "gradient_stops": {
+        "ro_membrane_steel": [
+          "#94AAB7",
+          "#F4FAFC",
+          "#C8D8E0",
+          "#9CB3C0",
+          "#6E8D9E"
+        ],
+        "ro_membrane_blue": [
+          "#225E8D",
+          "#5098C9",
+          "#367BA8",
+          "#184E75"
+        ],
+        "ro_membrane_light": [
+          "#EEF6F9",
+          "#8EA7B5"
+        ]
+      },
+      "outline_colors": [
+        "#47799A",
+        "#567F98",
+        "#5B95B8",
+        "#6B91A7",
+        "#7893A3",
+        "#82A8BD",
+        "#F5FBFD"
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "anchor_px": [
+            0,
+            280
+          ]
+        },
+        {
+          "id": "out",
+          "anchor_px": [
+            304,
+            280
+          ]
+        },
+        {
+          "id": "concentrate",
+          "anchor_px": [
+            152,
+            416
+          ]
+        }
+      ],
+      "states": [
+        "neutral_mechanical"
+      ],
+      "instances": [
+        {
+          "page_id": "overview",
+          "component_id": "eq_ro_membrane",
+          "rect": [
+            550,
+            354,
+            76,
+            104
+          ]
+        }
+      ],
+      "separate_indicator_layers": [],
+      "separate_label_layers": [
+        "eq_label_ro_membrane"
+      ]
+    },
+    {
+      "id": "product_tank",
+      "item_kind": "equipment",
+      "flow_node_ids": [
+        "product_tank"
+      ],
+      "representation": "refined_pseudo_3d",
+      "source_file": "equipment/product_tank.svg",
+      "plain_svg_copy": "equipment/product_tank.svg",
+      "sha256": "508b69f1c8e09bcd5cef8017e985629015744c63630b00b700f1481e785409db",
+      "design_size_px": [
+        240,
+        416
+      ],
+      "ui_size_px": [
+        60,
+        104
+      ],
+      "mechanical_layers": [
+        "shadow",
+        "legs",
+        "body",
+        "cover",
+        "gauge",
+        "ports"
+      ],
+      "svg_group_ids": [
+        "shadow",
+        "legs",
+        "body",
+        "cover",
+        "gauge",
+        "ports"
+      ],
+      "gradient_stops": {
+        "product_tank_steel": [
+          "#94AAB7",
+          "#F4FAFC",
+          "#C8D8E0",
+          "#9CB3C0",
+          "#6E8D9E"
+        ],
+        "product_tank_blue": [
+          "#225E8D",
+          "#5098C9",
+          "#367BA8",
+          "#184E75"
+        ],
+        "product_tank_light": [
+          "#EEF6F9",
+          "#8EA7B5"
+        ]
+      },
+      "outline_colors": [
+        "#6B8999",
+        "#718E9E",
+        "#718F9E",
+        "#7894A3",
+        "#7895A4",
+        "#F1F8FB",
+        "#F6FCFF"
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "anchor_px": [
+            0,
+            280
+          ]
+        },
+        {
+          "id": "out",
+          "anchor_px": [
+            240,
+            280
+          ]
+        }
+      ],
+      "states": [
+        "neutral_mechanical"
+      ],
+      "instances": [
+        {
+          "page_id": "overview",
+          "component_id": "eq_product_tank",
+          "rect": [
+            682,
+            354,
+            60,
+            104
+          ]
+        }
+      ],
+      "separate_indicator_layers": [],
+      "separate_label_layers": [
+        "eq_label_product_tank"
+      ]
+    },
+    {
+      "id": "inlet_valve",
+      "item_kind": "equipment",
+      "flow_node_ids": [
+        "inlet_valve"
+      ],
+      "representation": "refined_pseudo_3d",
+      "source_file": "equipment/inlet_valve.svg",
+      "plain_svg_copy": "equipment/inlet_valve.svg",
+      "sha256": "173f4297c4cec886fe5ed9e2331ac8d490df04c289a24ed2ba134fb8a4fa9be7",
+      "design_size_px": [
+        240,
+        280
+      ],
+      "ui_size_px": [
+        46,
+        54
+      ],
+      "mechanical_layers": [
+        "shadow",
+        "body",
+        "actuator"
+      ],
+      "svg_group_ids": [
+        "shadow",
+        "body",
+        "actuator"
+      ],
+      "gradient_stops": {
+        "inlet_valve_steel": [
+          "#94AAB7",
+          "#F4FAFC",
+          "#C8D8E0",
+          "#9CB3C0",
+          "#6E8D9E"
+        ],
+        "inlet_valve_blue": [
+          "#225E8D",
+          "#5098C9",
+          "#367BA8",
+          "#184E75"
+        ],
+        "inlet_valve_light": [
+          "#EEF6F9",
+          "#8EA7B5"
+        ]
+      },
+      "outline_colors": [
+        "#2E668D",
+        "#6D8C9E",
+        "#7895A6",
+        "#78AECE"
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "anchor_px": [
+            0,
+            197
+          ]
+        },
+        {
+          "id": "out",
+          "anchor_px": [
+            240,
+            197
+          ]
+        }
+      ],
+      "states": [
+        "neutral_mechanical"
+      ],
+      "instances": [
+        {
+          "page_id": "manual",
+          "component_id": "eq_inlet_valve",
+          "rect": [
+            196,
+            412,
+            46,
+            54
+          ]
+        }
+      ],
+      "separate_indicator_layers": [],
+      "separate_label_layers": [
+        "manual_name_inlet"
+      ]
+    },
+    {
+      "id": "flush_valve",
+      "item_kind": "equipment",
+      "flow_node_ids": [
+        "flush_valve"
+      ],
+      "representation": "refined_pseudo_3d",
+      "source_file": "equipment/flush_valve.svg",
+      "plain_svg_copy": "equipment/flush_valve.svg",
+      "sha256": "256d6760a4a5df8f7acfcca024c64058390ab66dea04c5de9513eada48458f3b",
+      "design_size_px": [
+        240,
+        280
+      ],
+      "ui_size_px": [
+        46,
+        54
+      ],
+      "mechanical_layers": [
+        "shadow",
+        "body",
+        "actuator"
+      ],
+      "svg_group_ids": [
+        "shadow",
+        "body",
+        "actuator"
+      ],
+      "gradient_stops": {
+        "flush_valve_steel": [
+          "#94AAB7",
+          "#F4FAFC",
+          "#C8D8E0",
+          "#9CB3C0",
+          "#6E8D9E"
+        ],
+        "flush_valve_blue": [
+          "#225E8D",
+          "#5098C9",
+          "#367BA8",
+          "#184E75"
+        ],
+        "flush_valve_light": [
+          "#EEF6F9",
+          "#8EA7B5"
+        ]
+      },
+      "outline_colors": [
+        "#2E668D",
+        "#6D8C9E",
+        "#7895A6",
+        "#78AECE"
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "anchor_px": [
+            0,
+            197
+          ]
+        },
+        {
+          "id": "out",
+          "anchor_px": [
+            240,
+            197
+          ]
+        }
+      ],
+      "states": [
+        "neutral_mechanical"
+      ],
+      "instances": [
+        {
+          "page_id": "manual",
+          "component_id": "eq_flush_valve",
+          "rect": [
+            196,
+            469,
+            46,
+            54
+          ]
+        }
+      ],
+      "separate_indicator_layers": [],
+      "separate_label_layers": [
+        "manual_name_flush"
+      ]
+    }
+  ],
+  "process_flow": {
+    "source_file": "process-flow.html",
+    "node_count": 9,
+    "connection_count": 7,
+    "nodes": [
+      {
+        "id": "ro_system",
+        "name": "小型RO纯水系统",
+        "level": "system",
+        "parent_id": null,
+        "ports": [
+          "raw_supply",
+          "concentrate_drain"
+        ]
+      },
+      {
+        "id": "raw_tank",
+        "name": "原水箱",
+        "level": "equipment",
+        "parent_id": "ro_system",
+        "ports": [
+          "in",
+          "out"
+        ]
+      },
+      {
+        "id": "feed_pump",
+        "name": "原水泵",
+        "level": "equipment",
+        "parent_id": "ro_system",
+        "ports": [
+          "in",
+          "out"
+        ]
+      },
+      {
+        "id": "pre_filter",
+        "name": "预处理滤罐",
+        "level": "equipment",
+        "parent_id": "ro_system",
+        "ports": [
+          "in",
+          "out"
+        ]
+      },
+      {
+        "id": "hp_pump",
+        "name": "高压泵",
+        "level": "equipment",
+        "parent_id": "ro_system",
+        "ports": [
+          "in",
+          "out"
+        ]
+      },
+      {
+        "id": "ro_membrane",
+        "name": "RO膜组",
+        "level": "equipment",
+        "parent_id": "ro_system",
+        "ports": [
+          "in",
+          "out",
+          "concentrate"
+        ]
+      },
+      {
+        "id": "product_tank",
+        "name": "产水箱",
+        "level": "equipment",
+        "parent_id": "ro_system",
+        "ports": [
+          "in",
+          "out"
+        ]
+      },
+      {
+        "id": "inlet_valve",
+        "name": "进水阀（安装点待核实）",
+        "level": "equipment",
+        "parent_id": "ro_system",
+        "ports": [
+          "in",
+          "out"
+        ]
+      },
+      {
+        "id": "flush_valve",
+        "name": "冲洗阀（安装点待核实）",
+        "level": "equipment",
+        "parent_id": "ro_system",
+        "ports": [
+          "in",
+          "out"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from_node": "ro_system",
+        "from_port": "raw_supply",
+        "to_node": "raw_tank",
+        "to_port": "in",
+        "medium": "原水"
+      },
+      {
+        "from_node": "raw_tank",
+        "from_port": "out",
+        "to_node": "feed_pump",
+        "to_port": "in",
+        "medium": "原水"
+      },
+      {
+        "from_node": "feed_pump",
+        "from_port": "out",
+        "to_node": "pre_filter",
+        "to_port": "in",
+        "medium": "加压原水"
+      },
+      {
+        "from_node": "pre_filter",
+        "from_port": "out",
+        "to_node": "hp_pump",
+        "to_port": "in",
+        "medium": "预处理出水"
+      },
+      {
+        "from_node": "hp_pump",
+        "from_port": "out",
+        "to_node": "ro_membrane",
+        "to_port": "in",
+        "medium": "高压进水"
+      },
+      {
+        "from_node": "ro_membrane",
+        "from_port": "out",
+        "to_node": "product_tank",
+        "to_port": "in",
+        "medium": "RO产水"
+      },
+      {
+        "from_node": "ro_membrane",
+        "from_port": "concentrate",
+        "to_node": "ro_system",
+        "to_port": "concentrate_drain",
+        "medium": "浓水排放"
+      }
+    ]
+  }
+}

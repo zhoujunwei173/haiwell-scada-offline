@@ -1,0 +1,243 @@
+{
+ "schema": "haiwell-hpk-tokens/1.0",
+ "source": "assets/themes.json + THEMES/AA_FIX in assets/template.html",
+ "slot_count": 14,
+ "slots": [
+  "bg",
+  "paper",
+  "soft",
+  "ink",
+  "muted",
+  "line",
+  "nav",
+  "accent",
+  "on",
+  "metal",
+  "metal2",
+  "edge",
+  "material",
+  "flow"
+ ],
+ "slot_roles": {
+  "bg": "页面底色",
+  "paper": "卡片/面板底",
+  "soft": "表头/输入底",
+  "ink": "主文字与图标",
+  "muted": "次要文字（面包屑/徽标/提示）",
+  "line": "描边与分隔",
+  "nav": "状态栏与导航底",
+  "accent": "主强调（当前页/主命令/可写字段）",
+  "on": "强调底上的文字",
+  "metal": "设备金属亮面",
+  "metal2": "设备金属暗面",
+  "edge": "设备轮廓线",
+  "material": "物料/工件色",
+  "flow": "管流/介质色"
+ },
+ "device_only_slots": [
+  "metal",
+  "metal2",
+  "edge",
+  "material",
+  "flow"
+ ],
+ "themes": {
+  "navy": {
+   "name": "深蓝青蓝",
+   "bg": "#0c2234",
+   "paper": "#163347",
+   "soft": "#102a3c",
+   "ink": "#ecf5fa",
+   "muted": "#adc3cf",
+   "line": "#39596c",
+   "nav": "#071c2c",
+   "accent": "#42bdd0",
+   "on": "#082b38",
+   "metal": "#b4c9d5",
+   "metal2": "#7798ac",
+   "edge": "#97b8ca",
+   "material": "#d7b16b",
+   "flow": "#42bdd0",
+   "contrast": {
+    "ink_on_bg": 14.69,
+    "ink_on_paper": 11.89,
+    "muted_on_bg": 8.87,
+    "muted_on_paper": 7.18,
+    "on_on_accent": 6.67
+   },
+   "contrast_warnings": []
+  },
+  "light": {
+   "name": "浅灰青绿",
+   "bg": "#edf2ef",
+   "paper": "#ffffff",
+   "soft": "#f5f8f6",
+   "ink": "#264039",
+   "muted": "#5f786e",
+   "line": "#cbdad2",
+   "nav": "#28483e",
+   "accent": "#218a78",
+   "on": "#ffffff",
+   "metal": "#c5d5ce",
+   "metal2": "#92ad9f",
+   "edge": "#698b79",
+   "material": "#cbb081",
+   "flow": "#218a78",
+   "contrast": {
+    "ink_on_bg": 9.89,
+    "ink_on_paper": 11.2,
+    "muted_on_bg": 4.22,
+    "muted_on_paper": 4.77,
+    "on_on_accent": 4.22
+   },
+   "contrast_warnings": [
+    "muted/bg=4.22 < AA 4.5",
+    "on/accent=4.22 < AA 4.5"
+   ]
+  },
+  "graphite": {
+   "name": "石墨灰橙",
+   "bg": "#20282d",
+   "paper": "#2b363e",
+   "soft": "#242e35",
+   "ink": "#edf3f5",
+   "muted": "#b9c8d0",
+   "line": "#4b616e",
+   "nav": "#121d24",
+   "accent": "#dfaa62",
+   "on": "#202c33",
+   "metal": "#a8bec9",
+   "metal2": "#6f8e9d",
+   "edge": "#a0bac7",
+   "material": "#ddb977",
+   "flow": "#dfaa62",
+   "contrast": {
+    "ink_on_bg": 13.36,
+    "ink_on_paper": 11.02,
+    "muted_on_bg": 8.72,
+    "muted_on_paper": 7.2,
+    "on_on_accent": 6.85
+   },
+   "contrast_warnings": []
+  },
+  "warm": {
+   "name": "暖灰琥珀",
+   "bg": "#f0ede6",
+   "paper": "#fffefa",
+   "soft": "#f8f5ed",
+   "ink": "#454438",
+   "muted": "#73705e",
+   "line": "#d9d5c7",
+   "nav": "#464737",
+   "accent": "#97741d",
+   "on": "#ffffff",
+   "metal": "#cfcfc0",
+   "metal2": "#a4aa96",
+   "edge": "#7c846c",
+   "material": "#d4ae67",
+   "flow": "#97741d",
+   "contrast": {
+    "ink_on_bg": 8.4,
+    "ink_on_paper": 9.74,
+    "muted_on_bg": 4.27,
+    "muted_on_paper": 4.94,
+    "on_on_accent": 4.35
+   },
+   "contrast_warnings": [
+    "muted/bg=4.27 < AA 4.5",
+    "on/accent=4.35 < AA 4.5"
+   ]
+  },
+  "blue": {
+   "name": "蓝白精密",
+   "bg": "#eaf0f7",
+   "paper": "#ffffff",
+   "soft": "#f3f7fc",
+   "ink": "#243b58",
+   "muted": "#5d728b",
+   "line": "#ccd8e8",
+   "nav": "#203c60",
+   "accent": "#216bb1",
+   "on": "#ffffff",
+   "metal": "#c5d5e4",
+   "metal2": "#8fa9c3",
+   "edge": "#6785a3",
+   "material": "#c5ae7a",
+   "flow": "#216bb1",
+   "contrast": {
+    "ink_on_bg": 9.94,
+    "ink_on_paper": 11.4,
+    "muted_on_bg": 4.31,
+    "muted_on_paper": 4.95,
+    "on_on_accent": 5.52
+   },
+   "contrast_warnings": [
+    "muted/bg=4.31 < AA 4.5"
+   ]
+  },
+  "sage": {
+   "name": "灰绿洁净",
+   "bg": "#edf2ee",
+   "paper": "#ffffff",
+   "soft": "#f3f7f3",
+   "ink": "#2a4437",
+   "muted": "#5c7466",
+   "line": "#cbd9ce",
+   "nav": "#2a4438",
+   "accent": "#427b53",
+   "on": "#ffffff",
+   "metal": "#c9d8cd",
+   "metal2": "#9ab7a4",
+   "edge": "#6a8c76",
+   "material": "#cbb283",
+   "flow": "#427b53",
+   "contrast": {
+    "ink_on_bg": 9.36,
+    "ink_on_paper": 10.6,
+    "muted_on_bg": 4.47,
+    "muted_on_paper": 5.07,
+    "on_on_accent": 5.01
+   },
+   "contrast_warnings": [
+    "muted/bg=4.47 < AA 4.5"
+   ]
+  }
+ },
+ "aa_fix": {
+  "note": "四套浅色主题的 muted 与 on/accent 低于 WCAG AA 4.5（10 寸屏+车间光照下属临界）。下表为压深至 ≥4.6 的替换值，其余令牌不变。",
+  "threshold": "4.6",
+  "overrides": {
+   "light": {
+    "muted": "#597167",
+    "accent": "#1f8372"
+   },
+   "warm": {
+    "muted": "#6d6a59",
+    "accent": "#916f1c"
+   },
+   "blue": {
+    "muted": "#596d85"
+   },
+   "sage": {
+    "muted": "#5a7264"
+   }
+  }
+ },
+ "status_color": {
+  "fault": "#b3261e",
+  "forced_output": "#8a5a00"
+ },
+ "rules": [
+  "Every colour comes from a slot; no component hardcodes a hex value.",
+  "Status is colour + text dual-channel; never colour alone.",
+  "Value boxes reserve sign + max digits + decimals; no #### or truncated numbers.",
+  "Do not treat 'run = green / fault = red' as a cross-device universal standard."
+ ],
+ "haiwell_adaptation": {
+  "note": "These 14 slots are browser CSS variables, NOT the haiwell 44-colour token table.",
+  "must": "Map to components[].colors with keys that hit the platform recolor whitelist; the fault red must also be written as text/shape, not colour alone.",
+  "contrast": "The four light themes fail muted/bg AA 4.5; the AA overrides (threshold 4.6) are the recommended starting point, and contrast must be recomputed for the target theme."
+ },
+ "native_acceptance": "unverified",
+ "evidence_level": "reference_only"
+}

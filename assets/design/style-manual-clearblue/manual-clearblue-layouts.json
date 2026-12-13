@@ -1,0 +1,162 @@
+{
+  "schema": "haiwell-manual-clearblue-layouts/1.0",
+  "canvas": [1024, 600],
+  "coordinate": "全部 rect 为 [left, top, right, bottom]，单位 px，原点为画布左上角；与项目源 components[].rect 同一口径",
+  "variants": {
+    "a-approved-r7": {
+      "name": "A · 双段头部 + 内缩圆角导航（2026-11-17 定稿批次 build-r7）",
+      "screen": "a-approved-look-r7.png",
+      "regions": {
+        "header": [0, 0, 1024, 64],
+        "alarm_strip": [0, 64, 1024, 96],
+        "title_zone": [0, 96, 1024, 176],
+        "nav": [0, 64, 160, 600],
+        "content": [180, 176, 1008, 600]
+      },
+      "header_items": {
+        "brand": [16, 12, 500, 46],
+        "meta": [520, 20, 800, 44],
+        "state": [810, 20, 1008, 44],
+        "alarm_msg": [180, 68, 1008, 90],
+        "title": [180, 106, 810, 136],
+        "subtitle": [180, 142, 1004, 164]
+      },
+      "nav": {
+        "control": {"type": "WinOpBtn", "role": "navigation"},
+        "item_rect": {"x0": 8, "y_off": -2, "x1": 152, "y_off2": 96},
+        "item_size": [144, 98],
+        "top": 100,
+        "step": 100,
+        "radius": 8,
+        "items": [
+          [8, 98, 152, 196],
+          [8, 198, 152, 296],
+          [8, 298, 152, 396],
+          [8, 398, 152, 496],
+          [8, 498, 152, 596]
+        ]
+      },
+      "toolbar": {
+        "cycle_stop": [820, 104, 1004, 152],
+        "single_control_title": [190, 168, 310, 206],
+        "single_control_note": [316, 170, 780, 206],
+        "mode_auto": [782, 166, 884, 214],
+        "mode_manual": [890, 166, 992, 214]
+      },
+      "card_grid": {
+        "rows": 2, "cols": 3,
+        "origin": [184, 216], "size": [266, 148], "pitch": [274, 156],
+        "internals": {
+          "name": [10, 4, 168, 28],
+          "badge": [178, 4, 256, 28],
+          "value": [12, 26, 176, 74],
+          "unit": [180, 38, 254, 68],
+          "condition": [10, 76, 258, 98],
+          "btn_start": [8, 98, 90, 146],
+          "btn_stop": [96, 98, 178, 146],
+          "btn_fault": [184, 98, 258, 146]
+        }
+      },
+      "opbar": {
+        "hint": [188, 514, 1004, 536],
+        "state_line1": [224, 542, 520, 566],
+        "state_line2": [224, 566, 520, 588],
+        "buttons": [
+          {"id": "op_start", "rect": [536, 542, 623, 590], "text": "启动", "face": "primary"},
+          {"id": "op_stop", "rect": [631, 542, 718, 590], "text": "停止", "face": "neutral"},
+          {"id": "op_reset", "rect": [726, 542, 813, 590], "text": "复位", "face": "neutral"},
+          {"id": "op_alarm", "rect": [821, 542, 908, 590], "text": "报警 N", "face": "neutral"},
+          {"id": "op_alarm_page", "rect": [916, 542, 1003, 590], "text": "报警页", "face": "neutral"}
+        ]
+      },
+      "deviations": []
+    },
+    "b-screenshot-20261117": {
+      "name": "B · 单段深色头部 + 全高导航 + 底部图标按钮条（2026-11-17 第二张效果图）",
+      "screen": "b-manual-page-20261117.png",
+      "measure_note": "截图板面 1024x610，去掉 18px 左偏移与 50px 上偏移后代入 1024x600；单值误差 ±2px",
+      "regions": {
+        "header": [0, 0, 1024, 44],
+        "nav": [0, 44, 120, 600],
+        "content": [137, 44, 1006, 600]
+      },
+      "header_items": {
+        "icon_badge": [16, 8, 42, 34],
+        "brand": [52, 10, 300, 36],
+        "brand_code": [312, 12, 400, 34],
+        "meta": [690, 12, 880, 34],
+        "clock": [940, 12, 1008, 34]
+      },
+      "nav": {
+        "control": {"type": "WinOpBtn", "role": "navigation"},
+        "item_size": [120, 110],
+        "top": 46,
+        "step": 110,
+        "radius": 0,
+        "accent_bar": [0, 0, 3, 110],
+        "items": [
+          [0, 46, 120, 156],
+          [0, 156, 120, 266],
+          [0, 266, 120, 376],
+          [0, 376, 120, 486],
+          [0, 486, 120, 596]
+        ]
+      },
+      "title_zone": {
+        "accent_bar": [137, 48, 141, 68],
+        "title": [150, 46, 700, 70],
+        "subtitle": [150, 70, 460, 88],
+        "ghost_a": [810, 50, 888, 76],
+        "ghost_b": [896, 50, 974, 76]
+      },
+      "single_control_bar": {
+        "rect": [137, 99, 1006, 141],
+        "title": [150, 108, 300, 132],
+        "note": [306, 110, 600, 132],
+        "mode_auto": [843, 110, 921, 140],
+        "mode_manual": [929, 110, 1002, 140]
+      },
+      "card_grid": {
+        "rows": 2, "cols": 3,
+        "origin": [137, 151], "size": [282, 169], "pitch": [294, 180],
+        "internals": {
+          "name": [14, 8, 170, 32],
+          "badge": [190, 8, 270, 32],
+          "value": [14, 36, 96, 76],
+          "unit": [98, 52, 176, 72],
+          "condition": [14, 96, 272, 120],
+          "btn_start": [14, 129, 96, 165],
+          "btn_stop": [104, 129, 186, 165],
+          "btn_fault": [194, 129, 276, 165]
+        }
+      },
+      "opbar": {
+        "hint": [137, 501, 1006, 517],
+        "status_card": [137, 537, 496, 587],
+        "status_icon": [150, 549, 176, 575],
+        "status_line1": [186, 543, 486, 565],
+        "status_line2": [186, 565, 486, 585],
+        "buttons": [
+          {"id": "op_start", "rect": [508, 537, 599, 587], "text": "启动", "face": "accent"},
+          {"id": "op_stop", "rect": [611, 537, 700, 587], "text": "停止", "face": "disabled"},
+          {"id": "op_reset", "rect": [713, 537, 802, 587], "text": "复位", "face": "ghost"},
+          {"id": "op_alarm", "rect": [815, 537, 904, 587], "text": "报警 0", "face": "ghost"},
+          {"id": "op_alarm_page", "rect": [917, 537, 1006, 587], "text": "报警页", "face": "ghost"}
+        ]
+      },
+      "deviations": [
+        {"item": "卡内三按钮高度", "measured": 36, "gate": "C07",
+         "why": "截图 36px，低于触区 >=48 的硬约束",
+         "resolved": "落地时按钮抬到 48（卡片高度 169 -> 181，条件行与按钮行不改横向位置）",
+         "resolved_rects": {"btn_start": [14, 129, 96, 177],
+                            "btn_stop": [104, 129, 186, 177],
+                            "btn_fault": [194, 129, 276, 177]}}
+      ]
+    }
+  },
+  "notes": [
+    "两个变体共用同一套 palette / faces / 控件映射，只换头部、导航、卡片密度与底栏形态",
+    "变体选择：宽度紧、要 2x3 大卡 → B；要活动报警条与标题带背景 → A",
+    "两变体的按钮配色完全一致，禁止混用第三套绿色或第三套蓝色"
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "schema": "haiwell-hpk-gate-semantics/1.0",
+  "source": "scripts/verify.cjs (byte-exact archive)",
+  "static_call_sites": 54,
+  "runtime_assertions_measured": 60,
+  "runtime_fail": 0,
+  "evidence_level": "reference_only",
+  "native_acceptance": "unverified",
+  "sections": {
+    "initial-render-and-navigation": 12,
+    "manual-gates": 4,
+    "parameter-two-stage-write": 9,
+    "io-derivation-and-force": 9,
+    "alarm-state-machine": 9,
+    "reset-semantics": 4,
+    "maintenance": 6,
+    "design-tokens": 1
+  },
+  "gate_id_source": "references/design/quality-review.md C01..C20",
+  "mapping_policy": [
+    "analogue 只表示『本技能存在同方向的检查项』，不等于海为端已实现或已通过。",
+    "manual_review 表示来源断言依赖浏览器 DOM / 对话框行为，海为侧须人工复核。",
+    "not_transferable 表示来源的异常兜底分支，无对应设计检查，不记入完成数。",
+    "C19 特别约束：报警浏览 / 趋势无原生控件，映射只用于审查 deferred 登记，不得当作已实现。",
+    "jsdom 60 项通过只证明来源原型的逻辑与 DOM 结构，不证明排版，更不证明海为渲染。"
+  ],
+  "haiwell_usage": [
+    "写 design_plan.py 新检查项时按 gate id 对齐 C01..C20 口径，不另起一套编号。",
+    "把 severity=blocking 的 intent 逐条写进项目源 requirements 的验收说明。",
+    "任何 deferred 需求仍须 status=deferred + 非空 reason + component_ids=[]。"
+  ],
+  "limitations": [
+    "来源 60 项实跑结果属原型自检，不能写成海为端自检通过。",
+    "变量槽保持 unbound；不生成 PLC 地址、变量绑定或脚本。",
+    "native_acceptance: unverified；设计检查通过 != 海为渲染通过。"
+  ],
+  "assertions": [
+    {
+      "line": 69,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($('#hmi').children.length > 0, '初始渲染为空');",
+      "intent": "初始渲染非空：#hmi 必须有子节点",
+      "haiwell_gate": null,
+      "relation": "manual_review",
+      "severity": "blocking"
+    },
+    {
+      "line": 70,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($$('.ni').length === 5, '导航项应为5，实际' + $$('.ni').length);",
+      "intent": "导航项恰好 5 项",
+      "haiwell_gate": "C03",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 71,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($$('.steps i').length === (PROC.steps || []).length, '工序条数量不符');",
+      "intent": "工序条数量等于 PROC.steps 长度",
+      "haiwell_gate": "C13",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 72,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($$('.metric').length === N_METRIC, `指标数应为${N_METRIC}，实际${$$('.metric').length}`);",
+      "intent": "指标卡数量等于 PROC.metrics 长度",
+      "haiwell_gate": "C13",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 73,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($$('.plot svg').length === 1, '工艺链 SVG 缺失');",
+      "intent": "工艺链 SVG 必须存在且恰好 1 份",
+      "haiwell_gate": "C15",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 74,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($$('.plot svg text').length === N_DEV * 2, `工艺链标签应为${N_DEV * 2}（${N_DEV}名称+${N_DEV}状态），实际${$$('.plot svg text').length}`);",
+      "intent": "工艺链文本标签 = 设备数×2（名称 + 状态）",
+      "haiwell_gate": "C09",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 75,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($('[data-act=\"start\"]').disabled === true, '运行中「启动」应禁用');",
+      "intent": "运行中『启动』必须禁用",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 76,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($('[data-act=\"reset\"]').disabled === true, '运行中「复位」应禁用');",
+      "intent": "运行中『复位』必须禁用",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 77,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($('[data-act=\"stop\"]').disabled === false, '运行中「停止」应可用');",
+      "intent": "运行中『停止』必须可用",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 78,
+      "section": "initial-render-and-navigation",
+      "source_expression": "ok($('.plot svg').textContent.includes(PROC.devices[0].name), '工艺链首台设备名未渲染');",
+      "intent": "工艺链必须渲染首台设备名称",
+      "haiwell_gate": "C09",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 81,
+      "section": "initial-render-and-navigation",
+      "source_expression": "try { navTo(m); ok($('#hmi').textContent.length > 50, '切页 ' + m + ' 内容为空'); }",
+      "intent": "切到每个模块后内容区非空（for 5 模块展开 5 项）",
+      "haiwell_gate": "C03",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 82,
+      "section": "initial-render-and-navigation",
+      "source_expression": "catch (e) { ok(false, '切页 ' + m + ' 异常：' + e.message); }",
+      "intent": "切页异常兜底分支（正常不触发，静态计入）",
+      "haiwell_gate": null,
+      "relation": "not_transferable",
+      "severity": "minor"
+    },
+    {
+      "line": 86,
+      "section": "manual-gates",
+      "source_expression": "ok($$('.dcard').length === N_DEV, `设备卡应为${N_DEV}，实际${$$('.dcard').length}`);",
+      "intent": "手动页设备卡数量等于 PROC.devices 长度",
+      "haiwell_gate": "C13",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 87,
+      "section": "manual-gates",
+      "source_expression": "ok($('[data-act=\"dev-on\"]').disabled === true, '自动模式下单机启动应禁用');",
+      "intent": "自动模式下单机启动按钮必须禁用",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 89,
+      "section": "manual-gates",
+      "source_expression": "ok($('[data-act=\"dev-on\"]').disabled === false, '手动且停止时单机启动应可用');",
+      "intent": "手动且停止时单机启动按钮必须可用",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 96,
+      "section": "manual-gates",
+      "source_expression": "ok(get() !== p0, `轴「${ax.name}」点动未改变位置（${p0}）`);",
+      "intent": "轴点动必须改变位置读数（±0.1）",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 101,
+      "section": "parameter-two-stage-write",
+      "source_expression": "ok($$('.vbtn').length === N_PARAM, `参数行应为${N_PARAM}，实际${$$('.vbtn').length}`);",
+      "intent": "参数行数量等于 PROC.parameters 长度",
+      "haiwell_gate": "C13",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 104,
+      "section": "parameter-two-stage-write",
+      "source_expression": "ok($('#dlg-num').open === true, '数字键盘未打开');",
+      "intent": "点击设定值必须打开数字键盘对话框",
+      "haiwell_gate": null,
+      "relation": "manual_review",
+      "severity": "major"
+    },
+    {
+      "line": 107,
+      "section": "parameter-two-stage-write",
+      "source_expression": "ok(/之间|范围/.test($('#num-err').textContent), '越界未被拦截');",
+      "intent": "超出 min~max 必须被拦截并给出范围文案",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 109,
+      "section": "parameter-two-stage-write",
+      "source_expression": "ok(/步长/.test($('#num-err').textContent), '步长违规未被拦截（' + nb.value + '）');",
+      "intent": "不满足 step 的输入必须被拦截并给出步长文案",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 114,
+      "section": "parameter-two-stage-write",
+      "source_expression": "ok($('#dlg-num').open === false, '合法值未关闭键盘');",
+      "intent": "合法输入后数字键盘必须关闭",
+      "haiwell_gate": null,
+      "relation": "manual_review",
+      "severity": "major"
+    },
+    {
+      "line": 115,
+      "section": "parameter-two-stage-write",
+      "source_expression": "ok($('[data-key=\"' + P.key + '\"]').classList.contains('dirty'), '草稿未标脏');",
+      "intent": "合法输入进入草稿并标 dirty，生效值不变",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 118,
+      "section": "parameter-two-stage-write",
+      "source_expression": "ok($('[data-key=\"' + P.key + '\"]').classList.contains('dirty') === true, '运行中竟允许写入参数');",
+      "intent": "运行中写入参数必须被拒绝（草稿仍保留）",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 120,
+      "section": "parameter-two-stage-write",
+      "source_expression": "ok(Math.abs(Number($('[data-key=\"' + P.key + '\"]').textContent.trim()) - nv) < 1e-6, '写入未生效');",
+      "intent": "停机后写入的数值必须等于草稿值",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 121,
+      "section": "parameter-two-stage-write",
+      "source_expression": "ok($('[data-key=\"' + P.key + '\"]').classList.contains('dirty') === false, '写入后仍标脏');",
+      "intent": "写入成功后 dirty 标记必须清除",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 124,
+      "section": "io-derivation-and-force",
+      "source_expression": "ok($$('.fbtn').length === N_DO, `DO 强制按钮应为${N_DO}，实际${$$('.fbtn').length}`);",
+      "intent": "DO 强制按钮数量等于 PROC.io_do 长度",
+      "haiwell_gate": "C13",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 126,
+      "section": "io-derivation-and-force",
+      "source_expression": "ok($$('.led.stat').length === staticN, `静态 DI 标记应为${staticN}，实际${$$('.led.stat').length}`);",
+      "intent": "静态 DI 标记数等于 from:null 的条目数",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 127,
+      "section": "io-derivation-and-force",
+      "source_expression": "ok($$('.io-row').length >= N_DI + N_DO, 'IO 行数不足');",
+      "intent": "IO 行数至少为 DI + DO 之和",
+      "haiwell_gate": "C13",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 128,
+      "section": "io-derivation-and-force",
+      "source_expression": "ok($('[data-act=\"force\"]').disabled === false, '手动+停止时强制应可用');",
+      "intent": "手动且停止时强制按钮可用",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 131,
+      "section": "io-derivation-and-force",
+      "source_expression": "ok($('[data-act=\"force\"]').disabled === true, '运行中强制按钮应禁用');",
+      "intent": "运行中强制按钮必须禁用",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 134,
+      "section": "io-derivation-and-force",
+      "source_expression": "ok($('[data-act=\"force\"]').disabled === false, '手动停止时强制应可用');",
+      "intent": "手动停止态强制按钮恢复可用",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 136,
+      "section": "io-derivation-and-force",
+      "source_expression": "ok($$('.fbtn.f').length === 1, '第一次强制未生效');",
+      "intent": "第一次强制进入强制 ON",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 138,
+      "section": "io-derivation-and-force",
+      "source_expression": "ok($$('.fbtn.f').length === 1, '第二次应为强制 OFF');",
+      "intent": "第二次强制进入强制 OFF",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 140,
+      "section": "io-derivation-and-force",
+      "source_expression": "ok($$('.fbtn.f').length === 0, '第三次应解除回自动');",
+      "intent": "第三次解除强制回到自动值",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 148,
+      "section": "alarm-state-machine",
+      "source_expression": "ok(!!wb, '注入故障后未出现报警徽标');",
+      "intent": "注入故障后必须出现报警徽标",
+      "haiwell_gate": "C19",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 149,
+      "section": "alarm-state-machine",
+      "source_expression": "ok($('[data-act=\"alarm\"]').textContent.includes('1'), '报警计数应为1');",
+      "intent": "报警按钮计数必须显示 1",
+      "haiwell_gate": "C19",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 157,
+      "section": "alarm-state-machine",
+      "source_expression": "ok(!!wb2 && wb2.textContent.includes('1'), '未映射报警的设备不应增加计数');",
+      "intent": "未映射报警的设备注入故障不得增加计数",
+      "haiwell_gate": "C19",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 160,
+      "section": "alarm-state-machine",
+      "source_expression": "ok($('#dlg-alarm').open === true, '报警对话框未打开');",
+      "intent": "点击报警按钮必须打开报警对话框",
+      "haiwell_gate": null,
+      "relation": "manual_review",
+      "severity": "major"
+    },
+    {
+      "line": 163,
+      "section": "alarm-state-machine",
+      "source_expression": "ok(!!ackBtn, '缺少确认按钮');",
+      "intent": "活动报警条目必须有确认按钮",
+      "haiwell_gate": "C19",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 166,
+      "section": "alarm-state-machine",
+      "source_expression": "ok($('#alarm-body').textContent.includes('未确认 0'), '确认后未确认数未归零');",
+      "intent": "确认后未确认数必须归零",
+      "haiwell_gate": "C19",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 167,
+      "section": "alarm-state-machine",
+      "source_expression": "ok($('#alarm-body').textContent.includes('已确认'), '缺少已确认状态');",
+      "intent": "确认后必须出现『已确认』文字状态",
+      "haiwell_gate": "C19",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 168,
+      "section": "alarm-state-machine",
+      "source_expression": "ok($('#dlg-alarm').open === true, '确认后对话框应保持打开');",
+      "intent": "确认后对话框应保持打开",
+      "haiwell_gate": null,
+      "relation": "manual_review",
+      "severity": "major"
+    },
+    {
+      "line": 169,
+      "section": "alarm-state-machine",
+      "source_expression": "ok(!!$('.badge.warn'), '确认后活动报警不应消失（确认≠恢复）');",
+      "intent": "确认后活动报警不得消失（确认 != 恢复）",
+      "haiwell_gate": "C19",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 179,
+      "section": "reset-semantics",
+      "source_expression": "ok($$('.badge.warn').length === 0, '复位后仍有活动报警');",
+      "intent": "复位后不得残留活动报警徽标",
+      "haiwell_gate": "C19",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 180,
+      "section": "reset-semantics",
+      "source_expression": "ok($('[data-act=\"alarm\"]').textContent.includes('0'), '复位后报警计数未归零');",
+      "intent": "复位后报警计数必须归零",
+      "haiwell_gate": "C19",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 181,
+      "section": "reset-semantics",
+      "source_expression": "ok($('[data-metric=\"0\"]').textContent === prod, '复位竟清零产量');",
+      "intent": "复位不得清零累计产量",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 182,
+      "section": "reset-semantics",
+      "source_expression": "ok($('[data-act=\"start\"]').disabled === false, '复位后未转为可启动');",
+      "intent": "复位后必须转为可启动状态",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 185,
+      "section": "maintenance",
+      "source_expression": "ok($$('[data-act=\"svc\"]').length === N_SVC, `维护项应为${N_SVC}`);",
+      "intent": "维护项数量等于 PROC.maintenance 长度",
+      "haiwell_gate": "C13",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 186,
+      "section": "maintenance",
+      "source_expression": "ok($$('[data-act=\"chk\"]').length === N_CHK, `点检项应为${N_CHK}`);",
+      "intent": "点检项数量等于 PROC.checks 长度",
+      "haiwell_gate": "C13",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 190,
+      "section": "maintenance",
+      "source_expression": "ok(a0 !== a1, '登记保养未重置周期计数 ' + a0 + '→' + a1);",
+      "intent": "登记保养必须重置周期计数",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 195,
+      "section": "maintenance",
+      "source_expression": "ok(new RegExp('1 / ' + N_CHK).test($('#hmi').textContent), '点检计数未更新');",
+      "intent": "勾选点检必须更新完成计数",
+      "haiwell_gate": "C20",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 198,
+      "section": "maintenance",
+      "source_expression": "ok(/显示与数据/.test($('#hmi').textContent), '设置子页未打开');",
+      "intent": "设置子页必须打开并显示『显示与数据』",
+      "haiwell_gate": "C03",
+      "relation": "analogue",
+      "severity": "major"
+    },
+    {
+      "line": 200,
+      "section": "maintenance",
+      "source_expression": "ok(/边界声明/.test($('#hmi').textContent), '工程信息子页未打开');",
+      "intent": "工程信息子页必须显示边界声明",
+      "haiwell_gate": "C01",
+      "relation": "analogue",
+      "severity": "blocking"
+    },
+    {
+      "line": 204,
+      "section": "design-tokens",
+      "source_expression": "ok(cs.getPropertyValue('--' + t).trim() !== '', '令牌 --' + t + ' 未注入');",
+      "intent": "accent / metal / flow / edge 四个 CSS 令牌必须注入（循环展开 4 项）",
+      "haiwell_gate": "C10",
+      "relation": "analogue",
+      "severity": "major"
+    }
+  ]
+}

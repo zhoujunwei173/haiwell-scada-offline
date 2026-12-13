@@ -1,0 +1,99 @@
+{
+  "schema": "haiwell-design-layouts/1.0",
+  "status": "proposed",
+  "canvas_px": [1024, 600],
+  "coordinate_contract": {
+    "regions": "归一化 [x,y,w,h]，取值 0..1；只用于版面分区，两两不得重叠、不得越界",
+    "slots": "设计建议 [x,y,w,h]（左上角 + 宽高），不是项目源坐标",
+    "project_source_rect": "写入 components[].rect 时换算为 [l,t,r,b] = [x, y, x+w, y+h]",
+    "authority": "槽位是起点建议，不是强制；组件越界与热区重叠由 scripts/design_plan.py 实算判定"
+  },
+  "layouts": [
+    {
+      "id": "bottom-balanced",
+      "version": "1.0.0",
+      "status": "proposed",
+      "name": "底部导航·双列平衡",
+      "navigation_position": "bottom",
+      "composition": "balanced-columns",
+      "min_canvas_px": [800, 480],
+      "regions": {
+        "status": [0, 0, 1, 0.08],
+        "alarm": [0, 0.08, 1, 0.06],
+        "content": [0, 0.14, 1, 0.76],
+        "navigation": [0, 0.9, 1, 0.1]
+      },
+      "slots": {
+        "status_bar": [0, 0, 1024, 56],
+        "alarm_strip": [0, 56, 1024, 28],
+        "content_area": [16, 100, 992, 408],
+        "main_left_top": [16, 100, 608, 180],
+        "main_left_bottom": [16, 296, 608, 212],
+        "main_right_top": [640, 100, 368, 244],
+        "main_right_bottom": [640, 360, 368, 148],
+        "navigation": [0, 524, 1024, 76]
+      },
+      "navigation_items_max": 6,
+      "navigation_item_width_formula": "(1024 - 2*16 - (n-1)*8) / n",
+      "navigation_item_height_px": 52,
+      "recipe_affinity": ["overview", "manual"],
+      "note": "1024x600 并非精确 16:9；右列槽位 640+368=1008 仍在画布内，但超出主区外框右沿 992，落 rect 前须按设计 Plan 复核"
+    },
+    {
+      "id": "left-process",
+      "version": "1.0.0",
+      "status": "proposed",
+      "name": "左侧导航·工艺聚焦",
+      "navigation_position": "left",
+      "composition": "process-focus",
+      "min_canvas_px": [800, 480],
+      "regions": {
+        "status": [0, 0, 1, 0.08],
+        "alarm": [0, 0.08, 1, 0.06],
+        "navigation": [0, 0.14, 0.18, 0.86],
+        "content": [0.18, 0.14, 0.82, 0.86]
+      },
+      "slots": {
+        "status_bar": [0, 0, 1024, 48],
+        "alarm_strip": [0, 48, 1024, 32],
+        "navigation": [0, 84, 180, 516],
+        "content_area": [180, 84, 844, 516],
+        "process_main": [196, 100, 620, 480],
+        "process_side": [828, 100, 180, 480]
+      },
+      "navigation_items_max": 5,
+      "navigation_item_width_formula": "180 - 2*16",
+      "navigation_item_height_px": 52,
+      "recipe_affinity": ["parameters", "io"],
+      "note": "竖排导航项数按 (516 - 2*16 - (n-1)*8)/n 分配高度，n<=5 时仍 >=48px 触区"
+    },
+    {
+      "id": "top-metrics",
+      "version": "1.0.0",
+      "status": "proposed",
+      "name": "顶部导航·指标优先",
+      "navigation_position": "top",
+      "composition": "metrics-first",
+      "min_canvas_px": [800, 480],
+      "regions": {
+        "status": [0, 0, 1, 0.08],
+        "alarm": [0, 0.08, 1, 0.06],
+        "navigation": [0, 0.14, 1, 0.1],
+        "content": [0, 0.24, 1, 0.76]
+      },
+      "slots": {
+        "status_bar": [0, 0, 1024, 48],
+        "alarm_strip": [0, 48, 1024, 32],
+        "navigation": [0, 80, 1024, 60],
+        "metrics_row": [16, 150, 992, 140],
+        "content_left": [16, 300, 608, 284],
+        "content_right": [640, 300, 368, 284]
+      },
+      "navigation_items_max": 6,
+      "navigation_item_width_formula": "(1024 - 2*16 - (n-1)*8) / n",
+      "navigation_item_height_px": 48,
+      "recipe_affinity": ["alarms", "maintenance"],
+      "note": "指标卡容量下限 180x80px（按 scale=min(W/1024,H/600) 缩放）；放不下就减卡片数，不压缩字号"
+    }
+  ]
+}

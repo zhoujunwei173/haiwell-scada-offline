@@ -1,0 +1,157 @@
+{
+ "schema": "haiwell-hpk-layouts/1.0",
+ "source": "assets/layouts.json + references/layout-geometry.md + LAYOUTS in template.html",
+ "canvas": {
+  "width": 1024,
+  "height": 600,
+  "statusbar": 44
+ },
+ "coordinate_contract": "source uses [x,y,w,h]; haiwell project source uses rect=[l,t,r,b]; r=x+w, b=y+h",
+ "layouts": {
+  "bottom": {
+   "name": "底部导航",
+   "nav_shape": "1024×64 横排 5 项",
+   "regions": {
+    "head": [
+     16,
+     44,
+     992,
+     54
+    ],
+    "content": [
+     16,
+     98,
+     992,
+     362
+    ],
+    "actions": [
+     16,
+     472,
+     992,
+     52
+    ],
+    "nav": [
+     0,
+     536,
+     1024,
+     64
+    ]
+   },
+   "use": "通用首选；内容区 362px，适合总览与表格"
+  },
+  "left": {
+   "name": "左侧导航",
+   "nav_shape": "120×556 竖排 5 项",
+   "regions": {
+    "head": [
+     136,
+     44,
+     872,
+     54
+    ],
+    "content": [
+     136,
+     98,
+     872,
+     426
+    ],
+    "actions": [
+     136,
+     536,
+     872,
+     52
+    ],
+    "nav": [
+     0,
+     44,
+     120,
+     556
+    ]
+   },
+   "use": "内容最高 426px，适合参数表与 IO 长列表；牺牲 120px 宽"
+  },
+  "top": {
+   "name": "顶部导航",
+   "nav_shape": "1024×56 横排 5 项",
+   "regions": {
+    "head": [
+     16,
+     100,
+     992,
+     54
+    ],
+    "content": [
+     16,
+     164,
+     992,
+     360
+    ],
+    "actions": [
+     16,
+     536,
+     992,
+     52
+    ],
+    "nav": [
+     0,
+     44,
+     1024,
+     56
+    ]
+   },
+   "use": "导航贴状态栏，视觉整体；内容 360px"
+  }
+ },
+ "minimum_sizes_px": {
+  "primary_command": [
+   92,
+   52
+  ],
+  "toolbar_button": [
+   null,
+   28
+  ],
+  "device_card_button": [
+   null,
+   29
+  ],
+  "parameter_value_button": [
+   null,
+   26
+  ],
+  "do_force_button": [
+   58,
+   24
+  ],
+  "io_row_height": [
+   null,
+   24
+  ],
+  "led": [
+   9,
+   9
+  ],
+  "touch_target": [
+   40,
+   40
+  ]
+ },
+ "three_column_io": {
+  "gap_px": 9,
+  "column_px": 324,
+  "di": "52 | 1fr | 62",
+  "do": "52 | 1fr | 62 | 58",
+  "ai": "1fr | 66 | 46"
+ },
+ "process_chain_viewbox": [
+  680,
+  292
+ ],
+ "fit_rule": "scale = min(innerWidth/1024, innerHeight/600, 1); never upscale",
+ "haiwell_adaptation": {
+  "note": "1024x600 matches the haiwell canvas exactly; the 44px status bar and four regions are geometry guidance only, not native window controls.",
+  "must": "Rectangles are converted to components[].rect and re-checked for canvas bounds by design_plan.py."
+ },
+ "native_acceptance": "unverified",
+ "evidence_level": "reference_only"
+}

@@ -1,0 +1,82 @@
+{
+  "revision": "u3",
+  "status": "ready_for_user_review",
+  "completed_at": "2026-10-30T02:43:27.262Z",
+  "request": "把所有的页面内容都补齐吧",
+  "scope": {
+    "process_routes": 32,
+    "equipment_types": 64,
+    "equipment_catalog_pages": 8,
+    "themes": 40,
+    "modules": [
+      "工艺总览",
+      "设备控制",
+      "水质监测",
+      "运行趋势",
+      "报警记录",
+      "系统设置"
+    ],
+    "design_variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "html_entry_files": 120,
+    "business_pages": 240,
+    "addressable_module_views": 720,
+    "monitoring_channels": 320,
+    "canvas": {
+      "width": 1024,
+      "height": 600,
+      "screen_inches": 10
+    }
+  },
+  "browser_checks": {
+    "geometry_modules_checked": 720,
+    "geometry_modules_failed": 0,
+    "geometry_current": true,
+    "interaction_themes_checked": 40,
+    "interaction_themes_failed": 0,
+    "interactions_current": true,
+    "gallery_checks_failed": 0,
+    "active_alarm_retention_failed": 0,
+    "geometry": {
+      "views_pass": 120,
+      "views_fail": 0,
+      "module_views_pass": 720,
+      "module_views_fail": 0
+    },
+    "interactions": {
+      "pass": 40,
+      "fail": 0,
+      "checks_pass": 2123,
+      "checks_fail": 0
+    },
+    "gallery": {
+      "pass": 26,
+      "fail": 0
+    }
+  },
+  "limits": {
+    "data_source": "offline_local_simulation",
+    "session_persistence": "within_current_html_instance",
+    "real_device_connection": false,
+    "pixel_visual_inspection": "not_performed",
+    "target_panel_testing": "not_performed",
+    "png_export": false,
+    "production_slices": false,
+    "final_zip": false
+  },
+  "customer_interactive_confirmation": null,
+  "branding_update": {
+    "company": "dy工控北极熊",
+    "maker_credit": "工控北极熊（抖音）制作",
+    "scope": "all shared native HMI headers and gallery identity",
+    "checked_headers": 138,
+    "checked_at": "2026-10-30T03:14:52.775Z",
+    "header_geometry_failures": 0,
+    "script_errors": 0,
+    "logic_changes": false,
+    "verification_note": "Prior functional checks retained; this text and style update was verified with focused browser header geometry checks."
+  }
+}

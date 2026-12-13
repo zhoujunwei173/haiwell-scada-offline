@@ -1,0 +1,520 @@
+{
+  "generated_at": "2026-11-07T21:06:21",
+  "software": "Haiwell Cloud Scada Designer 3.50.1.19",
+  "distinct_payloads": 21,
+  "payloads": [
+    {
+      "seq": "000093",
+      "sha256": "2b8cdc3a930995da236d1178feb8896e6fc65a03f132291c340108b298a71216",
+      "bytes": 118285,
+      "control_count": 2,
+      "types": [
+        "TxtBlock"
+      ]
+    },
+    {
+      "seq": "000122",
+      "sha256": "a80db4e2a2b7f93bfff7c83b231d28cc0fec5f89a4b0ab48e383a7074b200e15",
+      "bytes": 30515,
+      "control_count": 2,
+      "types": [
+        "FunBtn"
+      ]
+    },
+    {
+      "seq": "000150",
+      "sha256": "728ab13cd82d05b1568a6fbbad38dee5e085311ec4f62b14985a0efe257a2992",
+      "bytes": 112811,
+      "control_count": 2,
+      "types": [
+        "TxtBlock"
+      ]
+    },
+    {
+      "seq": "000158",
+      "sha256": "ee9fdf56f4f2fbdf1a79b3d9b643d6f5ed11f9ea811cd0c611b5afb55232efa3",
+      "bytes": 24907,
+      "control_count": 2,
+      "types": [
+        "WinOpBtn"
+      ]
+    },
+    {
+      "seq": "000186",
+      "sha256": "8f600946a8a84ccba40e52e29be6d44d70084bd1c3898c7b3527afa0def3268e",
+      "bytes": 112301,
+      "control_count": 2,
+      "types": [
+        "Shape"
+      ]
+    },
+    {
+      "seq": "000234",
+      "sha256": "7ed1bb0976090d5c09b1ce20e2e35804cd450759397ad58d132965b6cc1d047a",
+      "bytes": 71932,
+      "control_count": 2,
+      "types": [
+        "BitLamp"
+      ]
+    },
+    {
+      "seq": "000238",
+      "sha256": "1a8602d503345d372c59194a8e40d0435012ae09780165243de21255d3cab297",
+      "bytes": 46795,
+      "control_count": 1,
+      "types": [
+        "BitSw"
+      ]
+    },
+    {
+      "seq": "000250",
+      "sha256": "3e928754d316e49a12d0d31725d748ae3b7266ae24c3d9ed9efce98f6f36fe8c",
+      "bytes": 56798,
+      "control_count": 2,
+      "types": [
+        "BitSw"
+      ]
+    },
+    {
+      "seq": "000284",
+      "sha256": "f7410499854456f2243a7ada0b71b23bf840839795ccfcbb15d3dd945aebba66",
+      "bytes": 29984,
+      "control_count": 2,
+      "types": [
+        "WordLamp"
+      ]
+    },
+    {
+      "seq": "000296",
+      "sha256": "28664cde227528da1ac20d7b4c9ed8d73cc07e01e78011a371810b964a4da386",
+      "bytes": 24568,
+      "control_count": 2,
+      "types": [
+        "WordSw"
+      ]
+    },
+    {
+      "seq": "000308",
+      "sha256": "47863b726591abf042050dcae71fa87558c688af6a6568654e84f80fae761847",
+      "bytes": 80979,
+      "control_count": 2,
+      "types": [
+        "MutiSw"
+      ]
+    },
+    {
+      "seq": "000012",
+      "sha256": "ee2775de77371e7b87de2fff6b9021c80aa0b25ed468ce2f0aeef505458c54c1",
+      "bytes": 25820,
+      "control_count": 2,
+      "types": [
+        "NumShowIput"
+      ]
+    },
+    {
+      "seq": "000024",
+      "sha256": "047ad3a175b7cbe0ba43621de13aff05b9084604fea52796c8b0f7b41c2f73b0",
+      "bytes": 24560,
+      "control_count": 2,
+      "types": [
+        "TxtShowIput"
+      ]
+    },
+    {
+      "seq": "000036",
+      "sha256": "d622d55d01c5748f9abff2b4f9a057fb8d268602a91dab6ab0d360a0f148b6f8",
+      "bytes": 24658,
+      "control_count": 2,
+      "types": [
+        "DataShowIput"
+      ]
+    },
+    {
+      "seq": "000048",
+      "sha256": "76381026f50d0f3c1e7021208dc328a1f636f5a6af454435b92097aa62fce61c",
+      "bytes": 74686,
+      "control_count": 2,
+      "types": [
+        "MoveShape"
+      ]
+    },
+    {
+      "seq": "000060",
+      "sha256": "b77aeb55a6e704921f443c7e52e2b40b1bac15f45dcb40a8997fab931fbf412d",
+      "bytes": 72378,
+      "control_count": 2,
+      "types": [
+        "RotateShape"
+      ]
+    },
+    {
+      "seq": "000072",
+      "sha256": "8aa1e2a4dffaa3496c47f9a22d37fa354d1e0016576b5ad51a226486204e7032",
+      "bytes": 6130,
+      "control_count": 2,
+      "types": [
+        "HWBoard4"
+      ]
+    },
+    {
+      "seq": "000084",
+      "sha256": "3d8b078e9f2d0056e926a692733aa91cc75611c0f6627837e279fca69b22c7a4",
+      "bytes": 25032,
+      "control_count": 2,
+      "types": [
+        "FunBtn"
+      ]
+    },
+    {
+      "seq": "000096",
+      "sha256": "ffaa217bd1c64bc785f2518053e7158eadbc62c24230fe471b04116c5a3b2a7d",
+      "bytes": 24756,
+      "control_count": 2,
+      "types": [
+        "WinOpBtn"
+      ]
+    },
+    {
+      "seq": "000108",
+      "sha256": "285a5d88af05025804b13e10c4e87485002be9cfd9947f78e8fb5c626bf1b2af",
+      "bytes": 112149,
+      "control_count": 2,
+      "types": [
+        "Shape"
+      ]
+    },
+    {
+      "seq": "000129",
+      "sha256": "a76b7e3bd4b94ef565bbff5d99cfbfa6b46ffbe29402c28a8fdeae0cce2cdcfb",
+      "bytes": 112667,
+      "control_count": 2,
+      "types": [
+        "TxtBlock"
+      ]
+    }
+  ],
+  "symbol_library_records": 126,
+  "unique_symbol_xml": 26,
+  "unique_hwsymbol_schemas": 13,
+  "unique_pictures": 25,
+  "picture_md5_checks": [
+    {
+      "md5": "564568df4ec35521372ebe62a07003bf",
+      "declared": "564568df4ec35521372ebe62a07003bf",
+      "match": true,
+      "bytes": 2529
+    },
+    {
+      "md5": "db9facb12eafb1cef45f4138184a35fd",
+      "declared": "db9facb12eafb1cef45f4138184a35fd",
+      "match": true,
+      "bytes": 663
+    },
+    {
+      "md5": "c4d977e3293588bc649f06ef68896ab7",
+      "declared": "c4d977e3293588bc649f06ef68896ab7",
+      "match": true,
+      "bytes": 664
+    },
+    {
+      "md5": "564568df4ec35521372ebe62a07003bf",
+      "declared": "564568df4ec35521372ebe62a07003bf",
+      "match": true,
+      "bytes": 2529
+    },
+    {
+      "md5": "7ca66d4583eecff808b732ed34749985",
+      "declared": "7ca66d4583eecff808b732ed34749985",
+      "match": true,
+      "bytes": 656
+    },
+    {
+      "md5": "0c30898ecea51fd3e75ba5a9b5587ab6",
+      "declared": "0c30898ecea51fd3e75ba5a9b5587ab6",
+      "match": true,
+      "bytes": 662
+    },
+    {
+      "md5": "564568df4ec35521372ebe62a07003bf",
+      "declared": "564568df4ec35521372ebe62a07003bf",
+      "match": true,
+      "bytes": 2529
+    },
+    {
+      "md5": "b58e36097bc67921610512aa2820b4d6",
+      "declared": "b58e36097bc67921610512aa2820b4d6",
+      "match": true,
+      "bytes": 21333
+    },
+    {
+      "md5": "015920efa3d4a96c1a8ca5d4001a935c",
+      "declared": "015920efa3d4a96c1a8ca5d4001a935c",
+      "match": true,
+      "bytes": 15783
+    },
+    {
+      "md5": "102328c1e66e8b944fb6cc49257ecaab",
+      "declared": "102328c1e66e8b944fb6cc49257ecaab",
+      "match": true,
+      "bytes": 6886
+    },
+    {
+      "md5": "99e246681aa5328b174fc3aba6e20de0",
+      "declared": "99e246681aa5328b174fc3aba6e20de0",
+      "match": true,
+      "bytes": 6983
+    },
+    {
+      "md5": "102328c1e66e8b944fb6cc49257ecaab",
+      "declared": "102328c1e66e8b944fb6cc49257ecaab",
+      "match": true,
+      "bytes": 6886
+    },
+    {
+      "md5": "99e246681aa5328b174fc3aba6e20de0",
+      "declared": "99e246681aa5328b174fc3aba6e20de0",
+      "match": true,
+      "bytes": 6983
+    },
+    {
+      "md5": "4771cb61c3b9611fa506141f61729868",
+      "declared": "4771cb61c3b9611fa506141f61729868",
+      "match": true,
+      "bytes": 2013
+    },
+    {
+      "md5": "9be229c380cfe4df4243de3fdedf14c1",
+      "declared": "9be229c380cfe4df4243de3fdedf14c1",
+      "match": true,
+      "bytes": 2038
+    },
+    {
+      "md5": "2002da91607dcc4a1ee634dc7582a07e",
+      "declared": "2002da91607dcc4a1ee634dc7582a07e",
+      "match": true,
+      "bytes": 666
+    },
+    {
+      "md5": "05d2e165df0b1e532b041df95e412b10",
+      "declared": "05d2e165df0b1e532b041df95e412b10",
+      "match": true,
+      "bytes": 653
+    },
+    {
+      "md5": "d171be4766fee866585e65c291fabdd3",
+      "declared": "d171be4766fee866585e65c291fabdd3",
+      "match": true,
+      "bytes": 7166
+    },
+    {
+      "md5": "5836a5edb296b8c55c7d1f8b275df5ab",
+      "declared": "5836a5edb296b8c55c7d1f8b275df5ab",
+      "match": true,
+      "bytes": 8145
+    },
+    {
+      "md5": "68e4f4d63a0f9352ef8b397816f05e46",
+      "declared": "68e4f4d63a0f9352ef8b397816f05e46",
+      "match": true,
+      "bytes": 7213
+    },
+    {
+      "md5": "4ae7c61ff8a8f429a3d9b00f24f49891",
+      "declared": "4ae7c61ff8a8f429a3d9b00f24f49891",
+      "match": true,
+      "bytes": 664
+    },
+    {
+      "md5": "5a1cd0bb2019c6c9177847a4d76d6be4",
+      "declared": "5a1cd0bb2019c6c9177847a4d76d6be4",
+      "match": true,
+      "bytes": 652
+    },
+    {
+      "md5": "7ca66d4583eecff808b732ed34749985",
+      "declared": "7ca66d4583eecff808b732ed34749985",
+      "match": true,
+      "bytes": 656
+    },
+    {
+      "md5": "de24302398e1fd5ca17b3e630da0bcd8",
+      "declared": "de24302398e1fd5ca17b3e630da0bcd8",
+      "match": true,
+      "bytes": 665
+    },
+    {
+      "md5": "90d54e78d6d71812b55ba8e71721828d",
+      "declared": "90d54e78d6d71812b55ba8e71721828d",
+      "match": true,
+      "bytes": 665
+    },
+    {
+      "md5": "732a13d34ea0bdab18ced092ddb05fba",
+      "declared": "732a13d34ea0bdab18ced092ddb05fba",
+      "match": true,
+      "bytes": 656
+    },
+    {
+      "md5": "2503c568c26577f736d6864dd6696a40",
+      "declared": "2503c568c26577f736d6864dd6696a40",
+      "match": true,
+      "bytes": 20265
+    },
+    {
+      "md5": "7033d50d2f48d4cc6e60878ef02073e4",
+      "declared": "7033d50d2f48d4cc6e60878ef02073e4",
+      "match": true,
+      "bytes": 17350
+    },
+    {
+      "md5": "c651a9009dbc04cbcf5a788711dbb859",
+      "declared": "c651a9009dbc04cbcf5a788711dbb859",
+      "match": true,
+      "bytes": 19655
+    },
+    {
+      "md5": "687507d1e04c8bac7d7247b45085c6a9",
+      "declared": "687507d1e04c8bac7d7247b45085c6a9",
+      "match": true,
+      "bytes": 16873
+    },
+    {
+      "md5": "db9facb12eafb1cef45f4138184a35fd",
+      "declared": "db9facb12eafb1cef45f4138184a35fd",
+      "match": true,
+      "bytes": 663
+    },
+    {
+      "md5": "c4d977e3293588bc649f06ef68896ab7",
+      "declared": "c4d977e3293588bc649f06ef68896ab7",
+      "match": true,
+      "bytes": 664
+    },
+    {
+      "md5": "7ca66d4583eecff808b732ed34749985",
+      "declared": "7ca66d4583eecff808b732ed34749985",
+      "match": true,
+      "bytes": 656
+    },
+    {
+      "md5": "0c30898ecea51fd3e75ba5a9b5587ab6",
+      "declared": "0c30898ecea51fd3e75ba5a9b5587ab6",
+      "match": true,
+      "bytes": 662
+    },
+    {
+      "md5": "564568df4ec35521372ebe62a07003bf",
+      "declared": "564568df4ec35521372ebe62a07003bf",
+      "match": true,
+      "bytes": 2529
+    },
+    {
+      "md5": "564568df4ec35521372ebe62a07003bf",
+      "declared": "564568df4ec35521372ebe62a07003bf",
+      "match": true,
+      "bytes": 2529
+    }
+  ],
+  "all_picture_md5_valid": true,
+  "symbol_group_records": 20,
+  "style_tokens": {
+    "control_type_counts": {
+      "TxtBlock": 6,
+      "FunBtn": 4,
+      "WinOpBtn": 4,
+      "Shape": 4,
+      "BitLamp": 2,
+      "BitSw": 3,
+      "WordLamp": 2,
+      "WordSw": 2,
+      "MutiSw": 2,
+      "NumShowIput": 2,
+      "TxtShowIput": 2,
+      "DataShowIput": 2,
+      "MoveShape": 2,
+      "RotateShape": 2,
+      "HWBoard4": 2
+    },
+    "colors": [
+      "BackColor1=#ABC327",
+      "BackColor2=#E5E5E5",
+      "BackColor3=#999999",
+      "BackColor4=#4C4C4C",
+      "BackColor5=#7F7F7F",
+      "HWBackColor1=#004080",
+      "HWBackColor1=#0080FF",
+      "HWBackColor1=#DDDDDD",
+      "HWBackColor2=#000000",
+      "HWBackColor2=#666666",
+      "HWBackColor2=#C1A075",
+      "HWBackColor2=#FFFFFF",
+      "HWBackColor3=#006000",
+      "HWBackColor3=#00FF00",
+      "HWBackColor3=#ABC327",
+      "HWBackColor=#0080FF",
+      "HWBackColor=#2E68AA",
+      "HWBackColor=#56A36C",
+      "HWBackColor=#5E8579",
+      "HWBackColor=#61FF69",
+      "HWBackColor=#778899",
+      "HWBackColor=#77C34F",
+      "HWBackColor=#ABC327",
+      "HWBackColor=#C7E1F0",
+      "HWBackColor=#DB9019",
+      "HWBackColor=#EACF02",
+      "HWBackColor=#FFFFFF",
+      "HWBorderColor=#DDDDDD",
+      "HWBorderDarkColor=#666666",
+      "HWBorderLightColor=#FFFFFF",
+      "HWStateColor=#006000",
+      "HWStateColor=#28FF28",
+      "HWStateColor=#750000",
+      "HWStateColor=#FF2D2D",
+      "HWStrokeColor=#000000",
+      "TxtColor=black",
+      "TxtColor=white",
+      "textBlock.fill=#778899",
+      "textBlock.fill=none",
+      "textBlock.stroke=none",
+      "textBlock.text-color=#000000",
+      "textBlock.text-color=black",
+      "textBlock.text-color=red",
+      "textBlock.text-color=white"
+    ],
+    "fonts": [
+      "宋体",
+      "宋体 / SimSun"
+    ],
+    "font_sizes_local": [
+      "10",
+      "12",
+      "16",
+      "20"
+    ],
+    "text_align": [
+      "center",
+      "left"
+    ],
+    "languages": [
+      "en_0",
+      "zh_0"
+    ]
+  },
+  "control_types": {
+    "TxtBlock": 6,
+    "FunBtn": 4,
+    "WinOpBtn": 4,
+    "Shape": 4,
+    "BitLamp": 2,
+    "BitSw": 3,
+    "WordLamp": 2,
+    "WordSw": 2,
+    "MutiSw": 2,
+    "NumShowIput": 2,
+    "TxtShowIput": 2,
+    "DataShowIput": 2,
+    "MoveShape": 2,
+    "RotateShape": 2,
+    "HWBoard4": 2
+  }
+}

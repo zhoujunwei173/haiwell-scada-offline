@@ -1,0 +1,15 @@
+<hwsymbol id="HWButton1"><group text="设置" text-zh-cn="设置" text-zh-tw="設置" text-en="Setting"><property name="HWRoatX" text="圆角半径X" type="num" Minimum="0" default="0" scriptid="HWRoatChange" onchange="HWRoatChange()" text-zh-cn="圆角半径X" text-zh-tw="圓角半徑X" text-en="Fillet radius x" /><property name="HWRoatY" text="圆角半径Y" type="num" Minimum="0" default="0" scriptid="HWRoatChange" onchange="HWRoatChange()" text-zh-cn="圆角半径Y" text-zh-tw="圓角半徑Y" text-en="Fillet radius y" /><property name="HWBackColor" text="填充颜色" type="color" default="#2E68AA" scriptid="HWBackColorChange" onchange="HWBackColorChange()" text-zh-cn="填充颜色" text-zh-tw="填充顏色" text-en="Fill color" /></group><scripts><script id="HWBackColorChange"><![CDATA[
+						function HWBackColorChange(){
+							var value = CurrentElement.GetSymbolAttr("HWBackColor");
+							CurrentElement.SelectByLocalId("SymColor").SetAttr("fill",value);
+							
+						}
+					]]></script><script id="HWRoatChange"><![CDATA[
+						function HWRoatChange(){
+							var value = CurrentElement.GetSymbolAttr("HWRoatX");
+							CurrentElement.SelectByLocalId("SymColor").SetAttr("rx",value);
+							value = CurrentElement.GetSymbolAttr("HWRoatY");
+							CurrentElement.SelectByLocalId("SymColor").SetAttr("ry",value);
+							
+						}
+					]]></script></scripts></hwsymbol>

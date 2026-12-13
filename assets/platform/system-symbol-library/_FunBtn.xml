@@ -1,0 +1,518 @@
+<symbol id="FunBtn" title="功能按钮" v="0.6" appendMode="directAppend" title-zh-cn="功能按钮" title-zh-tw="功能按鈕" title-en="Function button">
+    <g>
+      <hwsymbol id="FunBtn" newsym="true" defGId="btn207">
+				<events>
+					<event onmousedown="OnMouseDown()" scriptid="OnMouseDown,GetIsRun,RunFun,RunEffect,RunConfirm" />
+					<event onmouseup="OnMouseUp()" scriptid="OnMouseUp,GetIsRun,RunFun,RunEffect,RunConfirm" />
+					<event onupdate="UpdateSymbol()" scriptid="UpdateSymbol"/>
+				</events>
+        <group GroupColumn="1" text="设置" text-zh-cn="设置" text-zh-tw="設置" text-en="Setting">
+          <property name="Fun" text="功能" type="combo" 
+		        items="run_task=执行任务,
+		        login=用户登录,
+		        logout=用户注销,
+            user_manage=用户管理,
+		        sys_set=进入系统设置,
+		        quit=退出运行,
+		        clr_data=清除数据,
+		        expt_data=导出数据,
+		        sys_restart=系统重启,
+            navigation_win=导航画面" 
+		        default="run_task" text-zh-cn="功能" text-zh-tw="功能" text-en="function" 
+		        items-zh-cn="run_task=执行任务,
+		        login=用户登录,
+		        logout=用户注销,
+            user_manage=用户管理,
+		        sys_set=进入系统设置,
+		        quit=退出运行,
+		        clr_data=清除数据,
+		        expt_data=导出数据,
+		        sys_restart=系统重启,
+            navigation_win=导航画面"
+		        items-zh-tw="run_task=執行任務,
+		        login=用戶登錄,
+		        logout=用戶註銷,
+            user_manage=用戶管理,
+		        sys_set=进入後台設置,
+		        quit=退出运行,
+		        clr_data=清楚數據,
+		        expt_data=導出數據,
+		        sys_restart=系統重啟,
+            navigation_win=導航畫面" 
+		        items-en="run_task=Run task,
+		        login=User login,
+		        logout=User logout,
+            user_manage=User management,
+		        sys_set=Enter system setting,
+		        quit=Exit runtime,
+		        clr_data=Clear data,
+		        expt_data=Export data,
+		        sys_restart=System restart,
+            navigation_win=Navigation display" 
+		        cmd="{'clr_data':[{'r':'GrpDataType','type':'Enabled','value':'true'},
+		                          {'r':'IsAlertHistory','type':'CheckState','value':'Checked'},
+		                          {'r':'IsAlertHistory','type':'Enabled','value':'true'},
+		                          {'r':'IsAlertHistory','type':'Visible','value':'false'},
+		                          {'r':'IsBom','type':'Visible','value':'false'},
+                              {'r':'IsBom','type':'CheckState','value':'Unchecked'},
+                              {'r':'noticeSetting','type':'Visible','value':'true'},
+                              {'r':'IsHistoryRecord','type':'Visible','value':'true'},
+                              {'r':'IsAlarmHistoryRecord','type':'Visible','value':'true'},
+                              {'r':'AlarmClearType','type':'Visible','value':'true'}],
+		        'expt_data':[{'r':'GrpDataType','type':'Enabled','value':'true'},
+		                            {'r':'IsAlertHistory','type':'CheckState','value':'Checked'},
+		                            {'r':'IsAlertHistory','type':'Enabled','value':'false'},
+                                {'r':'IsAlertHistory','type':'Visible','value':'true'},
+		                            {'r':'IsBom','type':'CheckState','value':'Unchecked'},
+		                            {'r':'IsBom','type':'Visible','value':'false'},
+                                {'r':'noticeSetting','type':'Visible','value':'true'},
+                                {'r':'IsHistoryRecord','type':'Visible','value':'false'},
+                                {'r':'IsAlarmHistoryRecord','type':'Visible','value':'false'},
+                                {'r':'AlarmClearType','type':'Visible','value':'false'}],
+		        'run_task,login,logout,user_manage':[
+                      {'r':'GrpDataType','type':'Enabled','value':'false'},
+		                  {'r':'IsBom','type':'Visible','value':'true'},
+                      {'r':'IsAlertHistory,IsBom','type':'CheckState','value':'Unchecked'},
+                      {'r':'IsAlertHistory','type':'Visible','value':'false'},
+                      {'r':'noticeSetting','type':'Visible','value':'true'},
+                      {'r':'IsHistoryRecord','type':'Visible','value':'true'},
+                      {'r':'IsAlarmHistoryRecord','type':'Visible','value':'true'},
+                      {'r':'AlarmClearType','type':'Visible','value':'true'}],
+		        'sys_restart,hicall_show':[
+                      {'r':'GrpDataType','type':'Enabled','value':'false'},
+		                  {'r':'IsAlertHistory,IsBom','type':'CheckState','value':'Unchecked'},
+                      {'r':'IsAlertHistory','type':'Visible','value':'false'},
+                      {'r':'noticeSetting','type':'Visible','value':'false'},
+                      {'r':'IsHistoryRecord','type':'Visible','value':'true'},
+                      {'r':'IsAlarmHistoryRecord','type':'Visible','value':'true'},
+                      {'r':'AlarmClearType','type':'Visible','value':'true'}],
+            'sys_set,quit,navigation_win':[
+                      {'r':'GrpDataType','type':'Enabled','value':'false'},
+		                  {'r':'IsBom','type':'Visible','value':'true'},{'r':'IsAlertHistory,IsBom','type':'CheckState','value':'Unchecked'},
+                      {'r':'IsAlertHistory','type':'Visible','value':'false'},
+                      {'r':'noticeSetting','type':'Visible','value':'false'},
+                      {'r':'IsHistoryRecord','type':'Visible','value':'true'},
+                      {'r':'IsAlarmHistoryRecord','type':'Visible','value':'true'},
+                      {'r':'AlarmClearType','type':'Visible','value':'true'}],
+		        'hicall_chat':[
+                      {'r':'GrpDataType','type':'Enabled','value':'false'},
+		                  {'r':'IsAlertHistory,IsBom','type':'CheckState','value':'Unchecked'},
+                      {'r':'IsAlertHistory','type':'Visible','value':'false'},
+                      {'r':'noticeSetting','type':'Visible','value':'false'},
+                      {'r':'IsHistoryRecord','type':'Visible','value':'true'},
+                      {'r':'IsAlarmHistoryRecord','type':'Visible','value':'true'},
+                      {'r':'AlarmClearType','type':'Visible','value':'true'}]}" scriptid="FunChg" onchange="FunChg()" />
+          <property name="Task" IsNeedVisiable="true" IsBr="true" show-with-prop-name="Fun" show-with-prop-value="run_task" type="task" text="执行任务" text-zh-cn="执行任务" text-zh-tw="執行任務" text-en="Execute task" />
+          <property name="TaskPosition" text="任务执行位置" type="combo"  IsNeedVisiable="true" IsBr="true" show-with-prop-name="Fun" show-with-prop-value="run_task"
+		        items="visit=当前界面端执行,
+		        back=主机端后台执行" 
+		        default="back" text-zh-cn="任务执行位置" text-zh-tw="任務執行位置" text-en="Task execution location" 
+		        items-zh-cn="visit=当前界面端执行,
+		        back=主机端后台执行"
+		        items-zh-tw="visit=當前介面端執行,
+		        back=主機端後臺執行" 
+		        items-en="visit=Current interface execution,
+		        back=Host background execution"    />
+          <property name="ImptFilePos" ShowPositionWithPropertyName="Task" IsNeedVisiable="true" IsBr="true" show-with-prop-name="Fun" show-with-prop-value="expt_data" text="文件位置" type="combo" items="u=U盘,sd=SD卡,null= " default="u" text-zh-cn="文件位置" text-zh-tw="文件位置" text-en="File location" items-zh-cn="u=U盘,sd=SD卡,null= " items-zh-tw="u=U盤,sd=SD卡,null= " items-en="u=UDisk,sd=SD card,null= " />
+          <property name="ImptFileFormat" IsNeedVisiable="true" IsBr="true" show-with-prop-name="Fun" show-with-prop-value="expt_data" text="文件格式" type="combo" items="csv=csv,his=his" default="csv" text-zh-cn="文件格式" text-zh-tw="文件格式" text-en="File format" items-zh-cn="csv=csv,his=his" items-zh-tw="csv=csv,his=his" items-en="csv=csv,his=his" />
+          <property name="ImptFilePath" IsNeedVisiable="true" IsBr="true" show-with-prop-name="Fun" show-with-prop-value="expt_data" IsNotPrjLng="true" text="文件路径" type="string" text-zh-cn="文件路径" text-zh-tw="文件路徑" text-en="File path" />
+          <property name="ScreenshotSaveFilePosition" ShowPositionWithPropertyName="Task" IsNeedVisiable="true" IsBr="true" show-with-prop-name="Fun" show-with-prop-value="hicall_screenshot" text="保存位置" type="combo" items="u=U盘,local=本地" default="local" text-zh-cn="保存位置" text-zh-tw="保存位置" text-en="File location" items-zh-cn="u=U盘,local=本地" items-zh-tw="u=U盤,local=本地" items-en="u=UDisk,local=Local" cmd="{'u':[{'r':'ScreenshotIsAutoOverwrite','type':'Enabled','value':'true'}],      'local':[{'r':'ScreenshotIsAutoOverwrite','type':'CheckState','value':'Checked'},{'r':'ScreenshotIsAutoOverwrite','type':'Enabled','value':'false'}]}" />
+          <property name="ScreenshotIsAutoOverwrite" IsNeedVisiable="true" IsBr="true" show-with-prop-name="Fun" show-with-prop-value="hicall_screenshot" text="超过50M自动覆盖" type="bool" default="false" text-zh-cn="超过50M自动覆盖" text-zh-tw="超過50M自動覆蓋" text-en="Automatic overwrite exceeding 50M" />
+          <property name="ScreenshotFilePath" IsNeedVisiable="true" IsBr="true" show-with-prop-name="Fun" show-with-prop-value="hicall_screenshot" IsNotPrjLng="true" text="文件路径" type="string" text-zh-cn="文件路径" text-zh-tw="文件路徑" text-en="File path" />
+          <property name="ChatWindow" ShowPositionWithPropertyName="Task" IsNeedVisiable="true" show-with-prop-name="Fun" show-with-prop-value="hicall_chat" HwControl="HwControlItemFixedAndCustomSelector" EnableAttachedAttributes="true" IsBr="true" CustomLanguageGroupName="HwUserControl_FixedAndCustomSelector_ChatWin" text=""  />
+          <property name="VoiceCall" ShowPositionWithPropertyName="Task" IsNeedVisiable="true" show-with-prop-name="Fun" show-with-prop-value="hicall_voicecall"  HwControl="HwControlItemFixedAndCustomSelector" EnableAttachedAttributes="true" IsBr="true" CustomLanguageGroupName="HwUserControl_FixedAndCustomSelector_VoiceCall" text=""  />
+		      <property name="ActnEff" browsable="true" IsBr="true" text="松开时动作才生效" type="bool" default="true" text-zh-cn="松开时动作才生效" text-zh-tw="鬆開時動作才生效" text-en="Release action to take effect" />
+          <property name="WhthCnfrmBox" cmd="{'true':[{'r':'CnfrmTxt','type':'Enabled','value':'true'}],      'false':[{'r':'CnfrmTxt','type':'Enabled','value':'false'}]}" IsBr="true" text="提示框" type="bool" default="false" text-zh-cn="提示框" text-zh-tw="提示框" text-en="Confirm box" />
+          <property name="CnfrmTxt" IsNotPrjLng="true" IsBr="true" text="提示文本" type="string" maxLength="100" default="确定执行当前操作" text-zh-cn="提示文本" text-zh-tw="提示文本" text-en="Confirm text" default-zh-cn="确定执行当前操作" default-zh-tw="確定執行當前操作" default-en="Make sure to perform the current operation" />
+
+          <property name="ActnLock" IsBr="true" text="部件锁" type="bool" default="false" text-zh-cn="部件锁" text-zh-tw="部件鎖" text-en="Component lock"/>
+          <property name="LockMode" IsBr="true" show-with-prop-name="ActnLock" show-with-prop-value="true" cmd="{
+          'var':[{'r':'LockVar,LockLogic','type':'Visible','value':'true'},
+                 {'r':'LockExpress-Express','type':'Visible','value':'false'},
+                 {'r':'LockExpress-Enable','type':'ValueRefresh','value':'false'}],
+          'exp':[{'r':'LockVar,LockLogic','type':'Visible','value':'false'},
+                 {'r':'LockExpress-Express','type':'Visible','value':'true'},
+                 {'r':'LockExpress-Enable','type':'ValueRefresh','value':'true'}
+          ]}" text="锁方式" text-zh-cn="锁方式" text-zh-tw="鎖方式" text-en="Lock mode" HwControl="HwControlItemRadioButton" type="combo" default="var" items-zh-cn="var=变量绑定,exp=表达式" items-zh-tw="var=變量綁定,exp=表達式" items-en="var=Variable binding,exp=Expression"/>
+          <variable name="LockVar" IsBr="true" show-with-prop-name="ActnLock" show-with-prop-value="true" text="锁变量" type="bool" text-zh-cn="锁变量" text-zh-tw="鎖變量" text-en="Lock variable"/>
+          <property name="LockExpress-Express" show-with-prop-name="ActnLock" show-with-prop-value="true"  ShowPositionWithPropertyName="LockVar"  text="表达式" type="express"   text-zh-cn="表达式" text-zh-tw="表達式" text-en="Expression" />
+          <property name="LockExpress-Enable" IsNotPrjLng="true" ShowPositionWithPropertyName="LockExpress-Express" browsable="true"  text="部件锁表达式" type="string"   default="false" />
+          <property name="LockLogic" IsBr="true" show-with-prop-name="ActnLock" show-with-prop-value="true" text="锁逻辑" text-zh-cn="锁逻辑" text-zh-tw="鎖邏輯" text-en="Lock logic" HwControl="HwControlItemRadioButton" type="combo" default="off" items-zh-cn="on=ON锁住,off=OFF锁住" items-zh-tw="on=ON鎖住,off=OFF鎖住" items-en="on=ON lock,off=OFF lock"/>
+          <property name="LockStyle" IsBr="true" show-with-prop-name="ActnLock" show-with-prop-value="true" HwControl="HwControlItemRadioButton"  default="show" IsVertical="true" text="锁样式" type="combo" items="hide=隐藏图元,disable=置灰文字,show=显示定锁标识" text-zh-cn="锁样式" text-zh-tw="鎖樣式" text-en="Lock style"  items-zh-cn="hide=隐藏图元,disable=置灰文字,show=显示定锁标识" items-zh-tw="hide=隱藏圖元,disable=置灰文字,show=顯示定鎖標識" items-en="hide=Hides primitives,disable=Disables text,show=Displays lock identifiers" />
+
+          <property name="StCt" browsable="false" HwControl="HwControlItemStateCount" type="combo" default="1" text="状态个数" text-zh-cn="状态个数" text-zh-tw="狀態個數" text-en="State count" />
+        </group>
+        <group ColCount="1" GroupColumn="2" name="GrpDataType" text="数据类型" text-zh-cn="数据类型" text-zh-tw="數據類型" text-en="Data type">
+          <property name="IsAlertHistory" text="历史记录和报警记录" type="bool" default="false" text-zh-cn="历史记录和报警记录" text-zh-tw="歷史記錄和報警記錄" text-en="History and alarm history" />
+          <property name="IsHistoryRecord" text="历史记录" HwControl="HwControlItemBoolForClearFunction" default="true" text-zh-cn="历史记录" text-zh-tw="歷史記錄" text-en="History" />
+          <property name="IsAlarmHistoryRecord" HwControl="HwControlItemBoolForClearFunction" text="报警记录" type="bool" default="true" text-zh-cn="报警记录" text-zh-tw="報警記錄" text-en="Alarm history" cmd="{'true':[{'r':'AlarmClearType','type':'Enabled','value':'true'}],
+		        'false':[{'r':'AlarmClearType','type':'Enabled','value':'false'}]}" />
+          <property name="AlarmClearType" IsBr="true"  text="类型" text-zh-cn="类型" text-zh-tw="類型" text-en="Type" HwControl="HwControlItemRadioButton" type="combo" default="all" items-zh-cn="all=所有报警类型,keepRealTime=保留实时报警" items-zh-tw="all=所有報警類型,keepRealTime=保留實時報警" items-en="all=All alarm type,keepRealTime=Keep real-time records"/>
+		  <!--property name="IsAlert" text="历史报警" type="bool" default="false" text-zh-cn="历史报警" text-zh-tw="歷史報警" text-en="Historical alarm" />
+		  <property name="IsHistory" text="历史记录" type="bool" default="false" text-zh-cn="历史记录" text-zh-tw="歷史記錄" text-en="History record" /-->
+		  <property name="IsBom" text="配方" type="bool" default="false" text-zh-cn="配方" text-zh-tw="配方" text-en="Recipe"/>
+		</group>
+        <group GroupColumn="2" ColCount="2" name="noticeSetting" text="通知变量"   text-zh-cn="通知变量" text-zh-tw="通知變量" text-en="Notice Setting">
+          <property name="IsNoticeEnable" text="启用" IsBr="true" type="bool" default="false" text-zh-cn="启用" text-zh-tw="启用" text-en="IsEnable"/>
+          <property name="NoticeType" IsBr="true"  show-with-prop-name="IsNoticeEnable" show-with-prop-value="true" 
+                    cmd="{ 'bit': [{'r': 'NoticeBitVar,ActionType','type': 'Visible','value': 'true'},
+                                      {'r': 'NoticeNumVar,NumVarValue','type': 'Visible','value': 'false'}], 
+                              'num':  [{'r': 'NoticeBitVar,ActionType','type': 'Visible','value': 'false'},
+                                      {'r': 'NoticeNumVar,NumVarValue','type': 'Visible','value': 'true'}]}"
+                    text="类型" text-zh-cn="类型" text-zh-tw="類型" text-en="Type" HwControl="HwControlItemRadioButton" type="combo" default="bit" items-zh-cn="bit=位,num=字" items-zh-tw="bit=位,num=字" items-en="bit=bit,num=num"/>
+          <variable name="NoticeBitVar" show-with-prop-name="IsNoticeEnable" show-with-prop-value="true"  text="通知变量" type="bool"  text-zh-cn="通知变量" text-zh-tw="通知變量" text-en="Notification Variables" />
+          <property name="ActionType" show-with-prop-name="IsNoticeEnable" show-with-prop-value="true" HwControl="HwControlItemRadioButton"   text="动作" type="combo" items="sw=切换,off=置OFF,on=置ON" default="sw" text-zh-cn="动作" text-zh-tw="動作" items-zh-cn="sw=切换,off=置OFF,on=置ON" items-zh-tw="sw=切換,off=置OFF,on=置ON" text-en="Action" items-en="sw=Switch, off=Set OFF, on=Set ON" />
+          <variable name="NoticeNumVar" show-with-prop-name="IsNoticeEnable" show-with-prop-value="true" ShowPositionWithPropertyName="NoticeBitVar" dataMax="IputMaxVal" dataMin="IputMinVal" text="通知变量" type="num"  text-zh-cn="通知变量" text-zh-tw="通知變量" text-en="Notification Variables" />
+          <property name="NumVarValue" show-with-prop-name="IsNoticeEnable" show-with-prop-value="true" DecimalPlaces="2" ShowPositionWithPropertyName="ActionType" default="1" text="赋值"  type="int"   text-zh-cn="赋值" text-zh-tw="賦值" text-en="Assignment" />
+        </group>
+        <group ColCount="2" GroupColumn="2" name="Control" text="安全控制" text-zh-cn="安全控制" text-zh-tw="安全控製" text-en="Safety control ">
+          <property name="UseMiniTime" text="启用(目前小程序无法使用此功能)" type="bool" default="false"
+                    cmd="{ 'true': [{'r': 'MiniTime,UseDisplayTime,DisplayLocal','type': 'Enabled','value': 'true'},
+                                    {'r':'UseDisplayTime','type':'ValueRefresh','value':'this'}],
+                              'false':  [{'r': 'MiniTime,UseDisplayTime,DisplayLocal','type': 'Enabled','value': 'false'}]}"
+                    text-zh-cn="启用(目前小程序无法使用此功能)" text-zh-tw="啟用(目前小程序無法使用此功能)" text-en="Enable (Currently Mini programs cannot use this feature)"/>
+          <property name="MiniTime" text="最少按键时间" type="combo" default="3.0"
+                    items="0.0=0.0, 0.1=0.1, 0.2=0.2, 0.3=0.3, 0.4=0.4, 0.5=0.5, 0.6=0.6, 0.7=0.7, 0.8=0.8, 0.9=0.9, 1.0=1.0, 1.1=1.1, 1.2=1.2, 1.3=1.3, 1.4=1.4,
+                    1.5=1.5, 1.6=1.6, 1.7=1.7, 1.8=1.8, 1.9=1.9, 2.0=2.0, 2.1=2.1, 2.2=2.2, 2.3=2.3, 2.4=2.4, 2.5=2.5, 2.6=2.6, 2.7=2.7, 2.8=2.8, 2.9=2.9, 3.0=3.0,
+                    3.1=3.1, 3.2=3.2, 3.3=3.3, 3.4=3.4, 3.5=3.5, 3.6=3.6, 3.7=3.7, 3.8=3.8, 3.9=3.9, 4.0=4.0, 4.1=4.1, 4.2=4.2, 4.3=4.3, 4.4=4.4, 4.5=4.5, 4.6=4.6,
+                    4.7=4.7, 4.8=4.8, 4.9=4.9, 5.0=5.0, 5.1=5.1, 5.2=5.2, 5.3=5.3, 5.4=5.4, 5.5=5.5, 5.6=5.6, 5.7=5.7, 5.8=5.8, 5.9=5.9, 6.0=6.0, 6.1=6.1, 6.2=6.2,
+                    6.3=6.3, 6.4=6.4, 6.5=6.5, 6.6=6.6, 6.7=6.7, 6.8=6.8, 6.9=6.9, 7.0=7.0, 7.1=7.1, 7.2=7.2, 7.3=7.3, 7.4=7.4, 7.5=7.5, 7.6=7.6, 7.7=7.7, 7.8=7.8,
+                    7.9=7.9, 8.0=8.0, 8.1=8.1, 8.2=8.2, 8.3=8.3, 8.4=8.4, 8.5=8.5, 8.6=8.6, 8.7=8.7, 8.8=8.8, 8.9=8.9, 9.0=9.0, 9.1=9.1, 9.2=9.2, 9.3=9.3, 9.4=9.4,
+                    9.5=9.5, 9.6=9.6, 9.7=9.7, 9.8=9.8, 9.9=9.9,10=10, 11=11, 12=12, 13=13, 14=14, 15=15, 16=16, 17=17, 18=18, 19=19, 20=20, 21=21, 22=22, 23=23,
+                    24=24, 25=25, 26=26, 27=27, 28=28, 29=29, 30=30, 31=31, 32=32, 33=33, 34=34, 35=35, 36=36, 37=37, 38=38, 39=39, 40=40, 41=41, 42=42, 43=43,
+                    44=44, 45=45, 46=46, 47=47, 48=48, 49=49, 50=50, 51=51, 52=52, 53=53, 54=54, 55=55, 56=56, 57=57, 58=58, 59=59, 60=60, 61=61, 62=62, 63=63,
+                    64=64, 65=65, 66=66, 67=67, 68=68, 69=69, 70=70, 71=71, 72=72, 73=73, 74=74, 75=75, 76=76, 77=77, 78=78, 79=79, 80=80, 81=81, 82=82, 83=83,
+                    84=84, 85=85, 86=86, 87=87, 88=88, 89=89, 90=90, 91=91, 92=92, 93=93, 94=94, 95=95, 96=96, 97=97, 98=98, 99=99"
+                    text-zh-cn="最少按键时间" text-zh-tw="最少按鍵時間" text-en="Minimum keystroke time" />
+          <property name="UseDisplayTime" text="定时器显示时间" cmd="{ 'false': [{'r': 'DisplayLocal','type': 'Enabled','value': 'false'}], 
+                                             'true':  [{'r': 'DisplayLocal','type': 'Enabled','value': 'true'}]}" type="bool" default="true"  text-zh-cn="定时器显示时间" text-zh-tw="定時器顯示時間" text-en="Timer display time"/>
+          <property name="DisplayLocal" text="定时器显示位置" type="combo" default="up_down" items="up_down=上下,left_right=左右" items-zh-cn="up_down=上下,left_right=左右" items-zh-tw="up_down=上下,left_right=左右" items-en="up_down=Up and down,left_right=Left and right" text-zh-cn="定时器显示位置" text-zh-tw="定時器顯示位置" text-en="Timer display position"/>
+        </group>
+        <group  GroupColumn="2" name="SoundGrpSetting" ColCount="2" text="声音" text-zh-cn="声音" text-zh-tw="聲音" text-en="Sound Setting">
+          <property name="EnableBeforeExecutionSound" HwNoEnabledPlatform="Haiwell HMI E7,Haiwell HMI E10" text="执行前播放"  type="bool" default="false" text-zh-cn="执行前播放" text-zh-tw="執行前播放" text-en="Play audio before execution" cmd="{'true':[{'r':'BeforeExecutionSound','type':'Enabled','value':'true'}],
+					'false':[{'r':'BeforeExecutionSound','type':'Enabled','value':'false'}]}"/>
+          <property name="EnableAfterExecutionSound" HwNoEnabledPlatform="Haiwell HMI E7,Haiwell HMI E10" text="执行后播放"  type="bool" default="false" text-zh-cn="执行后播放" text-zh-tw="執行後播放" text-en="Play the audio after execution" cmd="{'true':[{'r':'AfterExecutionSound','type':'Enabled','value':'true'}],
+					'false':[{'r':'AfterExecutionSound','type':'Enabled','value':'false'}]}"/>
+          <property name="BeforeExecutionSound" HwControl="HwControlItemSoundSelector"  text-zh-cn="执行前音频内容" text-zh-tw="執行前音頻內容" text-en="Pre-execution audio" />
+          <property name="AfterExecutionSound" HwControl="HwControlItemSoundSelector"  text-zh-cn="执行后音频内容" text-zh-tw="執行後音頻內容" text-en="Post-execution audio" />
+        </group>
+        <scripts>
+			<script id="UpdateSymbol">
+				<![CDATA[
+					function UpdateSymbol(){
+						if(!CurrentElement.HasAttr("v"))
+						{
+							var fontName = CurrentElement.SelectByLocalId("st").GetAttr("font-family");
+							if(CurrentElement.HashFont(fontName))
+							{
+								CurrentElement.SelectByLocalId("st").SetAttr("fonten",CurrentElement.GetFontEnglishName(fontName));
+							}
+							else
+							{
+								CurrentElement.SelectByLocalId("st").SetAttr("font-family","宋体");
+								CurrentElement.SelectByLocalId("st").SetAttr("fonten","SimSun");
+							}
+							CurrentElement.SetAttr("v","0.1");
+						}
+						else
+						{
+							var version = CurrentElement.GetAttr("v");
+							if(version == "0.1")
+							{
+								CurrentElement.SetAttr("ActnEff","true");
+								CurrentElement.SetAttr("v","0.2");
+							}
+							if(parseFloat(version)<0.5)
+							{                  
+								CurrentElement.SetAttr("IsBom","false");
+													CurrentElement.SetAttr("v","0.5");
+							}
+							if(parseFloat(version)<0.6)
+							{                  
+								CurrentElement.SetAttr("TaskPosition","visit");
+							}
+			
+						}
+					}
+				]]>
+			</script>
+			<script id="FunChg">
+				<![CDATA[
+					//非执行任务功能移除任务属性
+					function FunChg(){
+						var functionName = CurrentElement.GetAttr("Fun");
+						if(functionName != "run_task"){
+							CurrentElement.RemoveAttr("Task");
+							CurrentElement.RemoveAttr("Task-id");
+						}   
+					}
+				]]>
+			</script>
+			<script id="OnMouseDown">
+				<![CDATA[
+					function OnMouseDown(){
+						window.Common.graphicAudioPlay(CurrentElement, "before");
+						var useminitime=CurrentElement.GetAttr("useminitime");//是否启用防误触
+						var usedisplaytime=CurrentElement.GetAttr("usedisplaytime");//是否显示倒计时
+						var time = CurrentElement.GetAttr("minitime");//获取时间
+						var position = CurrentElement.GetAttr("displaylocal");//获取位置
+						var actionEffect = CurrentElement.GetAttrBool("ActnEff");//获取动作效果
+						var functionName = CurrentElement.GetAttr("Fun");
+						var isIssafe = CurrentElement.GetAttrBool("hw-issafetylimits");//是否启用权限
+						var isUp=hai.preventtouchIsUp()
+						hai.preventtouchChangeStateDown()
+						var isRun = GetIsRun();
+						if(isIssafe&&!actionEffect){
+							CurrentElement.setAttribute("signal",true)
+						}
+						if(isRun){
+							if(useminitime=='true'){
+								hai.preventtouchShow(CurrentElement,position,time,usedisplaytime,actionEffect,RunEffect);
+							}else{
+								hai.preventtouchChangeIsUpdown();
+								RunEffect();
+							}
+						}
+					}
+				]]>
+			</script>
+			<script id="OnMouseUp">
+				<![CDATA[
+					function OnMouseUp(){
+						var isUp=hai.preventtouchIsUp()
+						hai.preventtouchChangeStateUp(CurrentElement)
+						var useminitime=CurrentElement.GetAttrBool("useminitime");//是否启用防误触
+						if(!useminitime||isUp){
+							hai.preventtouchChangeIsUp()
+							var isRun = GetIsRun();
+							if(isRun)
+							{
+								var actionEffect = CurrentElement.GetAttrBool("ActnEff");
+								var isConfirm = CurrentElement.GetAttrBool("WhthCnfrmBox");
+								var functionName = CurrentElement.GetAttr("Fun");
+								//actionEffect = true;
+								var isIssafe = CurrentElement.GetAttrBool("hw-issafetylimits");//是否启用权限
+								var state=false
+								var signal=false
+								if(isIssafe&&!actionEffect){
+									signal=CurrentElement.GetAttrBool("signal")
+								}
+								if(useminitime){
+									state = isIssafe && hai.preventtouchIsUp()&&!signal
+								}else{
+									state = isIssafe&&!signal
+								}
+								if(actionEffect||state)
+								{
+									RunConfirm();
+								}
+								CurrentElement.setAttribute("signal",false)
+								var actnEff = CurrentElement.getAttribute("ActnEff");// 按下生效
+    							var isActnEff = CurrentElement.GetAttrBool("ActnEff"); // 按下生效
+								if(!isConfirm){
+									// 按下生效 抬起不播放执行后声音
+									if(!(actnEff && !isActnEff)) {
+										window.Common.graphicAudioPlay(CurrentElement, "after");
+									}
+								}
+							}
+						}
+					}
+				]]>
+			</script>
+			<script id="GetIsRun">
+				<![CDATA[
+					function GetIsRun(){
+						if (CurrentElement.hasAttribute('lock-state')) { return CurrentElement.GetAttrBool('lock-state');  }
+						var IsRun = true;
+						var actnLock = CurrentElement.GetAttrBool("ActnLock");
+						if(actnLock)
+						{
+							var lockVarId = CurrentElement.GetAttrInt("LockVar-id");
+							if(lockVarId != 0)
+							{
+								var value = Variable.GetById(lockVarId);
+								var lockLogic = CurrentElement.GetAttr("LockLogic");
+								switch(lockLogic)
+								{
+									case "on":
+										IsRun = !value;
+										break;
+									case "off":
+										IsRun = value;
+										break;
+									default:
+										
+										break;
+								}
+							}
+						}
+						return IsRun;
+					}
+				]]>
+			</script>
+			<script id="RunEffect">
+				<![CDATA[
+					function RunEffect(){
+						var actionEffect = CurrentElement.GetAttrBool("ActnEff");//获取动作效果
+						var isRun = GetIsRun();
+						if(isRun)
+						{
+							if(!actionEffect)
+							{
+								RunConfirm();
+							}
+						}
+					}
+				]]>
+			</script>
+			<script id="RunConfirm">
+				<![CDATA[
+          function RunConfirm() {
+            var isConfirm = CurrentElement.GetAttrBool("WhthCnfrmBox");
+            var confirmText = CurrentElement.GetAttr("CnfrmTxt");
+            if (!isConfirm) {
+              RunFun();
+              return;
+            }
+            var confirmOptions = {};
+            confirmOptions.callback = function (res) {
+              if (!res) return;
+              window.Common.graphicAudioPlay(CurrentElement, "after");
+              RunFun();
+            };
+            Common.ConfirmBox(confirmText, confirmOptions);
+          }
+				]]>
+			</script>
+          	<script id="RunFun">
+                <![CDATA[
+					function RunFun(){	
+						var functionName = CurrentElement.GetAttr("Fun");
+						var actnEff = CurrentElement.getAttribute("ActnEff");// 按下生效
+    					var isActnEff = CurrentElement.GetAttrBool("ActnEff"); // 按下生效
+						if (['sys_set', 'quit', 'sys_restart'].indexOf(functionName) === -1) {
+							Variable.onNotifyVar(CurrentElement);
+							// 添加执行后声音
+							if(actnEff && !isActnEff) {
+								window.Common.graphicAudioPlay(CurrentElement, "after");
+							}
+						}
+						switch(functionName)
+						{
+							case "run_task":
+								var taskId = CurrentElement.GetAttr("Task-id");
+								if(taskId != 0)
+								{
+									var backTask = CurrentElement.GetAttr("TaskPosition");
+									if(backTask != "back")
+									{
+										Task.RunById(taskId,CurrentElement);
+									}
+															else
+									{
+										Common.BackTask(taskId,CurrentElement);
+									}
+								}
+										break;
+									case "login":
+										Window.Login(CurrentElement);
+										break;
+									case "logout":
+										Window.Logout(CurrentElement);
+										break;
+									case "sys_set":
+										Common.SystemSetting(CurrentElement);
+										break;
+									case "quit":
+										Common.Quit(CurrentElement);
+										break;
+                  case "user_manage":
+                     Window.userGroupEdit(CurrentElement);
+                     break;
+									case "clr_data":
+										var type = 0;
+										var isAlertHistory = CurrentElement.GetAttrBool("IsAlertHistory");
+										if(isAlertHistory)
+										{
+											type = type + Math.pow(2,0) + Math.pow(2,1);
+										}
+										else
+								{
+									var isAlert = CurrentElement.GetAttrBool("IsAlert");
+									if(isAlert)
+									{
+										type = type + Math.pow(2,0);
+									}
+									var isHistory = CurrentElement.GetAttrBool("IsHistory");
+									if(isHistory)
+									{
+										type = type + Math.pow(2,1);
+									}
+								}
+								var isBom = CurrentElement.GetAttrBool("IsBom");
+								if(isBom)
+								{
+									type = type + Math.pow(2,2);
+								}
+								Window.ClearData(type,CurrentElement);
+								break;
+							case "expt_data":
+								var type = 0;
+								var isAlert = CurrentElement.GetAttrBool("IsAlert");
+								if(isAlert)
+								{
+									type = type + Math.pow(2,0);
+								}
+								var isHistory = CurrentElement.GetAttrBool("IsHistory");
+								if(isHistory)
+								{
+									type = type + Math.pow(2,1);
+								}
+								var isBom = CurrentElement.GetAttrBool("IsBom");
+								if(isBom)
+								{
+									type = type + Math.pow(2,2);
+								}
+								var position = CurrentElement.GetAttr("ImptFilePos");
+								var filePath = CurrentElement.GetAttr("ImptFilePath");
+								var fileFormat = CurrentElement.GetAttr("ImptFileFormat");//导出格式(csv或者his)
+								Window.ExportData(type,position,filePath,fileFormat,CurrentElement);
+								break;
+							case "sys_restart":
+								Common.sysReboot(CurrentElement);
+								break;
+							case "navigation_win":
+								Common.jumpScreenNavigation(CurrentElement);
+								break;
+							case "hicall_show":
+							case "hicall_chat":
+							case "hicall_voicecall":
+							case "hicall_screenshot":
+								Window.hicallFunBtnEvent(functionName,CurrentElement);
+							break;
+							default:
+								
+								break;
+						}
+					}
+				]]>
+			</script>
+        </scripts>
+      </hwsymbol>
+      <g>
+        <g sign="state">
+          <g sign="svg">
+            <g>
+              <rect x="0" y="0" rx="0" ry="0" width="100" height="100" stroke="none" fill="#DB9019" />
+            </g>
+          </g>
+          <g sign="text">
+            <g>
+              <textBlock localid="st" x="0" y="0" width="100" height="100" fill="none" stroke="none" text-color="white" text-anchor="center" font-family="宋体" fonten="SimSun" font-size="12" sh="16"></textBlock>
+			      </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </symbol>

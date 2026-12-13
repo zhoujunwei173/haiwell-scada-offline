@@ -1,0 +1,737 @@
+{
+  "schema": "haiwell-style-u3-layouts/1.0",
+  "status": "reference_only",
+  "native_acceptance": "unverified",
+  "origin": "从 6 份 CSS 的选择器按 A/B/C 覆盖关系逐项重算；rect = [left, top, width, height]",
+  "canvas_px": [
+    1024,
+    600
+  ],
+  "coordinate_note": "这里是 [x,y,w,h]；项目源 components[].rect 用 [l,t,r,b]，换算 r=x+w, b=y+h",
+  "grid": {
+    "page_margin_px": 20,
+    "statusbar_padding_px": 22,
+    "panel_gap_px": 10,
+    "gutter_px": 6,
+    "overview_title_top_px": 108
+  },
+  "variants": {
+    "A": {
+      "id": "A",
+      "name": "深蓝青蓝",
+      "tone": "dark",
+      "nav": "bottom",
+      "motto": "流程优先",
+      "regions": {
+        "header": {
+          "rect_xywh": [
+            0,
+            0,
+            1024,
+            60
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "static",
+          "bottom_px": null,
+          "css": {
+            "height": "60px",
+            "display": "flex",
+            "gap": "12px"
+          }
+        },
+        "statusbar": {
+          "rect_xywh": [
+            0,
+            60,
+            1024,
+            38
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "60px",
+            "left": "0",
+            "right": "0",
+            "height": "38px",
+            "display": "flex",
+            "gap": "14px"
+          }
+        },
+        "nav": {
+          "rect_xywh": [
+            0,
+            542,
+            1024,
+            58
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": 0.0,
+          "css": {
+            "left": "0",
+            "right": "0",
+            "bottom": "0",
+            "height": "58px",
+            "display": "grid",
+            "grid-template-columns": "repeat(6,1fr)"
+          }
+        },
+        "process-title": {
+          "rect_xywh": [
+            22,
+            108,
+            980,
+            26
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "108px",
+            "left": "22px",
+            "right": "22px",
+            "height": "26px",
+            "display": "flex",
+            "gap": "10px"
+          }
+        },
+        "graph": {
+          "rect_xywh": [
+            20,
+            140,
+            984,
+            278
+          ],
+          "size_wh": [
+            984,
+            278
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "140px",
+            "left": "20px",
+            "width": "984px",
+            "height": "278px"
+          }
+        },
+        "branch-tabs": {
+          "rect_xywh": [
+            20,
+            422,
+            984,
+            27
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "422px",
+            "left": "20px",
+            "right": "20px",
+            "height": "27px",
+            "display": "flex",
+            "gap": "6px"
+          }
+        },
+        "metrics": {
+          "rect_xywh": [
+            20,
+            456,
+            984,
+            78
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "456px",
+            "left": "20px",
+            "right": "20px",
+            "height": "78px",
+            "display": "grid",
+            "grid-template-columns": "repeat(4,1fr)"
+          }
+        },
+        "equipment-grid": {
+          "rect_xywh": [
+            20,
+            142,
+            984,
+            390
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "142px",
+            "left": "20px",
+            "right": "20px",
+            "height": "390px",
+            "display": "grid",
+            "grid-template-columns": "repeat(4,1fr)",
+            "grid-template-rows": "repeat(2,1fr)",
+            "gap": "10px"
+          }
+        },
+        "business-area": {
+          "rect_xywh": [
+            20,
+            112,
+            984,
+            422
+          ],
+          "size_wh": [
+            984,
+            422
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "112px",
+            "left": "20px",
+            "width": "984px",
+            "height": "422px"
+          }
+        },
+        "footer": {
+          "rect_xywh": null,
+          "size_wh": null,
+          "visible": false,
+          "position": "absolute",
+          "bottom_px": 7.0,
+          "css": {
+            "left": "22px",
+            "right": "22px",
+            "bottom": "7px",
+            "display": "none",
+            "gap": "10px"
+          },
+          "note": "由父级栅格 / 运行期脚本定位，不给绝对矩形"
+        },
+        "node": {
+          "rect_xywh": null,
+          "size_wh": [
+            112,
+            138
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "width": "112px",
+            "height": "138px",
+            "display": "flex"
+          },
+          "note": "由父级栅格 / 运行期脚本定位，不给绝对矩形"
+        },
+        "equipment-card": {
+          "rect_xywh": null,
+          "size_wh": null,
+          "visible": true,
+          "position": "relative",
+          "bottom_px": null,
+          "css": {
+            "display": "flex"
+          },
+          "note": "由父级栅格 / 运行期脚本定位，不给绝对矩形"
+        }
+      }
+    },
+    "B": {
+      "id": "B",
+      "name": "浅灰青绿",
+      "tone": "light",
+      "nav": "left",
+      "motto": "集中监测",
+      "regions": {
+        "header": {
+          "rect_xywh": [
+            132,
+            0,
+            892,
+            60
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "static",
+          "bottom_px": null,
+          "css": {
+            "height": "60px",
+            "margin-left": "132px",
+            "display": "flex",
+            "gap": "12px"
+          }
+        },
+        "statusbar": {
+          "rect_xywh": [
+            132,
+            60,
+            892,
+            38
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "60px",
+            "left": "132px",
+            "right": "0",
+            "height": "38px",
+            "display": "flex",
+            "gap": "9px"
+          }
+        },
+        "nav": {
+          "rect_xywh": [
+            0,
+            0,
+            132,
+            600
+          ],
+          "size_wh": [
+            132,
+            600
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": 0.0,
+          "css": {
+            "top": "0",
+            "left": "0",
+            "right": "0",
+            "bottom": "0",
+            "width": "132px",
+            "height": "600px",
+            "display": "flex",
+            "grid-template-columns": "repeat(6,1fr)",
+            "gap": "7px"
+          }
+        },
+        "process-title": {
+          "rect_xywh": [
+            151,
+            108,
+            853,
+            26
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "108px",
+            "left": "151px",
+            "right": "20px",
+            "height": "26px",
+            "display": "flex",
+            "gap": "10px"
+          }
+        },
+        "graph": {
+          "rect_xywh": [
+            150,
+            140,
+            856,
+            302
+          ],
+          "size_wh": [
+            856,
+            302
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "140px",
+            "left": "150px",
+            "width": "856px",
+            "height": "302px"
+          }
+        },
+        "branch-tabs": {
+          "rect_xywh": [
+            150,
+            448,
+            856,
+            27
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "448px",
+            "left": "150px",
+            "right": "18px",
+            "height": "27px",
+            "display": "flex",
+            "gap": "6px"
+          }
+        },
+        "metrics": {
+          "rect_xywh": [
+            150,
+            484,
+            856,
+            96
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "484px",
+            "left": "150px",
+            "right": "18px",
+            "height": "96px",
+            "display": "grid",
+            "grid-template-columns": "repeat(4,1fr)",
+            "gap": "0"
+          }
+        },
+        "equipment-grid": {
+          "rect_xywh": [
+            150,
+            142,
+            856,
+            432
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "142px",
+            "left": "150px",
+            "right": "18px",
+            "height": "432px",
+            "display": "grid",
+            "grid-template-columns": "repeat(2,1fr)",
+            "grid-template-rows": "repeat(4,1fr)",
+            "gap": "8px"
+          }
+        },
+        "business-area": {
+          "rect_xywh": [
+            150,
+            110,
+            856,
+            470
+          ],
+          "size_wh": [
+            856,
+            470
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "110px",
+            "left": "150px",
+            "width": "856px",
+            "height": "470px"
+          }
+        },
+        "footer": {
+          "rect_xywh": null,
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": 2.0,
+          "css": {
+            "left": "150px",
+            "right": "22px",
+            "bottom": "2px",
+            "display": "flex",
+            "gap": "10px"
+          },
+          "note": "由父级栅格 / 运行期脚本定位，不给绝对矩形"
+        },
+        "node": {
+          "rect_xywh": null,
+          "size_wh": [
+            160,
+            123
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "width": "160px",
+            "height": "123px",
+            "display": "flex"
+          },
+          "note": "由父级栅格 / 运行期脚本定位，不给绝对矩形"
+        },
+        "equipment-card": {
+          "rect_xywh": null,
+          "size_wh": null,
+          "visible": true,
+          "position": "relative",
+          "bottom_px": null,
+          "css": {
+            "display": "grid",
+            "grid-template-columns": "120px 1fr",
+            "grid-template-rows": "40px 19px 20px"
+          },
+          "note": "由父级栅格 / 运行期脚本定位，不给绝对矩形"
+        }
+      }
+    },
+    "C": {
+      "id": "C",
+      "name": "石墨灰橙",
+      "tone": "dark",
+      "nav": "top",
+      "motto": "指标优先",
+      "regions": {
+        "header": {
+          "rect_xywh": [
+            0,
+            0,
+            1024,
+            54
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "static",
+          "bottom_px": null,
+          "css": {
+            "height": "54px",
+            "display": "flex",
+            "gap": "12px"
+          }
+        },
+        "statusbar": {
+          "rect_xywh": [
+            0,
+            566,
+            1024,
+            34
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "566px",
+            "left": "0",
+            "right": "0",
+            "height": "34px",
+            "display": "flex",
+            "gap": "14px"
+          }
+        },
+        "nav": {
+          "rect_xywh": [
+            0,
+            54,
+            1024,
+            52
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "54px",
+            "left": "0",
+            "right": "0",
+            "bottom": "auto",
+            "height": "52px",
+            "display": "grid",
+            "grid-template-columns": "repeat(6,1fr)",
+            "gap": "6px"
+          }
+        },
+        "process-title": {
+          "rect_xywh": [
+            22,
+            207,
+            980,
+            26
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "207px",
+            "left": "22px",
+            "right": "22px",
+            "height": "26px",
+            "display": "flex",
+            "gap": "10px"
+          }
+        },
+        "graph": {
+          "rect_xywh": [
+            20,
+            240,
+            984,
+            292
+          ],
+          "size_wh": [
+            984,
+            292
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "240px",
+            "left": "20px",
+            "width": "984px",
+            "height": "292px"
+          }
+        },
+        "branch-tabs": {
+          "rect_xywh": [
+            20,
+            536,
+            984,
+            27
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "536px",
+            "left": "20px",
+            "right": "20px",
+            "height": "27px",
+            "display": "flex",
+            "gap": "6px"
+          }
+        },
+        "metrics": {
+          "rect_xywh": [
+            20,
+            118,
+            984,
+            78
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "118px",
+            "left": "20px",
+            "right": "20px",
+            "height": "78px",
+            "display": "grid",
+            "grid-template-columns": "repeat(4,1fr)",
+            "gap": "10px"
+          }
+        },
+        "equipment-grid": {
+          "rect_xywh": [
+            20,
+            146,
+            984,
+            408
+          ],
+          "size_wh": null,
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "146px",
+            "left": "20px",
+            "right": "20px",
+            "height": "408px",
+            "display": "grid",
+            "grid-template-columns": "repeat(4,1fr)",
+            "grid-template-rows": "repeat(2,1fr)",
+            "gap": "10px"
+          }
+        },
+        "business-area": {
+          "rect_xywh": [
+            20,
+            118,
+            984,
+            438
+          ],
+          "size_wh": [
+            984,
+            438
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "top": "118px",
+            "left": "20px",
+            "width": "984px",
+            "height": "438px"
+          }
+        },
+        "footer": {
+          "rect_xywh": null,
+          "size_wh": null,
+          "visible": false,
+          "position": "absolute",
+          "bottom_px": 7.0,
+          "css": {
+            "left": "22px",
+            "right": "22px",
+            "bottom": "7px",
+            "display": "none",
+            "gap": "10px"
+          },
+          "note": "由父级栅格 / 运行期脚本定位，不给绝对矩形"
+        },
+        "node": {
+          "rect_xywh": null,
+          "size_wh": [
+            160,
+            120
+          ],
+          "visible": true,
+          "position": "absolute",
+          "bottom_px": null,
+          "css": {
+            "width": "160px",
+            "height": "120px",
+            "display": "flex"
+          },
+          "note": "由父级栅格 / 运行期脚本定位，不给绝对矩形"
+        },
+        "equipment-card": {
+          "rect_xywh": null,
+          "size_wh": null,
+          "visible": true,
+          "position": "relative",
+          "bottom_px": null,
+          "css": {
+            "display": "flex"
+          },
+          "note": "由父级栅格 / 运行期脚本定位，不给绝对矩形"
+        }
+      }
+    }
+  },
+  "overview_flow_rules": {
+    "A": "8 节点单排横向排列，主线水平箭头左→右；支路从节点上下方以虚线引出",
+    "B": "8 节点折返两排（上排 4 个左→右，右侧下折，下排 4 个右→左），S 形主线",
+    "C": "顶部四张指标卡 + 8 节点折返两排，主线琥珀橙，导航在页眉下方",
+    "node_count": 8,
+    "branch_tab_count": 4,
+    "metric_card_count": 4
+  }
+}

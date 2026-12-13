@@ -1,0 +1,138 @@
+{
+  "schema": "haiwell-scada-import/style-v210-ro-tokens/1.0",
+  "status": "reference_only",
+  "native_acceptance": "unverified",
+  "source_package": "HMI-V210-RO-water-5page-20261105-r4-startupfix",
+  "approved_color_name": "清蓝",
+  "canvas_wh": [
+    1024,
+    600
+  ],
+  "screen_inches": 10,
+  "rect_convention": "ltrb",
+  "theme": {
+    "bg": "#EDF2F7",
+    "panel": "#FFFFFF",
+    "ink": "#233C52",
+    "muted": "#73879B",
+    "accent": "#286DC3",
+    "soft": "#E6EFFA",
+    "header": "#193C5A",
+    "line": "#DAE3ED"
+  },
+  "theme_consistent_across_pages": true,
+  "semantic_colors": {
+    "alarm_strip_normal": {
+      "background": "#E6EFFA",
+      "text": "#537493"
+    },
+    "alarm_strip_active_alarm": {
+      "background": "#FCE9E1",
+      "text": "#A44831"
+    },
+    "alarm_strip_force_hint": {
+      "background": "#FFF0D9",
+      "text": "#946323"
+    },
+    "pending_parameter_text": "#BD7C31",
+    "forced_source_text": "#BA792C",
+    "button_idle": {
+      "face": "#E6EFFA",
+      "border": "#DAE3ED",
+      "text": "#286DC3"
+    },
+    "button_active": {
+      "face": "#286DC3",
+      "text": "#FFFFFF"
+    },
+    "navigation_idle": {
+      "face": "#193C5A",
+      "text": "#B9D3E8"
+    },
+    "navigation_active": {
+      "face": "#286DC3",
+      "text": "#FFFFFF"
+    },
+    "navigation_hover_face": "#3587D8",
+    "lamp_off": "#A6B5C3",
+    "lamp_on": "#20A67D",
+    "pipe_shadow": "#9DB6C9",
+    "pipe_highlight": "#D7E6F0",
+    "level_fill": "#286DC3",
+    "level_track": "#DCE7EF",
+    "card_face": "#FFFFFF",
+    "card_radius_px": 8.0
+  },
+  "typography": {
+    "family": "微软雅黑",
+    "sizes_px_with_counts": {
+      "10": 12,
+      "11": 25,
+      "12": 44,
+      "13": 25,
+      "14": 26,
+      "15": 46,
+      "16": 29,
+      "17": 9,
+      "21": 8,
+      "23": 13,
+      "24": 5,
+      "27": 4
+    },
+    "weights_with_counts": {
+      "400": 131,
+      "700": 115
+    },
+    "text_colors_with_counts": {
+      "#73879B": 76,
+      "#233C52": 74,
+      "#FFFFFF": 30,
+      "#B9D3E8": 25,
+      "#286DC3": 21,
+      "#8FB2CC": 15,
+      "#D4E5F1": 5
+    },
+    "ladder": {
+      "system_title_px": 23,
+      "page_title_px": 24,
+      "section_title_px": 17,
+      "body_px": 12,
+      "caption_px": 11,
+      "micro_px": 10,
+      "reading_px": 27,
+      "system_title_weight": 700,
+      "page_title_weight": 700
+    },
+    "numeric": "tabular-nums, letter-spacing -1.5px on numeric_output; centered on skinned readings"
+  },
+  "geometry": {
+    "page_margin_x_px": 20,
+    "content_left_px": 180,
+    "content_right_px": 1004,
+    "content_top_px": 184,
+    "content_bottom_px": 540,
+    "status_bar_h_px": 64,
+    "alarm_strip_h_px": 28,
+    "sidebar_w_px": 160,
+    "card_radius_px": 8.0,
+    "button_radius_px": 6.0,
+    "button_min_height_px": 34,
+    "button_max_height_px": 51,
+    "separator_height_px": 1,
+    "pipe_stroke_px": 7.0,
+    "pipe_highlight_px": 2.0,
+    "equipment_outline_mode_px": 3.0,
+    "kpi_card_wh": [
+      194,
+      82
+    ],
+    "kpi_gap_x_px": 16,
+    "navigation_button_wh": [
+      136,
+      51
+    ],
+    "navigation_step_y_px": 65
+  },
+  "state_channels": "Color is never the only channel: every status also carries Chinese text (ON/OFF, 运行/待机, 未知/失联), and alarm text spells out the code A101..A201.",
+  "mapping_to_project_source": "Colors -> components[].colors recolor targets; CSS-like rects are already ltrb; pictures -> picture + is_part; text -> TxtBlock; readings -> numeric display; trends/meters/alarm-browsers/percentage fills that have no native type -> deferred."
+}

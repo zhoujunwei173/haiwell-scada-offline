@@ -1,0 +1,36 @@
+{
+  "schema": "haiwell-scada-import/style-savior-source-manifest/1.0",
+  "source_url": "https://tool.savehmi.com/#kits",
+  "platform": "Savior 工业人机交互设计平台",
+  "access": "控件中心页面需登录（短信验证码）；经本机已登录浏览器 profile 副本 + CDP 真实打开",
+  "capture_method": "Playwright connect_over_cdp 复用登录态，逐分类点击 span.kc-cat-t 后 viewport 截图",
+  "capture_date": "2026-11-16",
+  "screenshot_dir": "assets/savior-kit-source/screens",
+  "scale": {
+    "controls": 245,
+    "versions": 17,
+    "state_images": 639,
+    "categories": 10
+  },
+  "screens": [
+    {"file": "00_kit_center_top.png", "label": "控件中心首页", "bytes": 527751, "sha256": "37755508debd386fe0e694de4490e764db925e8344fa8cbfdd2c1023a8f39ac8"},
+    {"file": "00_all_view.png", "label": "全部控件", "bytes": 513029, "sha256": "f9dd7a7a5b41d122b916875845b9ed549981c2cc94726970cdf68eec060f927a"},
+    {"file": "01_nav_view.png", "label": "导航(14)", "bytes": 513057, "sha256": "4cdb2e9d555b4aa61a91403b41235edb62f51c855afcbd74aa73d20f2b99343c"},
+    {"file": "02_button_view.png", "label": "按钮(47)", "bytes": 435841, "sha256": "52092a58b8a19159440b6ef87f14dd764ce4062f4185e5e83375f1cb067d8ad1"},
+    {"file": "03_switch_view.png", "label": "开关·旋钮(42)", "bytes": 436929, "sha256": "47517097908386771d4de1b59b2d9c476da61535219c80a6f0fb705b8b30c371"},
+    {"file": "04_input_view.png", "label": "输入(67)", "bytes": 403949, "sha256": "68c3c4824a71098bc8fef7f466ae64276a289710f728f439ae4048d7a7b67010"},
+    {"file": "05_lamp_view.png", "label": "指示灯(26)", "bytes": 493569, "sha256": "5079a29c2c2943d15930be6edb71fda7c5a0e60e81baaf13493ca98835fa72fd"},
+    {"file": "06_meter_view.png", "label": "仪表·数值(14)", "bytes": 426285, "sha256": "16c2f19f80803df93fc84bc0030dbd2760994e820a1dcd9b35527d3daf2923e4"},
+    {"file": "07_chart_view.png", "label": "趋势·图表(8)", "bytes": 392582, "sha256": "e0a59b004d36722fa39153b3c6177b1efbcf9a506467f2de2c813d1c46962c8b"},
+    {"file": "08_alarm_view.png", "label": "报警(5)", "bytes": 386812, "sha256": "50e5126d40064e6d45827b069feee0dd4873dce41c6c6b4174c95a30e7451eeb"},
+    {"file": "09_popup_view.png", "label": "弹窗(8)", "bytes": 359317, "sha256": "5c198f6146d0f1c47c456d69c0cbd42af6f38b417f87904795e6d20c6bad2dc3"},
+    {"file": "10_combo_view.png", "label": "组合控件(14)", "bytes": 465427, "sha256": "2e9075779c685c485366bf29948ac93b4842c0862b8ec78ab61ee6b753659a45"},
+    {"file": "11_chengtao_view.png", "label": "成套风格整页预览", "bytes": 546015, "sha256": "e0c355ce1095653206cf0d2521125e1be60ba792526fc4691e1d40118dd70080"}
+  ],
+  "screen_count": 13,
+  "excluded": [
+    "未下载/复制控件 PNG 或 SVG 素材文件（仅学习清单与视觉风格）",
+    "控件示例中的位号/数值为站点演示占位值"
+  ],
+  "boundary": "第三方设计参考（非厂商官方素材）；仅学习风格与控件分类范式；原厂显示/编译/运行未实测"
+}

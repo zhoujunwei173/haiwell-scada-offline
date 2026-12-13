@@ -1,0 +1,270 @@
+{
+  "schema": "haiwell-3d-parts-library/1.2",
+  "camera": "40deg-isometric-topdown",
+  "parts": {
+    "dosing_skid": {
+      "file": "dosing_skid.png",
+      "width": 540,
+      "height": 455,
+      "description": "加药撬（PE加药罐+搅拌电机+计量泵）",
+      "category": "加药",
+      "has_contact_shadow": false
+    },
+    "lift_pool": {
+      "file": "lift_pool.png",
+      "width": 645,
+      "height": 409,
+      "description": "中间提升水池（混凝土池+双潜水提升泵+导杆）",
+      "category": "污水",
+      "has_contact_shadow": false
+    },
+    "ao_clarifier_train": {
+      "file": "ao_clarifier_train.png",
+      "width": 681,
+      "height": 296,
+      "description": "三连A/O+沉淀生化池（缺氧双搅拌+好氧曝气双回流泵+竖流沉淀）",
+      "category": "污水",
+      "has_contact_shadow": false
+    },
+    "sludge_thickener": {
+      "file": "sludge_thickener.png",
+      "width": 625,
+      "height": 360,
+      "description": "生化污泥浓缩池（中心导流筒+走道桥）",
+      "category": "污水",
+      "has_contact_shadow": false
+    },
+    "clean_water_pool": {
+      "file": "clean_water_pool.png",
+      "width": 635,
+      "height": 374,
+      "description": "清水池（晶蓝水面+单出水泵+液位杆）",
+      "category": "污水",
+      "has_contact_shadow": false
+    },
+    "tertiary_filter": {
+      "file": "tertiary_filter.png",
+      "width": 632,
+      "height": 154,
+      "description": "末端深度过滤槽（滤床+净水溢流槽）",
+      "category": "污水",
+      "has_contact_shadow": false
+    },
+    "roots_blower": {
+      "file": "roots_blower.png",
+      "width": 574,
+      "height": 508,
+      "description": "工业罗茨鼓风机（蓝机身+电机+进出消音器）",
+      "category": "鼓风曝气",
+      "has_contact_shadow": false
+    },
+    "coarse_screen": {
+      "file": "coarse_screen.png",
+      "width": 163,
+      "height": 196,
+      "category": "污水",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/ov_p_screen.png",
+      "description": "粗格栅（机械耙齿格栅+顶置电机+混凝土池+深绿污水面）"
+    },
+    "collection_well": {
+      "file": "collection_well.png",
+      "width": 140,
+      "height": 147,
+      "category": "污水",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/ov_p_well.png",
+      "description": "集水井（混凝土集水池+双潜污泵+水波涟漪）"
+    },
+    "booster_pump_with_vessel": {
+      "file": "booster_pump_with_vessel.png",
+      "width": 115,
+      "height": 137,
+      "category": "污水",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/ov_p_wpump.png",
+      "description": "集水提升泵组（双联蓝色离心泵+不锈钢缓冲稳压罐）"
+    },
+    "alkali_accident_eq_basin": {
+      "file": "alkali_accident_eq_basin.png",
+      "width": 340,
+      "height": 170,
+      "category": "污水",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/ov_p_tri.png",
+      "description": "强碱/事故/调节三联混凝土池（搅拌机+盘管换热器+水面波纹）"
+    },
+    "dual_lift_pump": {
+      "file": "dual_lift_pump.png",
+      "width": 118,
+      "height": 99,
+      "category": "污水",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/ov_p_epump.png",
+      "description": "双联调节提升泵组（工业蓝双泵+混凝土底座）"
+    },
+    "anaerobic_tower": {
+      "file": "anaerobic_tower.png",
+      "width": 148,
+      "height": 233,
+      "category": "污水",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/ov_p_an1.png",
+      "description": "立式拉丝不锈钢厌氧塔（顶部护栏+加劲肋+旁置循环泵）"
+    },
+    "aerobic_cass_basin": {
+      "file": "aerobic_cass_basin.png",
+      "width": 397,
+      "height": 212,
+      "category": "污水",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/ov_p_cass.png",
+      "description": "好氧CASS生化池（白色曝气泡沫水花+金黄曝气管+滗水器）"
+    },
+    "dual_sludge_pump": {
+      "file": "dual_sludge_pump.png",
+      "width": 120,
+      "height": 107,
+      "category": "污水",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/ov_p_sludge.png",
+      "description": "双联排泥回流泵组（工业蓝双泵+底座）"
+    },
+    "parshall_flume": {
+      "file": "parshall_flume.png",
+      "width": 119,
+      "height": 206,
+      "category": "污水",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/ov_p_flume.png",
+      "description": "巴氏计量槽（混凝土明渠+不锈钢喉道+清澈水流）"
+    },
+    "dual_booster_blower": {
+      "file": "dual_booster_blower.png",
+      "width": 198,
+      "height": 119,
+      "category": "沼气除臭",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/gd_p_fan1.png",
+      "description": "双联增压风机组（双台蓝色罗茨/增压风机+底座）"
+    },
+    "gas_water_separator": {
+      "file": "gas_water_separator.png",
+      "width": 80,
+      "height": 134,
+      "category": "沼气除臭",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/gd_p_sep.png",
+      "description": "汽水分离器（立式不锈钢法兰分离罐）"
+    },
+    "bio_deodor_tower": {
+      "file": "bio_deodor_tower.png",
+      "width": 121,
+      "height": 201,
+      "category": "沼气除臭",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/gd_p_bio1.png",
+      "description": "生物分解塔（不锈钢塔体+顶护栏+视镜+循环泵）"
+    },
+    "alkali_scrubber_tower": {
+      "file": "alkali_scrubber_tower.png",
+      "width": 125,
+      "height": 202,
+      "category": "沼气除臭",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/gd_p_wash1.png",
+      "description": "中和洗涤塔（不锈钢塔体+顶护栏+旁置加药循环泵）"
+    },
+    "biogas_holder_sphere": {
+      "file": "biogas_holder_sphere.png",
+      "width": 127,
+      "height": 136,
+      "category": "沼气除臭",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/gd_p_holder.png",
+      "description": "双膜沼气储气柜（纯白球形气柜+底座）"
+    },
+    "biogas_flare_furnace": {
+      "file": "biogas_flare_furnace.png",
+      "width": 113,
+      "height": 218,
+      "category": "沼气除臭",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/gd_p_flare.png",
+      "description": "火炬燃烧炉（工业炉体+橙黄真火焰视窗+不锈钢高烟囱）"
+    },
+    "soda_dosing_unit": {
+      "file": "soda_dosing_unit.png",
+      "width": 120,
+      "height": 118,
+      "category": "加药",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/gd_p_dose1.png",
+      "description": "碳酸钠/药剂加药装置（米白PE溶药罐+顶置蓝搅拌+旁置计量泵）"
+    },
+    "water_seal_centrifugal_fan": {
+      "file": "water_seal_centrifugal_fan.png",
+      "width": 132,
+      "height": 126,
+      "category": "沼气除臭",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/gd_p_cfan.png",
+      "description": "水封罐与离心风机组合（不锈钢水封+蓝壳离心风机）"
+    },
+    "dual_deodor_exhaust_fan": {
+      "file": "dual_deodor_exhaust_fan.png",
+      "width": 190,
+      "height": 95,
+      "category": "沼气除臭",
+      "has_contact_shadow": true,
+      "source": "wwtp-a15g-3d-pro/gd_p_dfan.png",
+      "description": "双联除臭排风机（双箱体工业排风机组）"
+    }
+  },
+  "total_parts": 25,
+  "valves": {
+    "dir": "../valves",
+    "default_control_type": "WordLamp",
+    "default_template": "seq000284:WordLamp_1",
+    "default_show_type": "bit_cmb",
+    "state_count": 3,
+    "bore_ratio": 0.6875,
+    "default_size_px": 32,
+    "bit_cmb_formula": "state = RdBoolVar2 * 2 + RdBoolVar1",
+    "state_map": {
+      "0": {"label": "未开到位也未关到位(中间态)", "color": "#64748B", "symbol": "45deg_bar", "bit_cmb": "RdBoolVar1=0, RdBoolVar2=0"},
+      "1": {"label": "开到位", "color": "#22C55E", "symbol": "parallel_pass_bar", "bit_cmb": "RdBoolVar1=1, RdBoolVar2=0"},
+      "2": {"label": "关到位", "color": "#EF4444", "symbol": "perpendicular_block_bar", "bit_cmb": "RdBoolVar1=0, RdBoolVar2=1"}
+    },
+    "masters": {
+      "valve_h": {
+        "orientation": "horizontal",
+        "width": 256,
+        "height": 256,
+        "bore_axis": "y",
+        "bore_px": 176,
+        "states": {
+          "0": "valve_h_idle_gray.png",
+          "1": "valve_h_open_green.png",
+          "2": "valve_h_closed_red.png"
+        },
+        "description": "水平管现代3D不锈钢双法兰三态电动阀（0未到位冷灰 / 1开到位翡翠绿 / 2关到位警示红）"
+      },
+      "valve_v": {
+        "orientation": "vertical",
+        "width": 256,
+        "height": 256,
+        "bore_axis": "x",
+        "bore_px": 176,
+        "states": {
+          "0": "valve_v_idle_gray.png",
+          "1": "valve_v_open_green.png",
+          "2": "valve_v_closed_red.png"
+        },
+        "description": "竖直管现代3D不锈钢双法兰三态电动阀（0未到位冷灰 / 1开到位翡翠绿 / 2关到位警示红）"
+      }
+    },
+    "preview": "_preview_valves.png",
+    "total_valve_masters": 6
+  }
+}

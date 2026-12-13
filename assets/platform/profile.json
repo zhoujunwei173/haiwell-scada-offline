@@ -1,0 +1,107 @@
+{
+  "schema": "haiwell-platform/1.0",
+  "software": "Haiwell Cloud Scada Designer 3.50.1.19",
+  "clipboard_format": {
+    "name": "svgdata",
+    "registered_by_name": true,
+    "observed_ids": [49758, 49829],
+    "hardcoded_id_forbidden": true,
+    "note": "Format ID changes between sessions. Always resolve by name."
+  },
+  "payload_layout": {
+    "fixed_header_bytes": 38,
+    "fixed_header_hex": "96a79efd133b7043a67956106bb288fb0001000000ffffffff01000000000000000601000000",
+    "length_prefix": ".NET 7-bit encoded length, low group first, high bit set on all but the last group; 2 or 3 bytes observed",
+    "body": "UTF-8 JSON serialized with ensure_ascii=False and separators=(',',':'), keys exactly Id and Text",
+    "trailing_byte": "0b",
+    "evidence": "37/37 real captures: one 38-byte header, tail 0x0b, prefix value == JSON UTF-8 byte length"
+  },
+  "canvas": {
+    "engineering": [1024, 600],
+    "supported_canvases": [[1024, 600], [1280, 800], [1920, 1080]],
+    "hardware_note": "Toolchain supports native 1:1 output for A7 (1024x600), A10 (1280x800), and A15 (1920x1080). Match project.json canvas to the user's requested HMI model or explicit resolution.",
+    "hardware_models": [
+      {
+        "series": "A7 / A7 Pro",
+        "variants": ["A7-G", "A7-W", "A7-G/W", "A7-GP", "A7-EP", "A7-EW"],
+        "screen": "7\" TFT",
+        "resolution": [1024, 600]
+      },
+      {
+        "series": "A10 / A10 Pro",
+        "variants": ["A10-G", "A10-W", "A10-G/W", "A10-EP", "A10-EW"],
+        "screen": "10.1\" TFT",
+        "resolution": [1280, 800]
+      },
+      {
+        "series": "A15 / A15 Pro",
+        "variants": ["A15-G", "A15-W", "A15-G/W", "A15-EP", "A15-EW"],
+        "screen": "15.6\" TFT",
+        "resolution": [1920, 1080]
+      }
+    ]
+  },
+  "envelope": {
+    "keys": ["Id", "Text"],
+    "Id": "GUID, changes per copy; a changed Id does NOT imply a different project",
+    "ProjectMd5": "235af3ab4e3b9dbdd91e4779d123a4f0, constant across all captures"
+  },
+  "native_types": 15,
+  "distinct_templates": 21,
+  "real_captures": 37,
+  "symbol_records": 126,
+  "unique_symbol_xml": 26,
+  "unique_schemas": 13,
+  "unique_pictures": 25,
+  "style_color_tokens": 44,
+  "fonts": ["宋体 / SimSun"],
+  "font_sizes": [10, 12, 16, 20],
+  "text_align": ["center", "left"],
+  "languages": ["zh_0", "en_0"],
+  "binding_mode": "unbound",
+  "native_acceptance": "unverified",
+  "picture_library": {
+    "schema": "haiwell-picture-library/1.0",
+    "builtin_dll_png": 4694,
+    "cache_top_level": 4826,
+    "cache_symbol_preview": 371,
+    "vector_symbols": 126,
+    "graphcache_libraries": 3,
+    "system_windows": 80,
+    "index_files": 7,
+    "native_acceptance": "unverified"
+  },
+  "picture_semantics": {
+    "schema": "haiwell-picture-semantics/1.0",
+    "index_file": "semantic-index.json",
+    "levels": {
+      "named": 435,
+      "context": 177,
+      "symbol_terms": 430,
+      "visual_only": 4259
+    },
+    "ambiguous_named_rows": 12,
+    "verify_items": 447,
+    "autoplace": "named/context evidence only; visual rows are suggestions",
+    "native_acceptance": "unverified"
+  },
+  "verified_items": [
+    "paste into the designer canvas (2026-11-08: 4 full pages + 5 board probes)",
+    "display of every native control type after paste",
+    "board picture renders when the control is Shape + <image md5file href> (2026-11-08)"
+  ],
+  "unverified_items": [
+    "save / close / reopen the project after paste",
+    "compile / download / runtime",
+    "whether DataObject and Ole Private Data formats are additionally required on paste",
+    "whether the variable binding slots can be filled automatically",
+    "whether the pasted board picture survives a project reopen (cache may be re-keyed)",
+    "whether bound variables keep their addresses after paste"
+  ],
+  "boundaries": [
+    "Not a .hwdev project writer; the encrypted .hwdev file is never modified",
+    "No PLC address, script or safety logic is generated",
+    "HTML preview is a design view, not a Haiwell rendering",
+    "Every report and page must carry native_acceptance: unverified"
+  ]
+}

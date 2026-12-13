@@ -1,0 +1,207 @@
+{
+  "schema": "haiwell-style-u3-tokens/1.0",
+  "status": "reference_only",
+  "native_acceptance": "unverified",
+  "origin": "从 ui-u3/assets/hmi.css 的 body 与 body[data-variant=B/C] 规则逐项重算；不是来源技能文件",
+  "source_file": "assets/style-u3-source/assets/hmi.css",
+  "canvas_px": [
+    1024,
+    600
+  ],
+  "font_family": "\"Microsoft YaHei\",\"Segoe UI\",Arial,sans-serif",
+  "token_names": [
+    "--accent",
+    "--accent-wash",
+    "--alert",
+    "--bg",
+    "--edge",
+    "--equip-stroke",
+    "--good",
+    "--ink",
+    "--muted",
+    "--panel",
+    "--panel2",
+    "--steel-a",
+    "--steel-b",
+    "--steel-c",
+    "--waste",
+    "--water"
+  ],
+  "semantic_roles": {
+    "--bg": "整屏底色 / 状态栏底",
+    "--panel": "页眉、卡片、图形容器、节点铭牌底",
+    "--panel2": "次级面板、按钮底、输入框聚焦底",
+    "--edge": "1px 分隔线与描边",
+    "--ink": "主文字",
+    "--muted": "次级文字、单位、表头、未选中态",
+    "--accent": "强调色：主线、当前导航、读数、选中态、焦点环",
+    "--accent-wash": "强调色淡底：选中导航/页签/主按钮",
+    "--steel-a": "设备金属渐变暗端",
+    "--steel-b": "设备金属渐变亮端",
+    "--steel-c": "设备金属渐变收尾端",
+    "--equip-stroke": "设备线稿描边",
+    "--water": "介质（清水）填充与管线",
+    "--waste": "支路/污泥/加药虚线、数据陈旧提示",
+    "--alert": "故障与报警",
+    "--good": "正常状态点与状态文字"
+  },
+  "themes": [
+    {
+      "id": "A",
+      "name": "深蓝青蓝",
+      "tone": "dark",
+      "nav": "bottom",
+      "motto": "流程优先",
+      "tokens": {
+        "--bg": "#081a2c",
+        "--panel": "#10273b",
+        "--panel2": "#142e43",
+        "--edge": "#2e485b",
+        "--ink": "#edf7fc",
+        "--muted": "#acc1d1",
+        "--accent": "#67d9ed",
+        "--accent-wash": "#164357",
+        "--steel-a": "#365c72",
+        "--steel-b": "#9bbac9",
+        "--steel-c": "#2f5169",
+        "--equip-stroke": "#b4cdd9",
+        "--water": "#3cabc5",
+        "--waste": "#d3ab78",
+        "--alert": "#ffaca3",
+        "--good": "#a7d1c6"
+      },
+      "token_count": 16
+    },
+    {
+      "id": "B",
+      "name": "浅灰青绿",
+      "tone": "light",
+      "nav": "left",
+      "motto": "集中监测",
+      "tokens": {
+        "--bg": "#edf3f1",
+        "--panel": "#fff",
+        "--panel2": "#f4f8f6",
+        "--edge": "#c7d9d4",
+        "--ink": "#213f45",
+        "--muted": "#566e72",
+        "--accent": "#087c70",
+        "--accent-wash": "#dceee8",
+        "--steel-a": "#9db3b3",
+        "--steel-b": "#f6fbfb",
+        "--steel-c": "#9bb3b1",
+        "--equip-stroke": "#537879",
+        "--water": "#69b6a7",
+        "--waste": "#88632e",
+        "--alert": "#aa4038",
+        "--good": "#176f5e"
+      },
+      "token_count": 16
+    },
+    {
+      "id": "C",
+      "name": "石墨灰橙",
+      "tone": "dark",
+      "nav": "top",
+      "motto": "指标优先",
+      "tokens": {
+        "--bg": "#1a2025",
+        "--panel": "#252d34",
+        "--panel2": "#2b333a",
+        "--edge": "#45505a",
+        "--ink": "#f1f3f4",
+        "--muted": "#bbc5ce",
+        "--accent": "#efbb70",
+        "--accent-wash": "#493b2b",
+        "--steel-a": "#536573",
+        "--steel-b": "#bac7ce",
+        "--steel-c": "#465965",
+        "--equip-stroke": "#c6cfd5",
+        "--water": "#79aebb",
+        "--waste": "#d3b18a",
+        "--alert": "#ffada3",
+        "--good": "#b4d6bd"
+      },
+      "token_count": 16
+    }
+  ],
+  "visual_constants": {
+    "border_width_px": 1,
+    "focus_outline": "2px solid var(--accent); outline-offset -3px",
+    "selected_button": "brightness(1.18) + inset 0 0 0 2px var(--accent)",
+    "radius_px_frequency": {
+      "4px": 28,
+      "5px": 18,
+      "50%": 7,
+      "6px": 6,
+      "3px": 6,
+      "7px": 4,
+      "8px": 3,
+      "0": 2,
+      "11px": 1,
+      "10px": 1,
+      "0 0 10px 10px": 1,
+      "2px": 1
+    },
+    "font_size_px_frequency": {
+      "12": 104,
+      "10": 21,
+      "14": 19,
+      "13": 18,
+      "9": 16,
+      "11": 11,
+      "16": 7,
+      "24": 6,
+      "8": 6,
+      "15": 6,
+      "18": 5,
+      "23": 4,
+      "20": 4,
+      "17": 3,
+      "25": 3,
+      "19": 2,
+      "22": 2,
+      "26": 1,
+      "21": 1,
+      "27": 1,
+      "38": 1
+    },
+    "dominant_font_sizes_px": [
+      12,
+      13,
+      14,
+      16,
+      21,
+      27
+    ],
+    "numeric_style": "font-variant-numeric:tabular-nums; 数值加粗 600",
+    "touch_feedback": "data-state=s1 提亮 + 内描边；不依赖 hover",
+    "dialog_overlay": "#07141db5 + 0 20px 70px #0006"
+  },
+  "state_channels": {
+    "normal": "--good 文字 + 5~7px 圆点",
+    "fault": "--alert 边框/文字；node[data-fault=true] 与 card[data-fault=true]",
+    "offline_or_stale": "--waste 质量点与读数、主线改虚线 + opacity .55",
+    "selected": "--accent 边框 + --accent-wash 底 + 3px 顶部/左侧色条",
+    "active_nav": "aria-current=page + --accent-wash 底 + --accent 3px 指示条",
+    "button_pressed": "data-state=s1"
+  },
+  "mapping_note": "u3 色值是设计态参考。落到 haiwell-project/1.0 时用 components[].colors 把出厂色替换成这里的十六进制值（colors 的 target 只需合法 hex）；浅色方案 B 的白底卡片可用 components[].frame 双层 rect 表达。海为端渲染未实测。",
+  "recolor_examples": {
+    "A": {
+      "#77C34F": "#67d9ed",
+      "#DB9019": "#d3ab78",
+      "#C7E1F0": "#142e43"
+    },
+    "B": {
+      "#77C34F": "#087c70",
+      "#DB9019": "#88632e",
+      "#C7E1F0": "#f4f8f6"
+    },
+    "C": {
+      "#77C34F": "#efbb70",
+      "#DB9019": "#d3b18a",
+      "#C7E1F0": "#2b333a"
+    }
+  }
+}

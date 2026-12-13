@@ -1,0 +1,508 @@
+{
+  "schema": "haiwell-hpk-page-blueprints/1.0",
+  "source": "assets/template.html + references/module-recipes.md + references/data-contract.md (archive)",
+  "evidence_level": "adapted_from_source",
+  "native_acceptance": "unverified",
+  "canvas": {
+    "width": 1024,
+    "height": 600,
+    "statusbar_px": 44
+  },
+  "native_types_allowed": [
+    "TxtBlock",
+    "FunBtn",
+    "WinOpBtn",
+    "Shape",
+    "BitLamp",
+    "BitSw",
+    "WordLamp",
+    "WordSw",
+    "MutiSw",
+    "NumShowIput",
+    "TxtShowIput",
+    "DataShowIput",
+    "MoveShape",
+    "RotateShape",
+    "HWBoard4"
+  ],
+  "shared_state_note": "来源用单一浏览器状态对象 S；海为侧按页声明组件，跨页一致性只由 design_simulation 检查，不生成脚本。",
+  "permission_matrix": {
+    "能看到不等于能操作": true,
+    "手动命令": "手动模式 ∧ 自动停止",
+    "参数写入": "自动停止",
+    "DO 强制": "手动模式 ∧ 自动停止",
+    "复位": "自动停止",
+    "报警按钮": "常显，无门禁"
+  },
+  "global_mechanisms": [
+    {
+      "id": "statusbar",
+      "source_behavior": "44px 状态栏：标识 / 工艺名 / 代号 / 本地模拟说明 / 时钟",
+      "haiwell_landing": "TxtBlock 组合，恒定 44px，跨全部布局",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "head_badges",
+      "source_behavior": "标题区：h1 + 面包屑 + 模式徽标 + 报警徽标 + 运行徽标",
+      "haiwell_landing": "TxtBlock + BitLamp；报警徽标与计数同源",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "action_bar",
+      "source_behavior": "消息条 + 启动 / 停止 / 复位 / 报警（带计数），报警常显无门禁",
+      "haiwell_landing": "FunBtn + WinOpBtn；主命令 92×52，消息条吃剩余宽度",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "nav",
+      "source_behavior": "5 项导航，图标 + 中文 + 英文小字；底部/左侧/顶部三套",
+      "haiwell_landing": "WinOpBtn；导航热区不得压内容区",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "command_gates",
+      "source_behavior": "启动 !running / 停止 running / 复位 !running / 报警常显",
+      "haiwell_landing": "design_simulation C20；禁用必须附文字原因",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "permission_matrix",
+      "source_behavior": "手动命令 = 手动∧停止；参数写入 = 停止；DO 强制 = 手动∧停止；复位 = 停止",
+      "haiwell_landing": "C20；能看到 != 能操作",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "theme_injection",
+      "source_behavior": "6 主题 × 14 槽位，AA_FIX 默认启用，注入 CSS 变量",
+      "haiwell_landing": "改为 44 色令牌 recolor 白名单，不注入浏览器 CSS",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "layout_swap",
+      "source_behavior": "切换布局只替换 head/content/actions/nav 四个 [x,y,w,h] 数组",
+      "haiwell_landing": "rect=[l,t,r,b]，r=x+w、b=y+h，design_plan 实算越界",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "io_derivation",
+      "source_behavior": "DI from 设备 / DO maps 语义 / 静态占位标 *",
+      "haiwell_landing": "C20 状态派生；位号非 PLC 地址，变量槽 unbound",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "force_tristate",
+      "source_behavior": "forces[i] = on | off | undefined 三态循环",
+      "haiwell_landing": "C20；自动停止 != 解除已有强制",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "alarm_state_machine",
+      "source_behavior": "活动报警由 trigger 派生；确认只写 ack，故障消除才离开活动列表",
+      "haiwell_landing": "C19；报警浏览无原生控件，deferred + reason",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "reset_semantics",
+      "source_behavior": "复位清故障与确认，不清产量、不自动启动",
+      "haiwell_landing": "C20 不变量；不得写进产量控件",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "two_stage_write",
+      "source_behavior": "参数 drafts → 写入 → params，dirty 标脏",
+      "haiwell_landing": "C20；运行中写入必须拒绝",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "numpad_validation",
+      "source_behavior": "4×4 数字键盘，校验顺序与三条错误文案",
+      "haiwell_landing": "deferred：无原生弹出数字键盘",
+      "status": "deferred",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "dialogs",
+      "source_behavior": "数字键盘 / 报警两个模态框；Escape 关闭全部",
+      "haiwell_landing": "deferred + 人工复核；不得说成原生窗口",
+      "status": "deferred",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "toast",
+      "source_behavior": "操作反馈 1.9s 自动消失",
+      "haiwell_landing": "deferred：无原生轻提示控件，可用 TxtBlock 文字区替代但不得计为已实现",
+      "status": "deferred",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "tick_and_clock",
+      "source_behavior": "250ms 指标微动 + 1000ms 时钟刷新",
+      "haiwell_landing": "deferred：无原生定时采样/历史缓存，不得冒充趋势数据源",
+      "status": "deferred",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "fit_scale",
+      "source_behavior": "scale = min(innerWidth/1024, innerHeight/600, 1)，上限钳到 1",
+      "haiwell_landing": "海为画布固定 1024×600，缩放只属浏览器设计视图",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "url_state",
+      "source_behavior": "?theme=&layout=&module= 与 replaceState 同步",
+      "haiwell_landing": "deferred：无原生 URL 状态；项目源 context.design 显式声明",
+      "status": "deferred",
+      "variable_binding": "unbound"
+    },
+    {
+      "id": "full_rerender",
+      "source_behavior": "每次交互整体重绘 #hmi，共享一份状态 S，切页不丢数据",
+      "haiwell_landing": "项目源按页声明组件；跨页一致性由 C20 检查",
+      "status": "adapted",
+      "variable_binding": "unbound"
+    }
+  ],
+  "pages": [
+    {
+      "id": "overview",
+      "name": "运行总览",
+      "entry": "常显",
+      "structure": [
+        "左 1fr 设备面板 + 右 300px 侧栏（left 布局收窄 292px）",
+        "设备面板：面板头 → 工艺链绘图区 → 4 步工序条",
+        "侧栏：2×2 指标网格 + 配方卡（键值 + 数据状态）"
+      ],
+      "fields": [
+        "工艺名 / 设备名",
+        "4 步工序（第 2 项默认高亮）",
+        "4 项指标（含单位）",
+        "配方卡键值 4 行 + 数据状态",
+        "活动报警徽标与计数"
+      ],
+      "components": [
+        {
+          "role": "static",
+          "native": "TxtBlock",
+          "note": "面板头与工序文字各自独立控件，不把整块画进底图",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "graphic",
+          "native": "Shape + picture + is_part",
+          "note": "工艺链设备图走原厂 PNG 图库；浏览器 SVG 绝不注入 svgdata",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "reading",
+          "native": "TxtBlock / DataShowIput",
+          "note": "4 项读数按符号+最大位数+小数位预留，禁止 ####",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "indicator",
+          "native": "BitLamp / WordLamp",
+          "note": "状态色必须配文字，故障用独立语义色",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "navigation",
+          "native": "WinOpBtn",
+          "note": "五模块导航，导航项与页面 id 对应",
+          "deferred": false,
+          "variable_binding": "unbound"
+        }
+      ],
+      "gates": [
+        "常显页无操作门禁；启动 / 停止 / 复位 / 报警在全局操作区统一判定"
+      ],
+      "state_derivation": [
+        "工序条当前项由状态派生，不写死第 2 项",
+        "配方卡键值若与参数 label 同名应显示生效参数值，用于验证参数写入真的生效"
+      ],
+      "empty_states": [
+        "无设备数据时工艺链不得留空白，须有明确空态文字"
+      ],
+      "deferred": [
+        {
+          "role": "graphic",
+          "item": "实时动画管路 / 叶轮旋转",
+          "status": "deferred",
+          "reason": "15 类原生控件无状态驱动动画画布，几何动画不得计为实现"
+        }
+      ],
+      "content_checks": [
+        "指标数与数据源一致",
+        "工序条不遮挡导航与状态栏",
+        "报警徽标与计数同源"
+      ]
+    },
+    {
+      "id": "manual",
+      "name": "手动界面",
+      "entry": "操作需手动 + 停止",
+      "structure": [
+        "顶部工具栏（自动 / 手动模式切换 + 门禁提示）",
+        "3×2 设备卡网格",
+        "底部说明行"
+      ],
+      "fields": [
+        "每台设备：名称 / 状态徽标 / 读数+单位 / 允许条件 / 正动作 / 反动作 / 故障演示"
+      ],
+      "components": [
+        {
+          "role": "navigation",
+          "native": "MutiSw",
+          "note": "手/自动模式切换，两个状态都必须有文字",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "indicator",
+          "native": "BitLamp / WordLamp",
+          "note": "运行 / 停止 / 故障三态，色 + 文字双通道",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "reading",
+          "native": "DataShowIput",
+          "note": "轴位置与设备读数分开登记",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "command",
+          "native": "FunBtn",
+          "note": "正/反动作 s0/s1 同锚点，按下反馈 != 设备已执行",
+          "deferred": false,
+          "variable_binding": "unbound"
+        }
+      ],
+      "gates": [
+        "单机启停 / 轴点动 = 手动模式 ∧ 自动循环停止",
+        "门禁不满足时按钮禁用并给出文字原因，只置灰不解释会被当成死机"
+      ],
+      "state_derivation": [
+        "轴点动每次 ±0.1 并即时更新读数",
+        "工程化须补齐点动五重释放：指针松开 / 取消 / 失焦 / 页面隐藏 / 切页"
+      ],
+      "empty_states": [
+        "设备卡为空时须写空态文字，不留空白网格"
+      ],
+      "deferred": [],
+      "content_checks": [
+        "按钮触区 ≥48×48（本技能口径，严于来源 40×40）",
+        "热区两两不相交",
+        "故障演示按钮不得说成真实故障输入"
+      ]
+    },
+    {
+      "id": "parameters",
+      "name": "参数",
+      "entry": "写入需停机",
+      "structure": [
+        "工具栏（草稿计数 + 撤销 + 写入）",
+        "6 列表格：分组 / 名称 / 设定值 / 单位 / 范围 / 步长",
+        "底部提示行"
+      ],
+      "fields": [
+        "每项参数：key / label / group / value / min / max / step / unit"
+      ],
+      "components": [
+        {
+          "role": "parameter",
+          "native": "NumShowIput",
+          "note": "设定值框草稿态与生效态必须可区分",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "command",
+          "native": "FunBtn",
+          "note": "撤销修改 / 写入参数两个动作互斥热区",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "static",
+          "native": "TxtBlock",
+          "note": "表头、范围、步长、单位各自控件",
+          "deferred": false,
+          "variable_binding": "unbound"
+        }
+      ],
+      "gates": [
+        "参数写入 = 自动停止；运行中写入必须拒绝且保留草稿"
+      ],
+      "state_derivation": [
+        "两阶段写入：编辑 → drafts（dirty）→ 写入 → params；撤销只清 drafts",
+        "校验顺序：非空 → 可解析数字 → min≤v≤max → (v-min)/step 为整数（容差 1e-6）"
+      ],
+      "empty_states": [
+        "无待写入修改时提示『当前参数已载入』"
+      ],
+      "deferred": [
+        {
+          "role": "parameter",
+          "item": "4×4 触摸数字键盘弹窗",
+          "status": "deferred",
+          "reason": "15 类原生控件无弹出式数字键盘，NumShowIput 不等于键盘"
+        }
+      ],
+      "content_checks": [
+        "范围与步长须标为设计推拟、待工艺负责人核实",
+        "值框不得截断或出现 ####"
+      ]
+    },
+    {
+      "id": "io",
+      "name": "IO界面",
+      "entry": "强制需手动 + 停止",
+      "structure": [
+        "三栏同屏：DI 8 / DO 8 / AI 4",
+        "每栏底部一行注释（静态占位 / 强制门禁 / 实时刷新）"
+      ],
+      "fields": [
+        "DI：位号 / 名称 / ON-OFF / 静态标记 *",
+        "DO：位号 / 名称 / ON-OFF / 强制三态按钮",
+        "AI：位号 / 名称 / 数值 / 单位"
+      ],
+      "components": [
+        {
+          "role": "static",
+          "native": "TxtBlock",
+          "note": "位号是界面逻辑位号，不是 PLC 地址",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "indicator",
+          "native": "BitLamp",
+          "note": "DI/DO 状态灯，色 + 文字双通道",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "command",
+          "native": "FunBtn",
+          "note": "强制按钮三态循环：自动 → 强制ON → 强制OFF → 自动",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "reading",
+          "native": "DataShowIput",
+          "note": "AI 4 通道全部实时，不得只刷新第一项",
+          "deferred": false,
+          "variable_binding": "unbound"
+        }
+      ],
+      "gates": [
+        "DO 强制 = 手动模式 ∧ 自动停止",
+        "自动停止 != 解除已有强制"
+      ],
+      "state_derivation": [
+        "DI 用 from:'<设备id>' 跟随设备通断，'!id' 取反；禁止按数组下标对齐、禁止用信号名正则猜 ON/OFF",
+        "DO 用 maps:'<设备id>' | '@alarm' | '@ready' 语义绑定；强制值优先于自动值",
+        "from:null 且 fixed:true 的点必须标 * 并注明需外部信号、静态占位"
+      ],
+      "empty_states": [
+        "静态占位不得假装有值"
+      ],
+      "deferred": [],
+      "content_checks": [
+        "三栏在 992 宽下每栏约 324px；超长名称用悬浮提示 + 省略号，不缩字号硬塞",
+        "紧凑行高 24–26px 与 ≥40×40 触摸目标冲突，手套/强振动场景须提行高并接受滚动"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "name": "系统维护",
+      "entry": "常显",
+      "structure": [
+        "三个子页签：设备保养 / 系统设置 / 工程信息",
+        "保养页左右两栏：维护计划 + 日常点检"
+      ],
+      "fields": [
+        "维护项：名称 / 任务 / elapsed / interval h / 登记按钮",
+        "点检复选项",
+        "设置：显示名称 / 刷新周期 / 亮度",
+        "工程信息：项目标识 / 显示规格 / 点表数量 / 边界声明"
+      ],
+      "components": [
+        {
+          "role": "navigation",
+          "native": "WinOpBtn / MutiSw",
+          "note": "三个子页切换",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "command",
+          "native": "FunBtn",
+          "note": "登记保养 / 保存设置 / 恢复默认",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "indicator",
+          "native": "BitSw",
+          "note": "点检复选",
+          "deferred": false,
+          "variable_binding": "unbound"
+        },
+        {
+          "role": "static",
+          "native": "TxtBlock",
+          "note": "边界声明四条必须可读，不可画进底图 PNG",
+          "deferred": false,
+          "variable_binding": "unbound"
+        }
+      ],
+      "gates": [
+        "无操作门禁；但边界声明属必读内容"
+      ],
+      "state_derivation": [
+        "登记保养只把 elapsed 归零，不触碰累计产量",
+        "点检计数由复选状态派生"
+      ],
+      "empty_states": [
+        "无维护项 / 无点检项时写空态文字"
+      ],
+      "deferred": [],
+      "content_checks": [
+        "工程信息子页必须保留『不连 PLC / 位号非地址 / 设计数据待核实 / 软件启停不替代安全回路』四项"
+      ]
+    }
+  ],
+  "hard_rules": [
+    "IO 必须由状态派生，禁止按下标对齐或按信号名猜 ON/OFF；外部信号必须标静态占位。",
+    "报警必须是状态机，确认 != 恢复，复位 != 清零产量、!= 自动启动。",
+    "命令有门禁，按钮 s0/s1 按下反馈 != 设备已执行。",
+    "四条门禁任一条不满足，按钮禁用并给出文字原因。"
+  ],
+  "haiwell_boundaries": [
+    "所有变量槽 unbound；不生成 PLC 地址、变量绑定或脚本。",
+    "浏览器 DOM/SVG 绝不注入 svgdata；设备图走 Shape + picture + is_part。",
+    "无原生类型的模块一律 deferred + 非空 reason + component_ids=[]。",
+    "设计检查通过 != 海为渲染通过；native_acceptance: unverified。"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "haiwell-control-semantics/1.0",
+  "status": "proposed",
+  "native_acceptance": "unverified",
+  "origin": "重写适配：角色/状态/交互分层参考来源技能的组件先行契约，类型枚举全部换成海为 15 类真实采集类型",
+  "role_source": "scripts/project_source.py 的 ROLES；design_plan.py 用同一张表复核，避免设计与覆盖检查两处口径不一致",
+  "state_vocabulary": [
+    "default", "pressed", "selected", "disabled", "pending",
+    "running", "stopped", "warning", "fault", "offline", "stale"
+  ],
+  "state_contract": {
+    "button_s0": "常态，同锚点同文字位置",
+    "button_s1": "按下反馈态，立即生效，不等现场回执",
+    "selected": "导航持续选中，必须独立于按下态，不能共用同一状态编号",
+    "orthogonal_dimensions": ["按下/选中（交互）", "运行/停止（工艺）", "故障/报警（设备）", "离线/失联（通信）", "数据陈旧/无效（质量）", "权限不足（只读）"],
+    "release_events": ["鼠标松开", "键盘释放", "指针移出", "取消", "失焦", "切页", "页面隐藏"],
+    "note": "网页里的这些状态是本地模拟，不生成海为脚本、不写绑定槽"
+  },
+  "interaction_kinds": {
+    "momentary": {
+      "native_types": ["BitSw", "FunBtn"],
+      "variable_kind": "bit",
+      "initial": false,
+      "rule": "按下置位、松开/取消/失焦/切页复位；同一变量不得再兼作 toggle/indicator/io-input/output",
+      "deferred": false
+    },
+    "toggle": {
+      "native_types": ["BitSw", "MutiSw"],
+      "variable_kind": "bit",
+      "rule": "保持型切换；与瞬时命令使用不同变量",
+      "deferred": false
+    },
+    "indicator": {
+      "native_types": ["BitLamp", "WordLamp"],
+      "variable_kind": "bit",
+      "rule": "只读显示，不得承载命令",
+      "deferred": false
+    },
+    "io-input": {
+      "native_types": ["BitLamp", "WordLamp"],
+      "variable_kind": "bit",
+      "rule": "显示通道基础值；断线/未知/陈旧单独表达，不与 0 混同",
+      "deferred": false
+    },
+    "output": {
+      "native_types": ["BitSw", "WordSw"],
+      "variable_kind": "bit",
+      "rule": "强制输出 auto/on/off 三态；解除强制必须回到基础值，不是回到 on",
+      "deferred": false
+    },
+    "navigation": {
+      "native_types": ["WinOpBtn"],
+      "variable_kind": null,
+      "rule": "目标是本项目内已存在的 page_id；载荷只带未解析目标名，海为端需人工核对跳转目标",
+      "deferred": false
+    },
+    "parameter": {
+      "native_types": ["NumShowIput", "TxtShowIput", "DataShowIput", "WordSw"],
+      "variable_kind": "num",
+      "rule": "读取值与编辑值分开表达；提交前校验 min/max/step，取消不写入",
+      "deferred": false
+    },
+    "gauge": {
+      "native_types": [],
+      "variable_kind": "num",
+      "deferred": true,
+      "reason": "15 类海为采集类型中没有仪表控件；RotateShape 只是几何动画，不能冒充原生仪表",
+      "rule": "需求必须写 status:deferred + reason，不得映射到组件后计为 complete"
+    },
+    "bar": {
+      "native_types": [],
+      "variable_kind": "num",
+      "deferred": true,
+      "reason": "15 类海为采集类型中没有百分比填充控件；MoveShape 只是位移图形",
+      "rule": "需求必须写 status:deferred + reason；需要时改用 NumShowIput 数值 + 单位文字，并如实登记能力缺项"
+    }
+  },
+  "types": {
+    "TxtBlock": {
+      "roles": ["static", "alarm"],
+      "interaction_kind": null,
+      "states": ["default"],
+      "text_editable": true,
+      "min_rect_px": [48, 20],
+      "binding_slots": "none",
+      "note": "所有可编辑文字（标题、页签、位号、表头、单位）都用它；不要把文字烧进底图 PNG"
+    },
+    "FunBtn": {
+      "roles": ["command", "alarm"],
+      "interaction_kind": "momentary",
+      "states": ["default", "pressed", "disabled"],
+      "text_editable": true,
+      "min_rect_px": [96, 48],
+      "binding_slots": "含 Var 的键，一律留空",
+      "note": "功能按钮；按下反馈靠 s0/s1 同锚点，不能只靠颜色变化"
+    },
+    "WinOpBtn": {
+      "roles": ["navigation"],
+      "interaction_kind": "navigation",
+      "states": ["default", "pressed", "selected"],
+      "text_editable": true,
+      "min_rect_px": [96, 48],
+      "binding_slots": "目标窗口名，载荷留未解析标记",
+      "note": "画面操作按钮；模板的 textBlock 是自闭合标签，写文字必须补成开闭对并同步 state config"
+    },
+    "Shape": {
+      "roles": ["static", "graphic"],
+      "interaction_kind": null,
+      "states": ["default"],
+      "text_editable": true,
+      "min_rect_px": [16, 16],
+      "binding_slots": "none",
+      "note": "唯一能稳定承载 PNG 的类型；底图与 is_part 设备部件共用此类型，picture 是相对路径"
+    },
+    "BitLamp": {
+      "roles": ["reading", "indicator"],
+      "interaction_kind": "indicator",
+      "states": ["running", "stopped", "fault", "offline"],
+      "text_editable": false,
+      "min_rect_px": [48, 48],
+      "binding_slots": "位变量，留空",
+      "note": "位指示灯；100x100 槽位时 k=1，不要按绘制包围盒缩放"
+    },
+    "BitSw": {
+      "roles": ["command"],
+      "interaction_kind": "momentary",
+      "states": ["default", "pressed", "disabled"],
+      "text_editable": false,
+      "min_rect_px": [96, 48],
+      "binding_slots": "位写入变量，留空",
+      "note": "位设定；模板自带 (20,40) 偏移已被归一化吃掉，不要再减包围盒原点"
+    },
+    "WordLamp": {
+      "roles": ["reading", "indicator"],
+      "interaction_kind": "io-input",
+      "states": ["running", "stale", "offline"],
+      "text_editable": true,
+      "min_rect_px": [96, 40],
+      "binding_slots": "字变量，留空",
+      "note": "字显示；字状态与位状态分开登记，不要只用颜色区分"
+    },
+    "WordSw": {
+      "roles": ["command", "parameter"],
+      "interaction_kind": "output",
+      "states": ["default", "pending", "disabled"],
+      "text_editable": true,
+      "min_rect_px": [120, 48],
+      "binding_slots": "字写入变量，留空",
+      "note": "字设定；textBlock 自闭合，写文字走补齐分支"
+    },
+    "MutiSw": {
+      "roles": ["command"],
+      "interaction_kind": "toggle",
+      "states": ["default", "selected", "disabled"],
+      "text_editable": false,
+      "min_rect_px": [96, 48],
+      "binding_slots": "多状态变量，留空",
+      "note": "多状态切换（手/自动）；三状态三份独立几何，换色不能替代档位文字"
+    },
+    "NumShowIput": {
+      "roles": ["reading", "parameter"],
+      "interaction_kind": "parameter",
+      "states": ["default", "stale", "disabled"],
+      "text_editable": true,
+      "min_rect_px": [120, 48],
+      "binding_slots": "数值读写变量，留空",
+      "note": "属性最多（70 键）；数值框加边框用 frame，不写 SVG stroke"
+    },
+    "TxtShowIput": {
+      "roles": ["reading", "parameter"],
+      "interaction_kind": "parameter",
+      "states": ["default", "disabled"],
+      "text_editable": true,
+      "min_rect_px": [120, 48],
+      "binding_slots": "文本读写变量，留空",
+      "note": "与 DataShowIput 逐值同构克隆；复制时靠模板键区分身份"
+    },
+    "DataShowIput": {
+      "roles": ["reading", "parameter"],
+      "interaction_kind": "parameter",
+      "states": ["default", "stale"],
+      "text_editable": true,
+      "min_rect_px": [120, 48],
+      "binding_slots": "实时数据变量，留空",
+      "note": "实时数据显示输入；数据陈旧必须单独标注，不显示为 0"
+    },
+    "MoveShape": {
+      "roles": ["graphic"],
+      "interaction_kind": "bar",
+      "states": ["default"],
+      "text_editable": false,
+      "min_rect_px": [32, 32],
+      "binding_slots": "位置变量，留空",
+      "note": "移动图形；只做几何动画，不能宣称是原生百分比填充"
+    },
+    "RotateShape": {
+      "roles": ["graphic"],
+      "interaction_kind": "gauge",
+      "states": ["default"],
+      "text_editable": false,
+      "min_rect_px": [32, 32],
+      "binding_slots": "角度变量，留空",
+      "note": "旋转图形；只做几何动画，不能宣称是原生仪表"
+    },
+    "HWBoard4": {
+      "roles": ["static", "graphic"],
+      "interaction_kind": null,
+      "states": [],
+      "text_editable": false,
+      "min_rect_px": [64, 48],
+      "binding_slots": "none",
+      "note": "图片面板装不了外部图片（缺 md5file/href），底图与部件必须改用 Shape"
+    }
+  },
+  "component_families": [
+    { "id": "identity", "name": "公共身份与对象", "types": ["TxtBlock", "Shape"], "states": ["default"] },
+    { "id": "communication", "name": "通信质量", "types": ["WordLamp", "TxtBlock"], "states": ["offline", "stale"] },
+    { "id": "equipment_state", "name": "设备状态", "types": ["BitLamp", "WordLamp"], "states": ["running", "stopped", "fault"] },
+    { "id": "command_button", "name": "命令按钮", "types": ["FunBtn", "BitSw"], "states": ["default", "pressed", "disabled"] },
+    { "id": "mode_navigation", "name": "模式与导航选择", "types": ["MutiSw", "WinOpBtn"], "states": ["default", "selected"] },
+    { "id": "process_value", "name": "工艺数值", "types": ["NumShowIput", "DataShowIput"], "states": ["default", "stale"] },
+    { "id": "parameter_input", "name": "参数输入", "types": ["NumShowIput", "WordSw"], "states": ["default", "pending", "disabled"] },
+    { "id": "indicator_io", "name": "指示灯与 IO 通道", "types": ["BitLamp", "WordLamp"], "states": ["running", "offline", "fault"] },
+    { "id": "output_force", "name": "输出强制面板", "types": ["BitSw", "WordSw", "TxtBlock"], "states": ["default", "selected"] },
+    { "id": "gauge_bar", "name": "仪表与棒图", "types": [], "states": ["default"], "deferred": true, "reason": "无原生采集类型" },
+    { "id": "alarm_summary", "name": "报警摘要", "types": ["TxtBlock", "FunBtn"], "states": ["fault", "warning", "default"] },
+    { "id": "alarm_browser", "name": "报警列表与筛选", "types": ["TxtBlock", "FunBtn"], "states": ["default", "selected"], "deferred": true, "reason": "无原生报警浏览采集类型；只能用文字与按钮登记内容，如实标 deferred" },
+    { "id": "table_dialog_empty", "name": "表格 / 弹窗 / 空态", "types": ["TxtBlock", "Shape"], "states": ["default", "disabled"] },
+    { "id": "device_graphic", "name": "设备与管路图形", "types": ["Shape"], "states": ["default"], "requires_is_part": true }
+  ]
+}

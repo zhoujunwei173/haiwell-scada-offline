@@ -1,0 +1,642 @@
+{
+  "schema": "haiwell-manual-clearblue-tokens/1.0",
+  "name": "clear-blue 手动操作画面固定样式",
+  "short": "clear-blue",
+  "learned": "2026-11-17",
+  "provenance": {
+    "project": "超滤 + 反渗透纯水系统 HMI（A10-G）",
+    "build": "build-r7",
+    "screens": [
+      "assets/style-manual-clearblue-source/screens/a-approved-look-r7.png",
+      "assets/style-manual-clearblue-source/screens/b-manual-page-20261117.png"
+    ],
+    "manifest": "manual-clearblue-source-manifest.json",
+    "approved_by": "用户四次确认逐项改版：按钮风格 → 左侧导航 → 整套手动界面 → 图标文字一体可点击；2026-11-17 追加第二张效果图（深色单栏头部 + 全高导航 + 底部图标按钮条）"
+  },
+  "native_acceptance": "unverified",
+  "canvas": {
+    "payload_px": [
+      1024,
+      600
+    ],
+    "hardware": "Haiwell A10-G",
+    "hardware_px": [
+      1280,
+      800
+    ],
+    "note": "载荷恒 1024x600，A10-G 1280x800 由屏体缩放；禁止把 1280x800 写进载荷或底图"
+  },
+  "palette": {
+    "PAGE_BG": "#EAF0F7",
+    "CARD_BG": "#FFFFFF",
+    "CARD_BORDER": "#CCD8E8",
+    "HEADER_BG": "#203C60",
+    "NAV_BG": "#203C60",
+    "NAV_SEL_BG": "#364F70",
+    "NAV_ON_TEXT": "#FFFFFF",
+    "NAV_OFF_TEXT": "#A9C0D4",
+    "ACCENT": "#216BB1",
+    "INK": "#243B58",
+    "MUTED": "#596D85",
+    "LINE_SOFT": "#DFE9F1",
+    "OK_GREEN": "#237F4B",
+    "STOP_TEXT": "#A5342B",
+    "DISABLED_BG": "#F2F6FA",
+    "DISABLED_TEXT": "#9AA6B2",
+    "FAULT": "#C62828"
+  },
+  "typography": [
+    {
+      "slot": "brand",
+      "px": 18,
+      "weight": "bold",
+      "color": "#FFFFFF",
+      "note": "顶部系统名，左对齐"
+    },
+    {
+      "slot": "brand_code",
+      "px": 12,
+      "weight": "normal",
+      "color": "#A9C0D4",
+      "note": "竖线分隔后的工程编号 UFRO-01"
+    },
+    {
+      "slot": "meta",
+      "px": 12,
+      "weight": "normal",
+      "color": "#C7D6E4",
+      "note": "中部说明（HMI 工艺模板 · 本地模拟）"
+    },
+    {
+      "slot": "clock",
+      "px": 12,
+      "weight": "normal",
+      "color": "#FFFFFF",
+      "note": "右对齐，等宽数字"
+    },
+    {
+      "slot": "nav_label",
+      "px": 12,
+      "weight": "normal",
+      "color": "#A9C0D4",
+      "on_color": "#FFFFFF",
+      "note": "选中项加粗并转白"
+    },
+    {
+      "slot": "page_title",
+      "px": 22,
+      "weight": "bold",
+      "color": "#243B58",
+      "note": "配 4px ACCENT 左竖条"
+    },
+    {
+      "slot": "page_sub",
+      "px": 11,
+      "weight": "normal",
+      "color": "#596D85"
+    },
+    {
+      "slot": "section_title",
+      "px": 14,
+      "weight": "bold",
+      "color": "#243B58"
+    },
+    {
+      "slot": "section_note",
+      "px": 12,
+      "weight": "normal",
+      "color": "#596D85"
+    },
+    {
+      "slot": "card_name",
+      "px": 15,
+      "weight": "bold",
+      "color": "#243B58"
+    },
+    {
+      "slot": "card_value",
+      "px": 28,
+      "weight": "bold",
+      "color": "#243B58"
+    },
+    {
+      "slot": "card_unit",
+      "px": 11,
+      "weight": "normal",
+      "color": "#596D85"
+    },
+    {
+      "slot": "card_cond",
+      "px": 11,
+      "weight": "normal",
+      "color": "#596D85"
+    },
+    {
+      "slot": "badge_text",
+      "px": 11,
+      "weight": "normal",
+      "color": "#596D85",
+      "on_color": "#FFFFFF"
+    },
+    {
+      "slot": "btn_text",
+      "px": 13,
+      "weight": "bold",
+      "color": "#243B58"
+    },
+    {
+      "slot": "op_status_1",
+      "px": 13,
+      "weight": "bold",
+      "color": "#243B58"
+    },
+    {
+      "slot": "op_status_2",
+      "px": 10,
+      "weight": "normal",
+      "color": "#596D85"
+    },
+    {
+      "slot": "hint",
+      "px": 11,
+      "weight": "normal",
+      "color": "#596D85"
+    }
+  ],
+  "contrast_pairs": [
+    {
+      "foreground": "#FFFFFF",
+      "background": "#16305A",
+      "use": "primary 按钮文字",
+      "min": 4.5
+    },
+    {
+      "foreground": "#FFFFFF",
+      "background": "#216BB1",
+      "use": "accent 按钮 / 已打开徽章",
+      "min": 4.5
+    },
+    {
+      "foreground": "#FFFFFF",
+      "background": "#237F4B",
+      "use": "手动模式 / 开态",
+      "min": 4.5
+    },
+    {
+      "foreground": "#A5342B",
+      "background": "#FBEDEA",
+      "use": "停止按钮",
+      "min": 4.5
+    },
+    {
+      "foreground": "#243B58",
+      "background": "#FFFFFF",
+      "use": "卡面正文",
+      "min": 4.5
+    },
+    {
+      "foreground": "#596D85",
+      "background": "#FFFFFF",
+      "use": "条件 / 单位",
+      "min": 4.5
+    },
+    {
+      "foreground": "#243B58",
+      "background": "#EAF1F7",
+      "use": "中性按钮",
+      "min": 4.5
+    },
+    {
+      "foreground": "#FFFFFF",
+      "background": "#203C60",
+      "use": "头部 / 导航选中",
+      "min": 4.5
+    },
+    {
+      "foreground": "#A9C0D4",
+      "background": "#203C60",
+      "use": "导航未选中文字",
+      "min": 4.5
+    }
+  ],
+  "faces": {
+    "primary": {
+      "fill": "#16305A",
+      "border": "#2E68AA",
+      "radius": 10,
+      "shade": 0.14,
+      "text_color": "#FFFFFF",
+      "glyph": "▶",
+      "note": "设备启动 / 投运 / 进料，深蓝实心白字"
+    },
+    "stop": {
+      "fill": "#FBEDEA",
+      "border": "#DCA79F",
+      "radius": 10,
+      "shade": 0.1,
+      "text_color": "#A5342B",
+      "glyph": "■",
+      "note": "停止类，浅粉底红字，禁止铺大红块"
+    },
+    "neutral": {
+      "fill": "#EAF1F7",
+      "border": "#AFC2D3",
+      "radius": 10,
+      "shade": 0.08,
+      "text_color": "#243B58",
+      "glyph": null,
+      "note": "故障 / 自动模式 / 次操作"
+    },
+    "accent": {
+      "fill": "#216BB1",
+      "border": "#1A5793",
+      "radius": 6,
+      "shade": 0.12,
+      "text_color": "#FFFFFF",
+      "glyph": "▶",
+      "note": "底部主操作启动；与头部、导航条同色系"
+    },
+    "mode_on": {
+      "fill": "#237F4B",
+      "border": "#1B6B3A",
+      "radius": 6,
+      "shade": 0.12,
+      "text_color": "#FFFFFF",
+      "glyph": null,
+      "note": "当前生效的模式（手动模式）"
+    },
+    "ghost": {
+      "fill": "#FFFFFF",
+      "border": "#CCD8E8",
+      "radius": 6,
+      "shade": 0.04,
+      "text_color": "#243B58",
+      "glyph": null,
+      "note": "标题行右上角工具按钮，白底细边"
+    },
+    "disabled": {
+      "fill": "#F2F6FA",
+      "border": "#E1E9F2",
+      "radius": 6,
+      "shade": 0.0,
+      "text_color": "#9AA6B2",
+      "glyph": "■",
+      "exempt_from_contrast": true,
+      "note": "条件不满足的停止按钮；对比度故意压低以表达不可操作，只在 design 态使用，运行态由变量驱动；不得用它承载唯一可达的操作"
+    },
+    "badge_live": {
+      "fill": "#216BB1",
+      "border": "#19588F",
+      "radius": 4,
+      "shade": 0.1,
+      "text_color": "#FFFFFF",
+      "note": "已打开 / 运行中"
+    },
+    "badge_off": {
+      "fill": "#F2F7FB",
+      "border": "#CCD8E8",
+      "radius": 4,
+      "shade": 0.04,
+      "text_color": "#596D85",
+      "note": "停止 / 就绪"
+    }
+  },
+  "switch": {
+    "control": "FunBtn",
+    "role": "command",
+    "shape": "switch",
+    "note": "手/自动必须合并为单个两态轨道旋钮，禁止两个并列按钮；设备卡内同理",
+    "states": [
+      {
+        "fill": "#E3EAF1",
+        "border": "#B7C6D4",
+        "knob": "#8C9AA8",
+        "arc": 0.0,
+        "label": "手动/关"
+      },
+      {
+        "fill": "#CFEAD9",
+        "border": "#237F4B",
+        "knob": "#237F4B",
+        "arc": 1.0,
+        "label": "自动/开"
+      }
+    ]
+  },
+  "lamp": {
+    "control": "BitLamp",
+    "role": "indicator",
+    "shape": "lamp",
+    "scale": 0.48,
+    "note": "唯一允许 sign=img 分层的控件；灯体纯色实心，亮度由 glow 表达",
+    "states": [
+      {
+        "fill": "#DCE4EB",
+        "border": "#A9B8C4",
+        "glow": 0.0
+      },
+      {
+        "fill": "#237F4B",
+        "border": "#8FD9B0",
+        "glow": 0.4
+      }
+    ]
+  },
+  "nav": {
+    "labels": [
+      "运行总览",
+      "手动界面",
+      "参数",
+      "IO界面",
+      "系统维护"
+    ],
+    "targets": [
+      "overview",
+      "manual",
+      "parameters",
+      "io",
+      "maintenance"
+    ],
+    "select_map": {
+      "overview": 0,
+      "manual": 1,
+      "parameters": 2,
+      "io": 3,
+      "maintenance": 4,
+      "alarms": -1
+    },
+    "icons": [
+      "grid",
+      "hand",
+      "sliders",
+      "chip",
+      "wrench"
+    ],
+    "control": {
+      "type": "WinOpBtn",
+      "role": "navigation",
+      "id_pattern": "<page_id>_nav_<i>",
+      "face_shape": "nav",
+      "text_box": [
+        0,
+        0.52,
+        1,
+        0.48
+      ],
+      "note": "两个变体共用控件形态；底色 / 亮条 / 圆角按变体取"
+    },
+    "variants": {
+      "a": {
+        "layout": "a-approved-r7",
+        "on_fill": "#2A4E7A",
+        "off_fill": "#193C5A",
+        "on_bar": "#4FA3F7",
+        "radius": 8,
+        "on_text": "#FFFFFF",
+        "off_text": "#A9C0D4",
+        "note": "圆角内缩条目 144x98，选中底色 #2A4E7A + 内嵌竖条 #4FA3F7"
+      },
+      "b": {
+        "layout": "b-screenshot-20261117",
+        "on_fill": "#364F70",
+        "off_fill": "#203C60",
+        "on_bar": "#216BB1",
+        "radius": 0,
+        "on_text": "#FFFFFF",
+        "off_text": "#A9C0D4",
+        "note": "全高导航条 120 宽，条目 120x110 满幅，选中底色 #364F70 + 3px 左侧亮条 #216BB1，无圆角"
+      }
+    },
+    "rule": "图标与文字必须同属一个 WinOpBtn：图标进 image_face(shape=nav)，文字走该按钮 textBlock（text_box 压到下半部）；报警不进导航，走底部「报警页」按钮",
+    "simulation": "每页每项登记 design_simulation.interactions(kind=navigation, target_page)，共 页数x5 条"
+  },
+  "header": {
+    "variants": {
+      "a": {
+        "layout": "a-approved-r7",
+        "note": "双段式：64px 深色条 + 浅色活动报警行 + 白底标题区"
+      },
+      "b": {
+        "layout": "b-screenshot-20261117",
+        "note": "单段式：44px 深色条，内置 26x26 圆角图标徽章、品牌名、竖线分隔的工程编号、中部说明、右端时钟"
+      }
+    },
+    "rule": "头部所有文字都是独立 TxtBlock，底图只画色块与图标徽章底色"
+  },
+  "card": {
+    "anatomy": [
+      "name",
+      "badge",
+      "value",
+      "unit",
+      "condition",
+      "btn_start",
+      "btn_stop",
+      "btn_fault"
+    ],
+    "variants": {
+      "a": {
+        "layout": "a-approved-r7",
+        "note": "266x148，2x3，起点 (184,216)，行距 156 列距 274"
+      },
+      "b": {
+        "layout": "b-screenshot-20261117",
+        "note": "282x169，2x3，起点 (137,151)，行距 180 列距 294，条件行留白更大"
+      }
+    },
+    "rule": "卡内每行都是独立控件：名称 TxtBlock、徽章 TxtBlock(static)、数值 NumShowIput、单位 TxtBlock、条件 TxtBlock、三个 FunBtn；卡片白底与边框留给底图"
+  },
+  "opbar": {
+    "variants": {
+      "a": {
+        "layout": "a-approved-r7",
+        "note": "两行状态文字 + 5 个等宽按钮（启动/停止/复位/报警 N/报警页）"
+      },
+      "b": {
+        "layout": "b-screenshot-20261117",
+        "note": "左侧 360x50 状态卡（圆形对勾 + 两行文字），右侧 5 个图标按钮：accent 启动 / disabled 停止 / 白底复位(↻) / 报警+计数徽章 / 报警页"
+      }
+    },
+    "rule": "底部 5 个按钮全部 FunBtn，宽高 >= 48x48（C07），等宽等距，右端与内容区右边界对齐"
+  },
+  "control_map": {
+    "nav item": {
+      "type": "WinOpBtn",
+      "role": "navigation",
+      "face": "nav",
+      "why": "TxtBlock 点不动；图标留底图则两层皮"
+    },
+    "device command": {
+      "type": "FunBtn",
+      "role": "command",
+      "face": [
+        "primary",
+        "stop",
+        "neutral"
+      ]
+    },
+    "mode selector": {
+      "type": "FunBtn",
+      "role": "command",
+      "face": [
+        "neutral",
+        "mode_on"
+      ],
+      "why": "当前模式用 mode_on 绿，另一侧 neutral"
+    },
+    "toolbar ghost": {
+      "type": "FunBtn",
+      "role": "command",
+      "face": [
+        "ghost"
+      ]
+    },
+    "op primary": {
+      "type": "FunBtn",
+      "role": "command",
+      "face": [
+        "accent"
+      ]
+    },
+    "op disabled": {
+      "type": "FunBtn",
+      "role": "command",
+      "face": [
+        "disabled"
+      ]
+    },
+    "status badge": {
+      "type": "TxtBlock",
+      "role": "static",
+      "why": "C13：indicator 只收 BitLamp/WordLamp，徽章不许用 FunBtn+indicator"
+    },
+    "hand-auto switch": {
+      "type": "FunBtn",
+      "role": "command",
+      "face": [
+        "switch"
+      ]
+    },
+    "reading": {
+      "type": "NumShowIput",
+      "role": "reading"
+    },
+    "run lamp": {
+      "type": "BitLamp",
+      "role": "indicator",
+      "face": [
+        "lamp"
+      ]
+    },
+    "static label": {
+      "type": "TxtBlock",
+      "role": "static"
+    },
+    "device graphic": {
+      "type": "Shape",
+      "role": "graphic",
+      "note": "is_part=true，件图单独一张透明 PNG，rect 等于 PNG 尺寸"
+    },
+    "background board": {
+      "type": "Shape",
+      "role": "static",
+      "note": "is_part=false，整页 PNG，必须排在控件之前（C21）"
+    },
+    "hand-auto segmented switch": {
+      "type": "FunBtn",
+      "role": "command",
+      "face": [
+        "segment"
+      ]
+    }
+  },
+  "rules": {
+    "hard": [
+      "底图零文字：所有文字必须是独立原生控件，禁止烧进 PNG",
+      "所有可点击控件触区 >= 48x48（C07）；文字不得溢出控件（C09）",
+      "状态徽章用 TxtBlock(static)，不得用 FunBtn + indicator（C13 只允许 BitLamp/WordLamp）",
+      "需求 / 组件 id 前缀禁用 bar_（C19 过报词），改用 op_ 或业务前缀",
+      "手/自动必须合并为单个两态控件（FunBtn shape=switch 旋钮 或 shape=segment 两格分段），禁止两个并列按钮；设备卡内同理",
+      "停止按钮浅粉底红字，禁止铺大红块（会被误读为急停）",
+      "导航文字禁止用 TxtBlock（静态点不动），必须 WinOpBtn(role=navigation)",
+      "导航图标 + 文字必须同属一个 WinOpBtn：图标进 image_face(shape=nav)，文字走该按钮 textBlock",
+      "BitLamp 是唯一走 sign=img 分层的控件；其它控件必须 sign=svg 干净头且 state-count 为空（原厂显示铁律）",
+      "载荷不写脚本、不写变量绑定、不写 PLC 地址；跳转只登记 design_simulation",
+      "卡片与按钮的每个文字块都要能单独选中、单独改字，禁止整卡做成一张图"
+    ],
+    "forbidden": [
+      "整页底图里画按钮文字或数值",
+      "大红块急停样式代替停止按钮",
+      "用 MoveShape / RotateShape 冒充仪表或百分比填充",
+      "在载荷里写死变量名 / PLC 地址 / 脚本",
+      "把 1280x800 写进载荷画布"
+    ]
+  },
+  "legacy": {
+    "build": "build-r7",
+    "why": "2026-11-17 第一版定稿（变体 A）实际下发过的色值。按钮面 primary/stop/neutral 与本次完全一致，只有头部/墨色/强调蓝/徽章存在浅差，故只作既有交付复核，不作新画面默认",
+    "allowed_for_existing_builds": true,
+    "forbidden_for_new_pages": true,
+    "palette": {
+      "PAGE_BG": "#EDF2F7",
+      "SOFT": "#E6EFFA",
+      "HEADER_BG": "#193C5A",
+      "ACCENT": "#286DC3",
+      "INK": "#17212B",
+      "MUTED": "#455A64"
+    },
+    "fills": {
+      "#E6EFFA": [
+        "#286DC3"
+      ],
+      "#F5F9FE": [
+        "#286DC3"
+      ],
+      "#EAF1F7": [
+        "#243B58",
+        "#243B4E"
+      ],
+      "#2A4E7A": [
+        "#FFFFFF"
+      ],
+      "#193C5A": [
+        "#A9C0D4"
+      ],
+      "#EDF2F7": [
+        "#455A64"
+      ]
+    },
+    "button_faces": {
+      "primary": "#16305A",
+      "stop": "#FBEDEA",
+      "neutral": "#EAF1F7",
+      "mode_on": "#237F4B"
+    },
+    "note": "历史批次里 #243B4E 与当前 #243B58 视为同色（Δ≈6/通道，肉眼无差）；数值框软底 #F5F9FE 只存在于变体 A"
+  },
+  "segment": {
+    "control": "FunBtn",
+    "role": "command",
+    "shape": "segment",
+    "note": "分段式两格切换：单控件内「手动 | 自动」两格，当前态绿底白字高亮、另一格灰底；两格字样烤进两态 PNG（原生控件只有一个文字层），text 留空；arc=0 左格亮(手动)、arc=1 右格亮(自动)",
+    "cells": [
+      {
+        "state": 0,
+        "active": "手动",
+        "active_fill": "#237F4B",
+        "active_text": "#FFFFFF",
+        "idle_fill": "#E3EAF1",
+        "idle_text": "#8C9AA8"
+      },
+      {
+        "state": 1,
+        "active": "自动",
+        "active_fill": "#237F4B",
+        "active_text": "#FFFFFF",
+        "idle_fill": "#E3EAF1",
+        "idle_text": "#8C9AA8"
+      }
+    ],
+    "constraint": "槽宽 52 时每格仅 26px，两汉字横排会被裁切，render_segment 自动改为竖排两字"
+  }
+}

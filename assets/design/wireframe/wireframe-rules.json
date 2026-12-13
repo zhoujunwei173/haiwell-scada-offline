@@ -1,0 +1,198 @@
+{
+  "schema": "haiwell-wireframe-rules/1.0",
+  "updated": "2026-12-01",
+  "title": "工艺页线稿（wireframe）/ 草稿（draft）基线",
+  "scope": "有设备件图与管路的工艺页首版：方案确认前先出拓扑，再谈配色与装饰",
+  "applies_when": [
+    "用户要「线稿 / 草图 / 草稿 / 先出个大概 / 拓扑确认」",
+    "P&ID 拓扑尚未经用户确认（此时上深色金属风、伪 3D、配色都是浪费）",
+    "现场核对设备归属与管路走向的临时出图"
+  ],
+  "not_for": [
+    "已验收的多页正式交付（走 references/dosing-3tank-baseline.md 的深色金属风）",
+    "报警页 / 手动页 / 参数页（各有专用配方）",
+    "需要实时状态语义的页面（趋势、液位填充属 deferred，见 requirements）"
+  ],
+  "levels": {
+    "wireframe": {
+      "label": "线稿档：保留图例 / 底栏 / 副标题，单色单线",
+      "text_budget": 40,
+      "control_budget": 80,
+      "base_ink_ratio_max": 0.06
+    },
+    "draft": {
+      "label": "草稿档：只留标题 + 位号 + 读数，删图例 / 底栏 / 副标题 / 中文设备名",
+      "text_budget": 18,
+      "control_budget": 48,
+      "base_ink_ratio_max": 0.05
+    }
+  },
+  "tokens": {
+    "canvas": [1024, 600],
+    "ink_domain": {
+      "rule": "冷灰蓝墨色：b >= g >= r 且 (b - r) <= 60",
+      "why": "线稿只回答拓扑，一上彩色就会被读成「这就是最终配色」，介质分色 / 翻板红 / 状态绿全部留给正式版",
+      "alpha_cutoff": 200,
+      "min_channel_cutoff": 200,
+      "base_bad_ratio_max": 0.005,
+      "part_bad_ratio_max": 0.01
+    },
+    "readout": {
+      "num": 48,
+      "char_w_factor": 0.60,
+      "char_w_unit": "pt",
+      "px_per_pt": 1.3333,
+      "width_budget_px": 42,
+      "face_border_equals_fill": true,
+      "why": "48px 宽的块里 4 个字符用 14pt 会贴边（实测 44.8px > 42px 预算），线稿档封顶 13pt"
+    },
+    "bbox": {
+      "top_max": 24,
+      "bottom_gap_min": 40,
+      "bottom_gap_max": 120,
+      "side_min": 24,
+      "why": "删掉底栏后必须把工艺区整体下移重排，否则下方 150px 死白；但也不许压到底边"
+    },
+    "layer_order": "所有带 picture 的 Shape 必须排在 TxtBlock / NumShowIput / BitLamp 之前",
+    "forbidden": {
+      "types": ["HWBoard4", "MoveShape", "RotateShape"],
+      "attrs": ["hwsymbolId"],
+      "why": "底图只能用 Shape + PNG；旋转 / 位移 / 符号库引用都没有原生取证"
+    }
+  },
+  "rules": [
+    {
+      "id": "W01",
+      "name": "base_size",
+      "title": "底图恒 1024×600",
+      "judge": "machine",
+      "detail": "载荷画布固定 1024×600；A10-G 的 1280×800 由屏体缩放，×1.25 的放大图不进载荷。底图尺寸不符会让整套 rect 失配。",
+      "fix": "重跑 make_graphics 的 base_map()，尺寸参数写死 (1024, 600)"
+    },
+    {
+      "id": "W02",
+      "name": "base_ink_domain",
+      "title": "底图只用冷灰蓝墨色",
+      "judge": "machine",
+      "detail": "违例像素（非 b≥g≥r 或 b−r>60）占比 ≤ 0.5%。介质分色、翻板红、状态绿一律不进底图——它们会把线稿读成终稿。",
+      "fix": "把 PIPE 表里各介质色统一成一个墨色；红色只允许出现在控件（BitLamp 两态图）里"
+    },
+    {
+      "id": "W03",
+      "name": "base_ink_ratio",
+      "title": "底图墨量有上限（禁装饰堆叠）",
+      "judge": "machine",
+      "detail": "ink 像素 / 全画布 ≤ 线稿 6%、草稿 5%。护套管 + 高光 + 流向箭头 + 面板框 + 底栏 + 图例一上，墨量立刻翻倍。",
+      "fix": "删掉护套 / 高光 / chevron / 面板框 / 底栏 / 图例样线，管路回到单色单线"
+    },
+    {
+      "id": "W04",
+      "name": "part_ink_domain",
+      "title": "件图同样只用墨色",
+      "judge": "machine",
+      "detail": "每张件图违例像素占比 ≤ 1%。磁翻板液位计的红/粉交替翻板列是最容易被写回来的装饰——它还会误导成「当前液位」。",
+      "fix": "翻板列改成几道浅灰刻度短线，或整列删掉"
+    },
+    {
+      "id": "W05",
+      "name": "part_size_matches_rect",
+      "title": "件图 PNG 尺寸 == 控件 rect",
+      "judge": "machine",
+      "detail": "逐件比对像素尺寸与 rect 宽高，差 1px 都会让端口 frac 与画布坐标对不上。",
+      "fix": "件图一律按 rect 尺寸出图（3× 超采样后缩回），不做二次缩放"
+    },
+    {
+      "id": "W06",
+      "name": "part_files_bijective",
+      "title": "件图与控件一一对应",
+      "judge": "machine",
+      "detail": "引用的 picture 必须存在；目录里的 png 必须至少被引用一次。孤儿件图＝前一版方案留下的残骸，会被误当成本版设计。",
+      "fix": "删掉未引用 png 或补控件；重建时先清空 assets/parts"
+    },
+    {
+      "id": "W07",
+      "name": "text_budget",
+      "title": "文字条数有预算",
+      "judge": "machine",
+      "detail": "线稿 ≤ 40 条 TxtBlock，草稿 ≤ 18 条。只有标题 + 设备位号 + 读数位号/单位是必需的；副标题、时钟、设备中文名、图例、底栏四格都是可删项。",
+      "fix": "按「删掉它会不会让现场看不懂」逐条问，答案是「不会」就删"
+    },
+    {
+      "id": "W08",
+      "name": "control_budget",
+      "title": "控件总数有预算",
+      "judge": "machine",
+      "detail": "线稿 ≤ 80，草稿 ≤ 48。控件数就是粘贴后 Designer 里的对象数，越少越好改。",
+      "fix": "合并同类静态文字，删掉纯装饰 Shape"
+    },
+    {
+      "id": "W09",
+      "name": "readout_fit",
+      "title": "读数块：48×48、字数封顶、面无边框",
+      "judge": "machine",
+      "detail": "num_rect 恒 48×48；值宽 = n × 0.60 × fs × 1.3333 ≤ 42px（4 字符 ⇒ fs ≤ 13）；image_face 的 border 必须等于 fill，视觉上无框。",
+      "fix": "字号降到 13pt（或值缩到 3 字符），face 的 border 写成与 fill 同色"
+    },
+    {
+      "id": "W10",
+      "name": "layer_order",
+      "title": "图片层在控件层之下",
+      "judge": "machine",
+      "detail": "带 picture 的 Shape 必须全部排在文字 / 数值 / 灯之前；顺序反了文字被图盖住，在编辑器里看是「控件消失」。",
+      "fix": "生成时先 add board，再 add 件图，最后 add 文字与状态元件"
+    },
+    {
+      "id": "W11",
+      "name": "content_bbox",
+      "title": "纵向占位：不许死白、不许压边",
+      "judge": "machine",
+      "detail": "去掉 board 后：最上控件 y ≤ 24、底部留白 40–120px、左右各 ≥ 24px。删了底栏不重排，就会留下 150px 死白。",
+      "fix": "整体下移泳道（设备 rect + 集管 y + 泳道 cy 一起改），或补一层极简底栏"
+    },
+    {
+      "id": "W12",
+      "name": "requirements_cover",
+      "title": "requirements 无空组且全覆盖",
+      "judge": "machine",
+      "detail": "每条 requirement 的 component_ids 非空，且每个控件至少被一条引用。删文字时不同步改 requirements，就会留下空组或孤儿控件。",
+      "fix": "删文字后按前缀重排 requirements（r01…），deferred 项保留 reason"
+    },
+    {
+      "id": "W13",
+      "name": "no_unverified_types",
+      "title": "不出现未取证的控件与属性",
+      "judge": "machine",
+      "detail": "禁 HWBoard4 作底图、禁 MoveShape / RotateShape 冒充动态、禁 hwsymbolId（自包含图片符号）。",
+      "fix": "底图用 Shape + PNG；动态效果登记 deferred，不用近似控件糊"
+    },
+    {
+      "id": "W14",
+      "name": "board_is_canvas",
+      "title": "底图控件铺满画布且指向 base.png",
+      "judge": "machine",
+      "detail": "board 的 rect == 画布且 picture 以 base 命名；用局部图当底板会让预览与粘贴结果错位。",
+      "fix": "board rect 写 [0,0,1024,600]，picture 写 assets/base.png"
+    }
+  ],
+  "human_checks": [
+    "放大流量计区：单位是否被块边框裁切、引线圆点是否落在管上",
+    "放大液位计区：上下取压支管是否与桶体、液位计都连通，读数块是否压住支管",
+    "放大泵区：件图管嘴是否与 3.8 管路形成「双线幽灵」（件图里不要再画细管嘴）",
+    "止回阀骑立管时阀座必须水平、箭头向上（按水平流向画＝错）",
+    "桶口 / 搅拌机法兰是否贴合，桨叶是否落进桶内",
+    "删过底栏的版本，看图第一眼是否觉得「下半截空」"
+  ],
+  "field_lessons": [
+    "件图细管嘴（26/34 两根 1.2px 线）与 3.8px 管线叠加会出现双线，肉眼像管子裂了 —— 件图不要画管嘴，让管线自己接到 rect 边",
+    "48px 宽的读数块放 4 个字符，14pt 实测 44.8px 会贴边，13pt 才留出 3px 余量",
+    "读数块左侧色条落到设备墨迹上（如紧贴桶壁时）会读成桶体多了一道竖线 —— 线稿/草稿档干脆不画色条，bar_rect 仍留在路由表里过 P14",
+    "删掉底栏四格后画面下方出现 150px 死白，必须把泵组与吸入集管一起下移重排（只改文字不改几何会更空）",
+    "requirements 按前缀 pick 出组，删文字后空组会让 coverage 直接报错 —— 删文案要同步重排 requirements"
+  ],
+  "commands": {
+    "self_check": "python scripts/verify_wireframe.py",
+    "real_project": "python scripts/verify_wireframe.py --project 项目目录 --level draft",
+    "order": "spec → routes.json → verify_pfd_routing --routes → make_graphics → generate → verify_wireframe → design_plan → payload_audit → build_project"
+  },
+  "native_acceptance": "unverified"
+}

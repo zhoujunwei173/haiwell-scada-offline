@@ -1,0 +1,275 @@
+:root {
+  --bg: #F4F6F9;
+  --paper: #FFFFFF;
+  --line: #D7DEE8;
+  --ink: #1B2735;
+  --muted: #5B6B7F;
+  --nav: #004080;
+  --accent: #2E68AA;
+  --warn-bg: #FFF6E6;
+  --warn-line: #E0A63A;
+  --ok: #1F6B45;
+}
+* { box-sizing: border-box; }
+/* A control that sets display:flex would otherwise defeat the hidden attribute. */
+[hidden] { display: none !important; }
+body {
+  margin: 0; padding: 20px 24px 28px;
+  background: var(--bg); color: var(--ink);
+  font: 14px/1.55 "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+main { max-width: 1500px; margin: 0 auto; }
+.toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.eyebrow { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+h1 { margin: 4px 0 0; font-size: 24px; font-weight: 700; }
+h1 small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 10px; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+h2 small { font-weight: 400; color: var(--muted); font-size: 12px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+button {
+  font: inherit; padding: 8px 14px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+#copy-page { background: var(--nav); border-color: var(--nav); color: #FFFFFF; }
+#copy-page:hover:not(:disabled) { color: #FFFFFF; opacity: .9; }
+#copy-page:disabled { background: var(--paper); border-color: var(--line); color: var(--ink); }
+.notice, .warning, .footnote {
+  border-radius: 6px; padding: 10px 14px; margin: 14px 0 0; font-size: 13px;
+}
+.notice { background: #EAF2FB; border: 1px solid #B8D2EE; }
+.warning { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+.footnote { color: var(--muted); border: 1px dashed var(--line); margin-top: 16px; }
+code { background: #E9EDF3; padding: 1px 5px; border-radius: 3px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 388px; gap: 16px; margin-top: 16px; }
+/* Four geometry fields do not fit a 388px sidebar; use two rows of two. */
+.right .grid4 { grid-template-columns: 1fr 1fr; }
+.left, .right { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.canvas-wrap { overflow: auto; padding: 10px; background: #EDF1F6; border: 1px solid var(--line); border-radius: 6px; }
+#canvas { position: relative; background: #FFFFFF; border: 1px solid #B9C4D2; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.ctrl {
+  position: absolute; overflow: hidden; border: 1px solid #9BB2CB; border-radius: 4px;
+  background: #F7FAFE; padding: 3px 5px; font-size: 11px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.ctrl:hover { border-color: var(--accent) !important; }
+.ctrl.sel { border: 2px solid var(--accent) !important; background: #E4F0FC; }
+.ctrl.draggable { cursor: move; user-select: none; }
+.ctrl.dragging {
+  cursor: grabbing !important;
+  outline: 2px dashed var(--accent) !important;
+  opacity: .92;
+  z-index: 40;
+}
+.ctrl .kind { color: var(--nav); font-weight: 700; font-size: 10px; }
+.ctrl .txt { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctrl.board { padding: 0; background: #FFFFFF; border-color: #C8D3E0; }
+.ctrl.board .board-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ctrl.board .board-tag {
+  position: absolute; right: 3px; bottom: 2px; z-index: 2; padding: 0 4px; border-radius: 3px;
+  font-size: 9px; line-height: 14px; color: #5B7086; background: rgba(255,255,255,.82);
+  max-width: calc(100% - 6px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  opacity: 0; transition: opacity .12s;
+}
+.ctrl.board:hover .board-tag, .ctrl.board.sel .board-tag { opacity: 1; }
+.ctrl.board.missing { border: 1px dashed #C0392B; background: #FDF3F2; }
+.ctrl.board.missing .board-img { display: none; }
+.ctrl.board.missing .board-tag {
+  color: #9B2C2C; position: static; background: none; white-space: normal; opacity: 1;
+}
+/* A cut-out device graphic keeps its own picture but must not paint a plate:
+   the board underneath has to stay visible through its transparent pixels. */
+.ctrl.board.part { background: transparent; border-color: transparent; }
+#canvas.outlines .ctrl.board.part { outline: 1px dashed #2E68AA; }
+.layer-list { display: flex; flex-direction: column; gap: 4px; max-height: 210px; overflow: auto; }
+.layer-list button { text-align: left; padding: 5px 9px; font-size: 12px; }
+.layer-list button.active { border-color: var(--accent); color: var(--accent); background: #EEF5FD; }
+.muted { color: var(--muted); font-size: 12px; font-weight: 400; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: #FFF; }
+input:focus { outline: 2px solid #B8D2EE; border-color: var(--accent); }
+.grid2, .grid4 { display: grid; gap: 8px; }
+.grid2 { grid-template-columns: 1fr 1fr; }
+.grid4 { grid-template-columns: repeat(4, 1fr); }
+.row { display: flex; gap: 8px; }
+.result { margin: 0; max-height: 260px; overflow: auto; font: 11px/1.5 Consolas, monospace; white-space: pre-wrap; word-break: break-all; color: var(--muted); }
+.status { margin-top: 14px; padding: 10px 14px; border-radius: 6px; background: #E8F3EC; border: 1px solid #A9D3BA; color: var(--ok); font-size: 13px; }
+.status.bad { background: #FDECEC; border-color: #E6A6A6; color: #9B2C2C; }
+.status.ok { background: #E8F3EC; border-color: #A9D3BA; color: var(--ok); }
+
+/* Editing toolbar: undo/redo, drafts, filter, outlines */
+.edit-bar {
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  margin-top: 14px; padding: 10px 14px; border-radius: 6px;
+  background: var(--paper); border: 1px solid var(--line); font-size: 13px;
+}
+.edit-group { display: flex; align-items: center; gap: 8px; }
+.edit-group + .edit-group { border-left: 1px solid var(--line); padding-left: 18px; }
+.inline { flex-direction: row; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--ink); }
+.inline select { padding: 6px 8px; }
+button.mini { padding: 3px 9px; font-size: 12px; }
+.color-head { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 6px; font-size: 12px; color: var(--muted); }
+.color-list { display: flex; flex-direction: column; gap: 6px; }
+.color-row { display: flex; align-items: center; gap: 6px; }
+.color-row .c-from { width: 92px; font-family: Consolas, monospace; font-size: 12px; padding: 4px 6px; }
+.color-row .c-to { width: 42px; height: 30px; padding: 2px; border: 1px solid var(--line); border-radius: 5px; background: #FFF; }
+.hint { margin: 6px 0 10px; font-size: 11px; color: var(--muted); }
+.err { min-height: 16px; margin: 8px 0 0; font-size: 12px; color: #9B2C2C; }
+#canvas.outlines .ctrl { outline: 1px dashed #9BB2CB; outline-offset: 0; }
+#canvas.outlines .ctrl.board { outline: 1px solid #2E68AA; }
+
+
+/* ---------------------------------------------------------- page manager */
+.page-manager {
+  margin-top: 14px; padding: 14px; border-radius: 8px;
+  background: var(--paper); border: 1px solid var(--line);
+}
+.page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.page-heading h2 { margin: 0; }
+.page-heading p { margin: 6px 0 0; font-size: 12px; color: var(--muted); max-width: 760px; }
+.page-heading > span { white-space: nowrap; }
+.page-cards {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px; margin: 12px 0;
+}
+.page-card {
+  display: flex; align-items: center; gap: 6px; padding: 4px 8px;
+  border: 1px solid var(--line); border-radius: 7px; background: #FBFCFE;
+}
+.page-card.active { border-color: var(--accent); background: #EAF2FB; }
+.page-card input[type=checkbox] { accent-color: var(--accent); flex: none; }
+.page-card button {
+  flex: 1; min-width: 0; text-align: left; border: 0; background: transparent;
+  padding: 6px 2px; font-size: 12px; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.page-card button:hover:not(:disabled) { color: var(--accent); border-color: transparent; }
+.page-badge { flex: none; font-size: 11px; color: var(--accent); min-width: 10px; }
+.batch-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.batch-bar .inline.span2 { flex: 1 1 320px; }
+.batch-bar .inline input { min-width: 220px; }
+#copy-pages { background: var(--nav); border-color: var(--nav); color: #FFFFFF; }
+#copy-pages:hover:not(:disabled) { color: #FFFFFF; opacity: .9; }
+#copy-pages:disabled { background: var(--paper); border-color: var(--line); color: var(--ink); }
+
+/* -------------------------------------------------------------- swatches */
+.swatches { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; min-height: 22px; }
+.swatch {
+  width: 22px; height: 22px; padding: 0; border-radius: 4px;
+  border: 1px solid #B7C3D2; cursor: pointer;
+}
+.swatch:hover:not(:disabled) { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ------------------------------------------------------------ demo mode */
+.note-line {
+  margin: 10px 0 0; padding: 9px 12px; border-radius: 6px; font-size: 12px;
+  background: #F0F6FE; border: 1px solid #B8D2EE; color: #1B3E63;
+}
+.note-line.mono { font-family: Consolas, monospace; background: #F7F9FC; color: var(--muted); }
+.ctrl.demo { background: #F3F8FF; border-style: dashed; border-color: #7FA6CE; }
+.ctrl.demo .demo-input {
+  width: 100%; padding: 0 2px; font-size: 11px; border: 1px solid #9BB2CB;
+  border-radius: 3px; background: #FFFFFF; min-width: 0;
+}
+.ctrl.demo.bit { cursor: pointer; }
+.ctrl.demo.bit.on { background: #E4F7EA; border-color: #4E9C6B; }
+.demo-chip {
+  position: absolute; right: 2px; bottom: 1px; font-size: 9px; line-height: 12px;
+  padding: 0 4px; border-radius: 6px; background: #C9D6E4; color: #37485C;
+}
+.ctrl.demo.bit.on .demo-chip { background: #4E9C6B; color: #FFFFFF; }
+
+/* ---------------------------------------------------------------- per-control copy */
+
+/* Every control carries its own copy affordance, so a single button can be
+   lifted out of the page without hunting for the header button first. */
+.ctrl .copy-badge {
+  position: absolute; top: 0; right: 0; z-index: 3;
+  padding: 1px 5px; font-size: 9px; line-height: 13px;
+  border: 1px solid var(--accent); border-right: 0; border-top: 0;
+  border-radius: 0 0 0 5px; background: #FFFFFF; color: var(--accent);
+  opacity: 0; pointer-events: none; cursor: pointer;
+}
+.ctrl:hover .copy-badge, .ctrl.sel .copy-badge { opacity: 1; pointer-events: auto; }
+.ctrl .copy-badge:hover { background: var(--accent); color: #FFFFFF; }
+
+.layer-row { display: grid; grid-template-columns: 1fr auto; gap: 4px; align-items: stretch; }
+.layer-row > button.layer-pick { text-align: left; font-size: 12px; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layer-row > button.layer-pick.active { border-color: var(--accent); color: var(--accent); background: #EEF5FD; }
+.layer-row > button.layer-copy { padding: 3px 8px; font-size: 11px; }
+.layer-var { display: block; font-size: 9px; color: var(--nav); font-style: normal; }
+
+/* ------------------------------------------------------- likeness of the paste */
+
+/* A control drawn with the fill, radius and caption colour its own captured
+   template carries. The type tag moves to a corner so the body reads as the
+   native shape instead of as a form field. */
+.ctrl.native {
+  padding: 0; border-radius: 0;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.ctrl.native .kind {
+  position: absolute; top: 0; left: 0; z-index: 2;
+  padding: 0 4px; font-size: 8px; line-height: 12px; font-weight: 600;
+  color: #FFFFFF; background: rgba(15, 23, 32, .5);
+  border-radius: 0 0 4px 0; opacity: 0; transition: opacity .12s;
+}
+.ctrl.native:hover .kind, .ctrl.native.sel .kind { opacity: 1; }
+.ctrl.native .txt { color: inherit; white-space: normal; line-height: 1.15; }
+
+/* A TxtBlock is bare text on the artboard: no plate, no padding, no clipping.
+   Anything else would shift the caption away from the pixel the payload stores,
+   and the design view exists precisely to check that pixel. */
+.ctrl.native.text-only {
+  padding: 0; border: 1px solid transparent; background: transparent;
+  align-items: flex-start; justify-content: flex-start; text-align: left;
+  overflow: visible;
+}
+.ctrl.native.text-only .txt {
+  white-space: nowrap; overflow: visible; text-overflow: clip;
+  text-align: inherit; width: 100%;
+}
+.ctrl.native.text-only:hover { border-color: rgba(33, 107, 177, .40); }
+.ctrl.native.text-only.sel { border: 1px dashed var(--accent); background: rgba(33, 107, 177, .05); }
+.ctrl.native.text-only .copy-badge { opacity: 0; }
+.ctrl.native.text-only:hover .copy-badge,
+.ctrl.native.text-only.sel .copy-badge { opacity: 1; }
+
+/* Bit lamps paste as round lenses; an empty box would read as a broken control. */
+.ctrl.native.lamp { border-radius: 50%; }
+.ctrl.native.lamp .txt { display: none; }
+
+/* --------------------------------------------------------- pipe flow preview */
+.flow-overlay {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: visible;
+}
+.flow-overlay .flow-glow {
+  fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .36;
+}
+.flow-overlay .flow-beam {
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 11 13;
+  animation: hw-flow-dash var(--flow-dur, 1.3s) linear infinite;
+}
+.flow-overlay .flow-core {
+  fill: none; stroke: #FFFFFF; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 4 20; opacity: .9;
+  animation: hw-flow-dash var(--flow-dur, 1.3s) linear infinite;
+}
+.flow-overlay .flow-arrow {
+  opacity: .92;
+  animation: hw-flow-pulse var(--flow-dur, 1.3s) ease-in-out infinite;
+}
+@keyframes hw-flow-dash {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes hw-flow-pulse {
+  0%, 100% { opacity: .52; }
+  50%      { opacity: 1; }
+}

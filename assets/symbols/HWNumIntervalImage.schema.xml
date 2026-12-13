@@ -1,0 +1,29 @@
+<hwsymbol id="HWNumIntervalImage"><group GroupIsBr="true" text="颜色" text-zh-cn="颜色" text-zh-tw="顏色" text-en="Color"><property name="HWBackColor1" text="填充颜色1" type="color" default="#DDDDDD" scriptid="HWBackColor1Change" onchange="HWBackColor1Change()" text-zh-cn="填充颜色1" text-zh-tw="填充顏色1" text-en="Fill color 1" /><property name="HWBackColor2" text="填充颜色2" type="color" default="#C1A075" scriptid="HWBackColor2Change" onchange="HWBackColor2Change()" text-zh-cn="填充颜色2" text-zh-tw="填充顏色2" text-en="Fill color 2" /><property name="HWBackColor3" text="填充颜色3" type="color" default="#ABC327" scriptid="HWBackColor3Change" onchange="HWBackColor3Change()" text-zh-cn="填充颜色3" text-zh-tw="填充顏色3" text-en="Fill color 3" /><property name="HWBorderLightColor" text="亮颜色" type="color" default="#FFFFFF" scriptid="HWBorderLightColorChange" onchange="HWBorderLightColorChange()" text-zh-cn="亮颜色" text-zh-tw="亮顏色" text-en="Bright Color" /><property name="HWBorderDarkColor" text="暗颜色" type="color" default="#666666" scriptid="HWBorderDarkColorChange" onchange="HWBorderDarkColorChange()" text-zh-cn="暗颜色" text-zh-tw="暗顏色" text-en="Dark Color" /></group><scripts><script id="HWBackColor1Change"><![CDATA[
+						function HWBackColor1Change(){
+							var value = CurrentElement.GetSymbolAttr("HWBackColor1");
+							CurrentElement.SelectByLocalId("HWBoardBack1").SetAttr("fill",value);
+						}
+					]]></script><script id="HWBackColor2Change"><![CDATA[
+						function HWBackColor2Change(){
+							var value = CurrentElement.GetSymbolAttr("HWBackColor2");
+							CurrentElement.SelectByLocalId("HWBoardBack2").SetAttr("fill",value);
+							CurrentElement.SelectByLocalId("HWBoardBack3").SetAttr("fill",value);
+						}
+					]]></script><script id="HWBackColor3Change"><![CDATA[
+						function HWBackColor3Change(){
+							var value = CurrentElement.GetSymbolAttr("HWBackColor3");
+							CurrentElement.SelectByLocalId("HWBoardBack4").SetAttr("fill",value);
+						}
+					]]></script><script id="HWBorderLightColorChange"><![CDATA[
+						function HWBorderLightColorChange()
+						{
+							var value = CurrentElement.GetSymbolAttr("HWBorderLightColor");
+							CurrentElement.SelectByLocalId("HWBorderLight").SetAttr("fill",value);
+						}
+					]]></script><script id="HWBorderDarkColorChange"><![CDATA[
+						function HWBorderDarkColorChange()
+						{
+							var value = CurrentElement.GetSymbolAttr("HWBorderDarkColor");
+							CurrentElement.SelectByLocalId("HWBorderDark").SetAttr("fill",value);
+						}
+					]]></script></scripts></hwsymbol>

@@ -1,0 +1,2669 @@
+{
+  "schema": "haiwell-hpk-equipment-semantics/1.0",
+  "source": "assets/equipment-index.json + assets/equipment/*.svg (byte-exact archive)",
+  "source_status": "fully_indexed_in_source",
+  "evidence_level": "reference_only",
+  "native_acceptance": "unverified",
+  "count": 61,
+  "assembly_count": 43,
+  "part_count": 18,
+  "assembly_parts_total": 258,
+  "groups": {
+    "分离净化": {
+      "count": 4,
+      "files": [
+        "eq-29.svg",
+        "eq-30.svg",
+        "eq-31.svg",
+        "eq-32.svg"
+      ]
+    },
+    "动力执行": {
+      "count": 3,
+      "files": [
+        "part01.svg",
+        "part03.svg",
+        "part04.svg"
+      ]
+    },
+    "搬运装配": {
+      "count": 4,
+      "files": [
+        "eq-33.svg",
+        "eq-34.svg",
+        "eq-35.svg",
+        "eq-36.svg"
+      ]
+    },
+    "搬运部件": {
+      "count": 2,
+      "files": [
+        "part11.svg",
+        "part12.svg"
+      ]
+    },
+    "材料去除": {
+      "count": 5,
+      "files": [
+        "eq-07.svg",
+        "eq-08.svg",
+        "eq-09.svg",
+        "eq-10.svg",
+        "eq-11.svg"
+      ]
+    },
+    "材料成型": {
+      "count": 6,
+      "files": [
+        "eq-01.svg",
+        "eq-02.svg",
+        "eq-03.svg",
+        "eq-04.svg",
+        "eq-05.svg",
+        "eq-06.svg"
+      ]
+    },
+    "检测": {
+      "count": 4,
+      "files": [
+        "eq-37.svg",
+        "eq-38.svg",
+        "eq-39.svg",
+        "eq-40.svg"
+      ]
+    },
+    "检测仪表": {
+      "count": 4,
+      "files": [
+        "part07.svg",
+        "part08.svg",
+        "part09.svg",
+        "part10.svg"
+      ]
+    },
+    "流体单元": {
+      "count": 3,
+      "files": [
+        "part02.svg",
+        "part13.svg",
+        "part14.svg"
+      ]
+    },
+    "热处理": {
+      "count": 5,
+      "files": [
+        "eq-24.svg",
+        "eq-25.svg",
+        "eq-26.svg",
+        "eq-27.svg",
+        "eq-28.svg"
+      ]
+    },
+    "热工部件": {
+      "count": 3,
+      "files": [
+        "part15.svg",
+        "part16.svg",
+        "part17.svg"
+      ]
+    },
+    "环境控制": {
+      "count": 3,
+      "files": [
+        "eq-41.svg",
+        "eq-42.svg",
+        "eq-43.svg"
+      ]
+    },
+    "电气部件": {
+      "count": 1,
+      "files": [
+        "part18.svg"
+      ]
+    },
+    "表面处理": {
+      "count": 6,
+      "files": [
+        "eq-18.svg",
+        "eq-19.svg",
+        "eq-20.svg",
+        "eq-21.svg",
+        "eq-22.svg",
+        "eq-23.svg"
+      ]
+    },
+    "连接": {
+      "count": 6,
+      "files": [
+        "eq-12.svg",
+        "eq-13.svg",
+        "eq-14.svg",
+        "eq-15.svg",
+        "eq-16.svg",
+        "eq-17.svg"
+      ]
+    },
+    "阀门管件": {
+      "count": 2,
+      "files": [
+        "part05.svg",
+        "part06.svg"
+      ]
+    }
+  },
+  "process_links": {
+    "01": {
+      "assembly": [
+        "eq-01.svg"
+      ],
+      "parts": [
+        "part03.svg",
+        "part07.svg",
+        "part09.svg",
+        "part11.svg",
+        "part18.svg"
+      ]
+    },
+    "02": {
+      "assembly": [
+        "eq-02.svg"
+      ],
+      "parts": [
+        "part01.svg",
+        "part03.svg",
+        "part04.svg"
+      ]
+    },
+    "03": {
+      "assembly": [
+        "eq-03.svg"
+      ],
+      "parts": [
+        "part03.svg",
+        "part08.svg",
+        "part16.svg"
+      ]
+    },
+    "04": {
+      "assembly": [
+        "eq-04.svg"
+      ],
+      "parts": [
+        "part01.svg",
+        "part07.svg",
+        "part08.svg",
+        "part16.svg",
+        "part18.svg"
+      ]
+    },
+    "05": {
+      "assembly": [
+        "eq-05.svg"
+      ],
+      "parts": [
+        "part03.svg",
+        "part07.svg",
+        "part12.svg"
+      ]
+    },
+    "06": {
+      "assembly": [
+        "eq-06.svg"
+      ],
+      "parts": [
+        "part01.svg",
+        "part09.svg",
+        "part11.svg"
+      ]
+    },
+    "07": {
+      "assembly": [
+        "eq-07.svg"
+      ],
+      "parts": [
+        "part04.svg",
+        "part09.svg"
+      ]
+    },
+    "08": {
+      "assembly": [
+        "eq-08.svg"
+      ],
+      "parts": [
+        "part01.svg"
+      ]
+    },
+    "09": {
+      "assembly": [
+        "eq-09.svg"
+      ],
+      "parts": [
+        "part12.svg"
+      ]
+    },
+    "10": {
+      "assembly": [
+        "eq-10.svg"
+      ],
+      "parts": [
+        "part04.svg",
+        "part09.svg",
+        "part10.svg",
+        "part18.svg"
+      ]
+    },
+    "11": {
+      "assembly": [
+        "eq-11.svg"
+      ],
+      "parts": [
+        "part01.svg"
+      ]
+    },
+    "12": {
+      "assembly": [
+        "eq-12.svg"
+      ],
+      "parts": [
+        "part12.svg"
+      ]
+    },
+    "13": {
+      "assembly": [
+        "eq-13.svg"
+      ],
+      "parts": [
+        "part03.svg"
+      ]
+    },
+    "14": {
+      "assembly": [
+        "eq-14.svg"
+      ],
+      "parts": [
+        "part04.svg"
+      ]
+    },
+    "15": {
+      "assembly": [
+        "eq-15.svg"
+      ],
+      "parts": [
+        "part04.svg",
+        "part10.svg",
+        "part18.svg"
+      ]
+    },
+    "16": {
+      "assembly": [
+        "eq-16.svg"
+      ],
+      "parts": [
+        "part14.svg",
+        "part16.svg"
+      ]
+    },
+    "17": {
+      "assembly": [
+        "eq-17.svg"
+      ],
+      "parts": [
+        "part01.svg",
+        "part04.svg"
+      ]
+    },
+    "18": {
+      "assembly": [
+        "eq-18.svg"
+      ],
+      "parts": [
+        "part02.svg",
+        "part05.svg",
+        "part06.svg",
+        "part08.svg",
+        "part11.svg",
+        "part13.svg",
+        "part17.svg",
+        "part18.svg"
+      ]
+    },
+    "19": {
+      "assembly": [
+        "eq-19.svg"
+      ],
+      "parts": [
+        "part15.svg"
+      ]
+    },
+    "20": {
+      "assembly": [
+        "eq-20.svg"
+      ],
+      "parts": [
+        "part05.svg",
+        "part07.svg",
+        "part14.svg"
+      ]
+    },
+    "21": {
+      "assembly": [
+        "eq-21.svg"
+      ],
+      "parts": [
+        "part05.svg",
+        "part12.svg",
+        "part17.svg"
+      ]
+    },
+    "22": {
+      "assembly": [
+        "eq-22.svg"
+      ],
+      "parts": []
+    },
+    "23": {
+      "assembly": [
+        "eq-23.svg"
+      ],
+      "parts": [
+        "part06.svg",
+        "part13.svg"
+      ]
+    },
+    "24": {
+      "assembly": [
+        "eq-24.svg"
+      ],
+      "parts": [
+        "part08.svg",
+        "part15.svg",
+        "part16.svg",
+        "part17.svg"
+      ]
+    },
+    "25": {
+      "assembly": [
+        "eq-25.svg"
+      ],
+      "parts": [
+        "part08.svg",
+        "part11.svg",
+        "part15.svg",
+        "part16.svg",
+        "part17.svg"
+      ]
+    },
+    "26": {
+      "assembly": [
+        "eq-26.svg"
+      ],
+      "parts": [
+        "part08.svg",
+        "part16.svg",
+        "part17.svg"
+      ]
+    },
+    "27": {
+      "assembly": [
+        "eq-27.svg"
+      ],
+      "parts": [
+        "part15.svg"
+      ]
+    },
+    "28": {
+      "assembly": [
+        "eq-28.svg"
+      ],
+      "parts": [
+        "part16.svg",
+        "part17.svg",
+        "part18.svg"
+      ]
+    },
+    "29": {
+      "assembly": [
+        "eq-29.svg"
+      ],
+      "parts": [
+        "part02.svg",
+        "part06.svg",
+        "part13.svg",
+        "part17.svg"
+      ]
+    },
+    "30": {
+      "assembly": [
+        "eq-30.svg"
+      ],
+      "parts": [
+        "part02.svg",
+        "part05.svg",
+        "part06.svg",
+        "part07.svg",
+        "part13.svg"
+      ]
+    },
+    "31": {
+      "assembly": [
+        "eq-31.svg"
+      ],
+      "parts": [
+        "part02.svg",
+        "part05.svg",
+        "part06.svg",
+        "part13.svg",
+        "part18.svg"
+      ]
+    },
+    "32": {
+      "assembly": [
+        "eq-32.svg"
+      ],
+      "parts": [
+        "part17.svg"
+      ]
+    },
+    "33": {
+      "assembly": [
+        "eq-33.svg"
+      ],
+      "parts": [
+        "part01.svg",
+        "part09.svg",
+        "part11.svg"
+      ]
+    },
+    "34": {
+      "assembly": [
+        "eq-34.svg"
+      ],
+      "parts": [
+        "part12.svg"
+      ]
+    },
+    "35": {
+      "assembly": [
+        "eq-35.svg"
+      ],
+      "parts": [
+        "part09.svg",
+        "part11.svg",
+        "part12.svg",
+        "part18.svg"
+      ]
+    },
+    "36": {
+      "assembly": [
+        "eq-36.svg"
+      ],
+      "parts": [
+        "part09.svg",
+        "part11.svg",
+        "part12.svg"
+      ]
+    },
+    "37": {
+      "assembly": [
+        "eq-37.svg"
+      ],
+      "parts": [
+        "part04.svg",
+        "part10.svg"
+      ]
+    },
+    "38": {
+      "assembly": [
+        "eq-38.svg"
+      ],
+      "parts": [
+        "part10.svg"
+      ]
+    },
+    "39": {
+      "assembly": [
+        "eq-39.svg"
+      ],
+      "parts": [
+        "part10.svg"
+      ]
+    },
+    "40": {
+      "assembly": [
+        "eq-40.svg"
+      ],
+      "parts": [
+        "part07.svg",
+        "part14.svg"
+      ]
+    },
+    "41": {
+      "assembly": [
+        "eq-41.svg"
+      ],
+      "parts": [
+        "part02.svg",
+        "part05.svg",
+        "part08.svg",
+        "part15.svg"
+      ]
+    },
+    "42": {
+      "assembly": [
+        "eq-42.svg"
+      ],
+      "parts": [
+        "part17.svg"
+      ]
+    },
+    "43": {
+      "assembly": [
+        "eq-43.svg"
+      ],
+      "parts": [
+        "part05.svg",
+        "part06.svg",
+        "part07.svg",
+        "part14.svg",
+        "part18.svg"
+      ]
+    }
+  },
+  "usage_rules": [
+    "主监控画面优先用状态驱动的自绘工艺链；整机静态图只放进详情 / 图鉴弹窗。",
+    "部件图可单独嵌入自绘场景，与整机图混用，不必整套引用。",
+    "61 份中 60 份用 CSS 变量换肤，eq-01.svg 完全硬编码，换主题无效。",
+    "内联 SVG 必须去掉自带 style 属性才能继承页面变量；用 img 引用拿不到变量。",
+    "渐变多为硬编码 #hex，深色主题下设备仍是浅金属色是正确行为，不是缺陷。",
+    "整包约 1.5 MB，10 寸嵌入式面板须按需加载，不得一次 import 全部。"
+  ],
+  "haiwell_adaptation": {
+    "canvas": [
+      1024,
+      600
+    ],
+    "native_types_allowed": [
+      "TxtBlock",
+      "FunBtn",
+      "WinOpBtn",
+      "Shape",
+      "BitLamp",
+      "BitSw",
+      "WordLamp",
+      "WordSw",
+      "MutiSw",
+      "NumShowIput",
+      "TxtShowIput",
+      "DataShowIput",
+      "MoveShape",
+      "RotateShape",
+      "HWBoard4"
+    ],
+    "picture_component": "Shape + picture + is_part:true",
+    "browser_svg_into_svgdata": false,
+    "variables": "unbound",
+    "plc_addresses_or_scripts": false,
+    "note": "语义索引只用于把『要画什么设备』翻译成图库检索意图，不生成任何绑定。"
+  },
+  "forbidden_claims": [
+    "不得把浏览器 SVG 说成海为原生控件",
+    "不得把静态整机图说成具备运行/故障状态表达",
+    "不得把图片库检索意图说成已完成变量绑定",
+    "不得因设计库通过校验就宣称粘贴 / 保存 / 重开 / 编译 / 运行已验证"
+  ],
+  "items": {
+    "eq-01.svg": {
+      "id": "eq-01",
+      "name": "冲压设备单元",
+      "group": "材料成型",
+      "kind": "assembly",
+      "related_process_ids": [
+        "01"
+      ],
+      "parts": [
+        "开卷驱动",
+        "伺服送料轴",
+        "压力机主电机",
+        "模具夹紧阀",
+        "集中润滑泵",
+        "成品输送"
+      ],
+      "var_refs": 0,
+      "sha256": "af3da6356224f5a61c7f359086b105a0883d6d835a234ed7bffea638dc1f718c",
+      "bytes": 6335,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "冲压设备单元",
+          "材料成型",
+          "开卷驱动",
+          "伺服送料轴",
+          "压力机主电机"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-02.svg": {
+      "id": "eq-02",
+      "name": "折弯设备单元",
+      "group": "材料成型",
+      "kind": "assembly",
+      "related_process_ids": [
+        "02"
+      ],
+      "parts": [
+        "后挡料X轴",
+        "滑块Y轴",
+        "挡指升降轴",
+        "液压主泵",
+        "前托料轴",
+        "油冷风机"
+      ],
+      "var_refs": 9,
+      "sha256": "b3dd3148ff4cf1fe3fda898d88ae51fd9924424352e1aada4a9352e3e90715db",
+      "bytes": 21215,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "折弯设备单元",
+          "材料成型",
+          "后挡料X轴",
+          "滑块Y轴",
+          "挡指升降轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-03.svg": {
+      "id": "eq-03",
+      "name": "压合设备单元",
+      "group": "材料成型",
+      "kind": "assembly",
+      "related_process_ids": [
+        "03"
+      ],
+      "parts": [
+        "叠层进料辊道",
+        "液压加压泵",
+        "上压板加热",
+        "下压板加热",
+        "压板升降轴",
+        "成品出料辊道"
+      ],
+      "var_refs": 8,
+      "sha256": "7c3b486ee3c5260d965b96d2e43eb7a337d785949a499307faf2745d785d251d",
+      "bytes": 32668,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "压合设备单元",
+          "材料成型",
+          "叠层进料辊道",
+          "液压加压泵",
+          "上压板加热"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-04.svg": {
+      "id": "eq-04",
+      "name": "注塑设备单元",
+      "group": "材料成型",
+      "kind": "assembly",
+      "related_process_ids": [
+        "04"
+      ],
+      "parts": [
+        "螺杆塑化驱动",
+        "料筒加热",
+        "合模轴",
+        "注射轴",
+        "顶出轴",
+        "模具冷却泵"
+      ],
+      "var_refs": 9,
+      "sha256": "46c86b01612148885be16d5ce01c28ede6f024f2f94f25878053b342e3c9b11b",
+      "bytes": 20154,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "注塑设备单元",
+          "材料成型",
+          "螺杆塑化驱动",
+          "料筒加热",
+          "合模轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-05.svg": {
+      "id": "eq-05",
+      "name": "压铸设备单元",
+      "group": "材料成型",
+      "kind": "assembly",
+      "related_process_ids": [
+        "05"
+      ],
+      "parts": [
+        "熔炉保温加热",
+        "给汤臂轴",
+        "合模轴",
+        "压射轴",
+        "取件机器人",
+        "模温循环泵"
+      ],
+      "var_refs": 7,
+      "sha256": "388666703dcf7cfa9c8d8f25b5bbf576057d8f3199a10a13339f337b78ecbaaf",
+      "bytes": 24027,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "压铸设备单元",
+          "材料成型",
+          "熔炉保温加热",
+          "给汤臂轴",
+          "合模轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-06.svg": {
+      "id": "eq-06",
+      "name": "挤出设备单元",
+      "group": "材料成型",
+      "kind": "assembly",
+      "related_process_ids": [
+        "06"
+      ],
+      "parts": [
+        "料斗上料机",
+        "挤出螺杆驱动",
+        "塑化筒加热",
+        "口模加热",
+        "定型水循环泵",
+        "履带牵引机"
+      ],
+      "var_refs": 7,
+      "sha256": "5b0209c9e1b5a98aa77d051049b672292f854ff3ea87e1d3c21cd54b6ab1796c",
+      "bytes": 22166,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "挤出设备单元",
+          "材料成型",
+          "料斗上料机",
+          "挤出螺杆驱动",
+          "塑化筒加热"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-07.svg": {
+      "id": "eq-07",
+      "name": "切割设备单元",
+      "group": "材料去除",
+      "kind": "assembly",
+      "related_process_ids": [
+        "07"
+      ],
+      "parts": [
+        "龙门X轴",
+        "横梁Y轴",
+        "随动Z轴",
+        "激光源",
+        "辅助气阀",
+        "切割抽排风机"
+      ],
+      "var_refs": 10,
+      "sha256": "ab19cbabbcbfcf22d8972fd1eaaa01570f5dbe62337351b5f796e0307fbc35dd",
+      "bytes": 20353,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "切割设备单元",
+          "材料去除",
+          "龙门X轴",
+          "横梁Y轴",
+          "随动Z轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-08.svg": {
+      "id": "eq-08",
+      "name": "研磨设备单元",
+      "group": "材料去除",
+      "kind": "assembly",
+      "related_process_ids": [
+        "08"
+      ],
+      "parts": [
+        "砂轮主轴",
+        "工作台X轴",
+        "横向Y轴",
+        "磨头Z轴",
+        "电磁工作台",
+        "冷却液循环泵"
+      ],
+      "var_refs": 6,
+      "sha256": "0cc8d5bd9c9b5097719e8ea5c0fbe494b2c0eeea09bbbc4878497a4a9ad4d4de",
+      "bytes": 25670,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "研磨设备单元",
+          "材料去除",
+          "砂轮主轴",
+          "工作台X轴",
+          "横向Y轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-09.svg": {
+      "id": "eq-09",
+      "name": "抛光设备单元",
+      "group": "材料去除",
+      "kind": "assembly",
+      "related_process_ids": [
+        "09"
+      ],
+      "parts": [
+        "抛光轮主轴",
+        "持件机器人",
+        "接触补偿轴",
+        "抛光液供给泵",
+        "集尘风机",
+        "工件夹爪阀"
+      ],
+      "var_refs": 6,
+      "sha256": "a1d81320554c38d7c84fc69ce4e842e5c41076c0da26ff53fe7f97dbdbd9d8ca",
+      "bytes": 26453,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "抛光设备单元",
+          "材料去除",
+          "抛光轮主轴",
+          "持件机器人",
+          "接触补偿轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-10.svg": {
+      "id": "eq-10",
+      "name": "打标设备单元",
+      "group": "材料去除",
+      "kind": "assembly",
+      "related_process_ids": [
+        "10"
+      ],
+      "parts": [
+        "光纤激光源",
+        "焦距Z轴",
+        "振镜扫描单元",
+        "定位夹紧阀",
+        "读码相机",
+        "烟尘抽排风机"
+      ],
+      "var_refs": 9,
+      "sha256": "4c0b28745b91f74a8947bb269d05d1b719599598028927893a62d0736f475c3c",
+      "bytes": 17516,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "打标设备单元",
+          "材料去除",
+          "光纤激光源",
+          "焦距Z轴",
+          "振镜扫描单元"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-11.svg": {
+      "id": "eq-11",
+      "name": "钻孔设备单元",
+      "group": "材料去除",
+      "kind": "assembly",
+      "related_process_ids": [
+        "11"
+      ],
+      "parts": [
+        "钻削主轴",
+        "套筒进给轴",
+        "摇臂升降轴",
+        "摇臂锁紧阀",
+        "工件夹紧阀",
+        "钻削冷却泵"
+      ],
+      "var_refs": 7,
+      "sha256": "7d134ff344823a8686a7290ea3015d2e6fadccc6cf4254e0ae8707bca0abe285",
+      "bytes": 29123,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "钻孔设备单元",
+          "材料去除",
+          "钻削主轴",
+          "套筒进给轴",
+          "摇臂升降轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-12.svg": {
+      "id": "eq-12",
+      "name": "焊接设备单元",
+      "group": "连接",
+      "kind": "assembly",
+      "related_process_ids": [
+        "12"
+      ],
+      "parts": [
+        "焊接机器人",
+        "送丝驱动",
+        "焊接电源",
+        "保护气阀",
+        "焊接夹具阀",
+        "焊烟抽排风机"
+      ],
+      "var_refs": 6,
+      "sha256": "fa1c78fa4ad2a83eb66d7e4df2406b64160fefc2331b1b11e4d874be992578c4",
+      "bytes": 20911,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "焊接设备单元",
+          "连接",
+          "焊接机器人",
+          "送丝驱动",
+          "焊接电源"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-13.svg": {
+      "id": "eq-13",
+      "name": "粘接设备单元",
+      "group": "连接",
+      "kind": "assembly",
+      "related_process_ids": [
+        "13"
+      ],
+      "parts": [
+        "A胶供给泵",
+        "B胶供给泵",
+        "涂胶阀",
+        "贴合升降轴",
+        "壳体定位阀",
+        "后固化加热"
+      ],
+      "var_refs": 8,
+      "sha256": "0088e8fe4a933772625db172085adb96d438f7dbf5e31683b18ac157f0c7207b",
+      "bytes": 26246,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "粘接设备单元",
+          "连接",
+          "A胶供给泵",
+          "B胶供给泵",
+          "涂胶阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-14.svg": {
+      "id": "eq-14",
+      "name": "点胶设备单元",
+      "group": "连接",
+      "kind": "assembly",
+      "related_process_ids": [
+        "14"
+      ],
+      "parts": [
+        "点胶X轴",
+        "点胶Y轴",
+        "针头Z轴",
+        "供胶计量泵",
+        "针头胶阀",
+        "胶阀温控"
+      ],
+      "var_refs": 7,
+      "sha256": "cf7c4b04d4e02f54a680f85f9adb9588f9d21e678b2e5ed882dfbd55724dcd42",
+      "bytes": 23733,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "点胶设备单元",
+          "连接",
+          "点胶X轴",
+          "点胶Y轴",
+          "针头Z轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-15.svg": {
+      "id": "eq-15",
+      "name": "贴装设备单元",
+      "group": "连接",
+      "kind": "assembly",
+      "related_process_ids": [
+        "15"
+      ],
+      "parts": [
+        "PCB输送轨道",
+        "贴装头X轴",
+        "贴装头Y轴",
+        "吸嘴Z轴",
+        "吸嘴真空阀",
+        "带式供料驱动"
+      ],
+      "var_refs": 7,
+      "sha256": "6f8a1142609611601519a0c077f686ec8bf0dc81dece76392cffb9dd3aabf284",
+      "bytes": 31907,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "贴装设备单元",
+          "连接",
+          "PCB输送轨道",
+          "贴装头X轴",
+          "贴装头Y轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-16.svg": {
+      "id": "eq-16",
+      "name": "封装设备单元",
+      "group": "连接",
+      "kind": "assembly",
+      "related_process_ids": [
+        "16"
+      ],
+      "parts": [
+        "A罐搅拌电机",
+        "B罐搅拌电机",
+        "A组分计量泵",
+        "B组分计量泵",
+        "灌封真空泵",
+        "固化加热单元"
+      ],
+      "var_refs": 6,
+      "sha256": "3adc568de570cdea5ec913f2fb9585c6bb8cab0855345c55f2784853768ff6cc",
+      "bytes": 29720,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "封装设备单元",
+          "连接",
+          "A罐搅拌电机",
+          "B罐搅拌电机",
+          "A组分计量泵"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-17.svg": {
+      "id": "eq-17",
+      "name": "绕线设备单元",
+      "group": "连接",
+      "kind": "assembly",
+      "related_process_ids": [
+        "17"
+      ],
+      "parts": [
+        "主动放线盘",
+        "绕线主轴",
+        "精密排线轴",
+        "张力补偿轴",
+        "尾座夹紧阀",
+        "剪线气阀"
+      ],
+      "var_refs": 7,
+      "sha256": "1767951e03dc3ac92a4afd50d86abf21a6156112c0136912dd5a9e7ad73a9aea",
+      "bytes": 24884,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "绕线设备单元",
+          "连接",
+          "主动放线盘",
+          "绕线主轴",
+          "精密排线轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-18.svg": {
+      "id": "eq-18",
+      "name": "清洗设备单元",
+      "group": "表面处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "18"
+      ],
+      "parts": [
+        "喷淋循环泵",
+        "超声发生器",
+        "纯水补水阀",
+        "干燥循环风机",
+        "干燥加热器",
+        "工件输送电机"
+      ],
+      "var_refs": 56,
+      "sha256": "3cd613ec0a74cadb1e240cdcb008b1dde94c11754901498bcc458d0b0b49ffd1",
+      "bytes": 34226,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "清洗设备单元",
+          "表面处理",
+          "喷淋循环泵",
+          "超声发生器",
+          "纯水补水阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-19.svg": {
+      "id": "eq-19",
+      "name": "涂覆设备单元",
+      "group": "表面处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "19"
+      ],
+      "parts": [
+        "放卷驱动",
+        "计量涂布辊",
+        "涂液计量泵",
+        "烘道循环风机",
+        "烘道加热器",
+        "收卷驱动"
+      ],
+      "var_refs": 56,
+      "sha256": "55a5e37cdb3e1dba3a16ebf1fca3283f777519da68c54e6ab86ed618f0c6d3b4",
+      "bytes": 29461,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "涂覆设备单元",
+          "表面处理",
+          "放卷驱动",
+          "计量涂布辊",
+          "涂液计量泵"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-20.svg": {
+      "id": "eq-20",
+      "name": "镀膜设备单元",
+      "group": "表面处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "20"
+      ],
+      "parts": [
+        "前级真空泵",
+        "高真空隔离阀",
+        "靶材电源",
+        "基片加热器",
+        "载台旋转电机",
+        "破空充气阀"
+      ],
+      "var_refs": 64,
+      "sha256": "2744f5efb16907e21ec2082a203c55e4ca98a7e4bac8df90cc66cc8d28ccad60",
+      "bytes": 27802,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "镀膜设备单元",
+          "表面处理",
+          "前级真空泵",
+          "高真空隔离阀",
+          "靶材电源"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-21.svg": {
+      "id": "eq-21",
+      "name": "喷涂设备单元",
+      "group": "表面处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "21"
+      ],
+      "parts": [
+        "喷涂机器人",
+        "涂料计量泵",
+        "雾化空气阀",
+        "喷房排风机",
+        "供漆温控器",
+        "喷房输送电机"
+      ],
+      "var_refs": 57,
+      "sha256": "410e4e9f58ea45fa7b31030b99d28f16d7c9d735663f3fa064f7a64c8cbe04ae",
+      "bytes": 35717,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "喷涂设备单元",
+          "表面处理",
+          "喷涂机器人",
+          "涂料计量泵",
+          "雾化空气阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-22.svg": {
+      "id": "eq-22",
+      "name": "电镀设备单元",
+      "group": "表面处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "22"
+      ],
+      "parts": [
+        "挂具提升轴",
+        "镀镍整流器",
+        "镀液循环泵",
+        "槽液加热器",
+        "终洗纯水阀",
+        "槽边排风机"
+      ],
+      "var_refs": 43,
+      "sha256": "a794b1e5fada709bc1c88748f77100496ad9cd33f5c51fd696ec2d2ef36677d4",
+      "bytes": 25589,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "电镀设备单元",
+          "表面处理",
+          "挂具提升轴",
+          "镀镍整流器",
+          "镀液循环泵"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-23.svg": {
+      "id": "eq-23",
+      "name": "钝化设备单元",
+      "group": "表面处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "23"
+      ],
+      "parts": [
+        "挂具提升轴",
+        "脱脂循环泵",
+        "钝化槽循环泵",
+        "钝化槽加热器",
+        "末洗纯水阀",
+        "干燥循环风机"
+      ],
+      "var_refs": 54,
+      "sha256": "66af15c5cc51337da673b7f8d4c6cfc10fd6f03b86bb08419f36e0b5ffb434d0",
+      "bytes": 26602,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "钝化设备单元",
+          "表面处理",
+          "挂具提升轴",
+          "脱脂循环泵",
+          "钝化槽循环泵"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-24.svg": {
+      "id": "eq-24",
+      "name": "热处理设备单元",
+      "group": "热处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "24"
+      ],
+      "parts": [
+        "炉膛加热器",
+        "炉内循环风机",
+        "气氛供给总阀",
+        "冷却水阀",
+        "冷却循环风机",
+        "炉门锁紧阀"
+      ],
+      "var_refs": 61,
+      "sha256": "14f60cec929967116dc86a505b5f5f400674570c8bca8578d7e27627339f5e19",
+      "bytes": 24521,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "热处理设备单元",
+          "热处理",
+          "炉膛加热器",
+          "炉内循环风机",
+          "气氛供给总阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-25.svg": {
+      "id": "eq-25",
+      "name": "烘烤/干燥设备单元",
+      "group": "热处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "25"
+      ],
+      "parts": [
+        "烘道输送电机",
+        "烘道加热器",
+        "热风循环风机",
+        "排湿风机",
+        "排湿风阀",
+        "出口冷却风机"
+      ],
+      "var_refs": 60,
+      "sha256": "37fbededc96ffabdf20d6b8c04631d158f9e0652569e4eb143f0433cace2cd1b",
+      "bytes": 34512,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "烘烤/干燥设备单元",
+          "热处理",
+          "烘道输送电机",
+          "烘道加热器",
+          "热风循环风机"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-26.svg": {
+      "id": "eq-26",
+      "name": "烧结设备单元",
+      "group": "热处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "26"
+      ],
+      "parts": [
+        "网带输送电机",
+        "脱脂预热加热器",
+        "高温区加热器",
+        "氮气供给阀",
+        "冷却循环泵",
+        "脱脂排胶风机"
+      ],
+      "var_refs": 55,
+      "sha256": "db4e9f6d6102dd40be7aa434307276d0cb3adad3c4186d334e2fa03d313d84bf",
+      "bytes": 36033,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "烧结设备单元",
+          "热处理",
+          "网带输送电机",
+          "脱脂预热加热器",
+          "高温区加热器"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-27.svg": {
+      "id": "eq-27",
+      "name": "退火设备单元",
+      "group": "热处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "27"
+      ],
+      "parts": [
+        "退火炉加热器",
+        "炉内循环风机",
+        "保护气总阀",
+        "水冷支路阀",
+        "外罩冷却风机",
+        "炉压排气阀"
+      ],
+      "var_refs": 63,
+      "sha256": "0442d24d96092f6b0073bf5cf0f91400592209fa10c2e167e6022284229bb396",
+      "bytes": 25267,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "退火设备单元",
+          "热处理",
+          "退火炉加热器",
+          "炉内循环风机",
+          "保护气总阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-28.svg": {
+      "id": "eq-28",
+      "name": "老化设备单元",
+      "group": "热处理",
+      "kind": "assembly",
+      "related_process_ids": [
+        "28"
+      ],
+      "parts": [
+        "老化箱加热器",
+        "老化循环风机",
+        "工位直流电源",
+        "电子负载组",
+        "箱体冷却风机",
+        "冷却排风阀"
+      ],
+      "var_refs": 104,
+      "sha256": "b446bb3b2ef83ae699c1aac10d03471799250d07cc73a293594c4719a72051e1",
+      "bytes": 33712,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "老化设备单元",
+          "热处理",
+          "老化箱加热器",
+          "老化循环风机",
+          "工位直流电源"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-29.svg": {
+      "id": "eq-29",
+      "name": "除尘设备单元",
+      "group": "分离净化",
+      "kind": "assembly",
+      "related_process_ids": [
+        "29"
+      ],
+      "parts": [
+        "除尘引风机",
+        "集气主管风阀",
+        "一组脉冲喷吹阀",
+        "二组脉冲喷吹阀",
+        "灰斗旋转卸料器",
+        "卸灰螺旋电机"
+      ],
+      "var_refs": 67,
+      "sha256": "3127d8f25cf1da41760a9e0ed8b4d6ba99d97d8c52b60fcafc28d4f1541042f9",
+      "bytes": 24068,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "除尘设备单元",
+          "分离净化",
+          "除尘引风机",
+          "集气主管风阀",
+          "一组脉冲喷吹阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-30.svg": {
+      "id": "eq-30",
+      "name": "过滤设备单元",
+      "group": "分离净化",
+      "kind": "assembly",
+      "related_process_ids": [
+        "30"
+      ],
+      "parts": [
+        "过滤供液泵",
+        "F-01进液阀",
+        "F-01出液阀",
+        "F-02进液阀",
+        "F-02出液阀",
+        "反洗供水泵"
+      ],
+      "var_refs": 94,
+      "sha256": "c5e03260177e99df2412139de8d500b0a3c19330cb827302c57380bff60881c7",
+      "bytes": 27076,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "过滤设备单元",
+          "分离净化",
+          "过滤供液泵",
+          "F-01进液阀",
+          "F-01出液阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-31.svg": {
+      "id": "eq-31",
+      "name": "水处理设备单元",
+      "group": "分离净化",
+      "kind": "assembly",
+      "related_process_ids": [
+        "31"
+      ],
+      "parts": [
+        "原水供水泵",
+        "计量加药泵",
+        "RO高压泵",
+        "产水进罐阀",
+        "浓水排放阀",
+        "膜组冲洗阀"
+      ],
+      "var_refs": 100,
+      "sha256": "747cd499e8a3093fcbb07bbb36c5d166a165e34f1144895e2505355fc47378cb",
+      "bytes": 32039,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "水处理设备单元",
+          "分离净化",
+          "原水供水泵",
+          "计量加药泵",
+          "RO高压泵"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-32.svg": {
+      "id": "eq-32",
+      "name": "VOC/废气处理设备单元",
+      "group": "分离净化",
+      "kind": "assembly",
+      "related_process_ids": [
+        "32"
+      ],
+      "parts": [
+        "废气引风机",
+        "A床进风阀",
+        "A床出风阀",
+        "B床进风阀",
+        "B床出风阀",
+        "浓度采样泵"
+      ],
+      "var_refs": 75,
+      "sha256": "2ab5a2c6dcc4fe137b0f95c6eb28ead39713b11ac62ef0de9b957df311ad3099",
+      "bytes": 26496,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "VOC/废气处理设备单元",
+          "分离净化",
+          "废气引风机",
+          "A床进风阀",
+          "A床出风阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-33.svg": {
+      "id": "eq-33",
+      "name": "搬运/输送设备单元",
+      "group": "搬运装配",
+      "kind": "assembly",
+      "related_process_ids": [
+        "33"
+      ],
+      "parts": [
+        "入口滚筒",
+        "缓冲滚筒",
+        "出口滚筒",
+        "定位挡停阀",
+        "移载升降轴",
+        "移载电机"
+      ],
+      "var_refs": 41,
+      "sha256": "7f63099abde057fb918f43d929d841fb9492ef27e793baeb7484bca9285a2cad",
+      "bytes": 32190,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "搬运/输送设备单元",
+          "搬运装配",
+          "入口滚筒",
+          "缓冲滚筒",
+          "出口滚筒"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-34.svg": {
+      "id": "eq-34",
+      "name": "装配设备单元",
+      "group": "搬运装配",
+      "kind": "assembly",
+      "related_process_ids": [
+        "34"
+      ],
+      "parts": [
+        "取料机械手",
+        "回转台驱动",
+        "压装轴",
+        "锁附主轴",
+        "螺钉供料器",
+        "治具夹紧阀"
+      ],
+      "var_refs": 45,
+      "sha256": "c26e5c33de76ed1683dfefc25f333844fe9ea599e3659272bebdcc363061dd90",
+      "bytes": 29597,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "装配设备单元",
+          "搬运装配",
+          "取料机械手",
+          "回转台驱动",
+          "压装轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-35.svg": {
+      "id": "eq-35",
+      "name": "上下料设备单元",
+      "group": "搬运装配",
+      "kind": "assembly",
+      "related_process_ids": [
+        "35"
+      ],
+      "parts": [
+        "上下料机械手",
+        "原料夹爪阀",
+        "成品夹爪阀",
+        "托盘索引轴",
+        "机床门轴",
+        "工件吹屑阀"
+      ],
+      "var_refs": 46,
+      "sha256": "e643082763b2b1bb797849d132a891d90927748dcd085dd9581b8de4faa4e8eb",
+      "bytes": 21896,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "上下料设备单元",
+          "搬运装配",
+          "上下料机械手",
+          "原料夹爪阀",
+          "成品夹爪阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-36.svg": {
+      "id": "eq-36",
+      "name": "码垛设备单元",
+      "group": "搬运装配",
+      "kind": "assembly",
+      "related_process_ids": [
+        "36"
+      ],
+      "parts": [
+        "码垛机器人",
+        "箱体输送机",
+        "抓手真空泵",
+        "托盘升降轴",
+        "箱体对中阀",
+        "满垛输送机"
+      ],
+      "var_refs": 20,
+      "sha256": "58444ff3adb98d86ed5ad457292910a1c10f62ebd9d4f1abd30407867cfda1ec",
+      "bytes": 24789,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "码垛设备单元",
+          "搬运装配",
+          "码垛机器人",
+          "箱体输送机",
+          "抓手真空泵"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-37.svg": {
+      "id": "eq-37",
+      "name": "检测/量测设备单元",
+      "group": "检测",
+      "kind": "assembly",
+      "related_process_ids": [
+        "37"
+      ],
+      "parts": [
+        "测量X轴",
+        "测量Y轴",
+        "测量Z轴",
+        "测头采样",
+        "工件夹紧阀",
+        "结果分选轴"
+      ],
+      "var_refs": 19,
+      "sha256": "8d140ac276e815077c3e6350ac10b998518cdfe65c13220c3ad21b2a0b07f792",
+      "bytes": 13220,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "检测/量测设备单元",
+          "检测",
+          "测量X轴",
+          "测量Y轴",
+          "测量Z轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-38.svg": {
+      "id": "eq-38",
+      "name": "视觉检测设备单元",
+      "group": "检测",
+      "kind": "assembly",
+      "related_process_ids": [
+        "38"
+      ],
+      "parts": [
+        "检测输送机",
+        "顶视采图",
+        "侧视采图",
+        "环形光源",
+        "背光光源",
+        "剔除气缸阀"
+      ],
+      "var_refs": 34,
+      "sha256": "8b1d9c4018d7637bed0467dd092f78e563df712e6b3991e545a26f12ccd9c2fd",
+      "bytes": 28968,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "视觉检测设备单元",
+          "检测",
+          "检测输送机",
+          "顶视采图",
+          "侧视采图"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-39.svg": {
+      "id": "eq-39",
+      "name": "X光检测设备单元",
+      "group": "检测",
+      "kind": "assembly",
+      "related_process_ids": [
+        "39"
+      ],
+      "parts": [
+        "入腔输送机",
+        "出腔输送机",
+        "检测载台轴",
+        "屏蔽门轴",
+        "射线源控制",
+        "平板采集"
+      ],
+      "var_refs": 28,
+      "sha256": "7e8bded7a3cdb12236ed15950008b779fed98e04bbf47d4725e426639f4ac939",
+      "bytes": 21721,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "X光检测设备单元",
+          "检测",
+          "入腔输送机",
+          "出腔输送机",
+          "检测载台轴"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-40.svg": {
+      "id": "eq-40",
+      "name": "气密检测设备单元",
+      "group": "检测",
+      "kind": "assembly",
+      "related_process_ids": [
+        "40"
+      ],
+      "parts": [
+        "治具夹紧阀",
+        "充气阀",
+        "测试隔离阀",
+        "排气阀",
+        "气密仪采样",
+        "参考腔切换阀"
+      ],
+      "var_refs": 49,
+      "sha256": "bad315ac5b8c185dc4dca2391c8ceffd19544ec56012b61a6b53e1e91a975a2a",
+      "bytes": 18912,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "气密检测设备单元",
+          "检测",
+          "治具夹紧阀",
+          "充气阀",
+          "测试隔离阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-41.svg": {
+      "id": "eq-41",
+      "name": "温控/制冷设备单元",
+      "group": "环境控制",
+      "kind": "assembly",
+      "related_process_ids": [
+        "41"
+      ],
+      "parts": [
+        "压缩机",
+        "冷水循环泵",
+        "冷凝风机",
+        "电子膨胀阀",
+        "冷水旁通阀",
+        "供水调节阀"
+      ],
+      "var_refs": 55,
+      "sha256": "340213e0de5c8c96a8aad94ccc6154d30bb0ce16459830d4b59c1329fb401037",
+      "bytes": 26361,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "温控/制冷设备单元",
+          "环境控制",
+          "压缩机",
+          "冷水循环泵",
+          "冷凝风机"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-42.svg": {
+      "id": "eq-42",
+      "name": "洁净设备单元",
+      "group": "环境控制",
+      "kind": "assembly",
+      "related_process_ids": [
+        "42"
+      ],
+      "parts": [
+        "送风机",
+        "回风机",
+        "新风调节阀",
+        "回风调节阀",
+        "表冷水阀",
+        "再热单元"
+      ],
+      "var_refs": 28,
+      "sha256": "859a8bd9193a467adf2eb486bcb0f40b39a13d754be44746fc000c41b09cacd0",
+      "bytes": 15738,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "洁净设备单元",
+          "环境控制",
+          "送风机",
+          "回风机",
+          "新风调节阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "eq-43.svg": {
+      "id": "eq-43",
+      "name": "真空设备单元",
+      "group": "环境控制",
+      "kind": "assembly",
+      "related_process_ids": [
+        "43"
+      ],
+      "parts": [
+        "前级泵",
+        "分子泵",
+        "粗抽阀",
+        "高真空阀",
+        "破空阀",
+        "泵组冷却水阀"
+      ],
+      "var_refs": 102,
+      "sha256": "5bbeb04f566f03a31249e06f3cb82644e8191baf177bc00dd7677e6eb346ee9b",
+      "bytes": 24300,
+      "semantic_role": "整机静态外观：适合设备详情 / 图鉴 / 资产清单，不含运行状态，不能表达『哪台在跑、哪台故障』，不适合当主监控画面",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "真空设备单元",
+          "环境控制",
+          "前级泵",
+          "分子泵",
+          "粗抽阀"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part01.svg": {
+      "id": "part01",
+      "name": "伺服电机",
+      "group": "动力执行",
+      "kind": "part",
+      "related_process_ids": [
+        "02",
+        "04",
+        "06",
+        "08",
+        "11",
+        "17",
+        "33"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "b7a22903b3339ae4e8145e53d318aefa20022ba1159081fc9a8007df25cb7b57",
+      "bytes": 5195,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "伺服电机",
+          "动力执行"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part02.svg": {
+      "id": "part02",
+      "name": "离心泵组",
+      "group": "流体单元",
+      "kind": "part",
+      "related_process_ids": [
+        "18",
+        "29",
+        "30",
+        "31",
+        "41"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "35f7ca9c60ffbb3e743c692c6435856bdcb6a99bf7400f5b1c86bca7e7aa5639",
+      "bytes": 6670,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "离心泵组",
+          "流体单元"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part03.svg": {
+      "id": "part03",
+      "name": "液压油缸",
+      "group": "动力执行",
+      "kind": "part",
+      "related_process_ids": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "13"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "f0ab5e5d8fe7364c98460f83216af348fab295268981fb16f6b18c9f34711dda",
+      "bytes": 4333,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "液压油缸",
+          "动力执行"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part04.svg": {
+      "id": "part04",
+      "name": "直线滑台",
+      "group": "动力执行",
+      "kind": "part",
+      "related_process_ids": [
+        "02",
+        "07",
+        "10",
+        "14",
+        "15",
+        "17",
+        "37"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "37e3f15046368c162e79166d72c8fe1f822d86b217ed68d4e0cb555c46853fa3",
+      "bytes": 6833,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "直线滑台",
+          "动力执行"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part05.svg": {
+      "id": "part05",
+      "name": "电动调节阀",
+      "group": "阀门管件",
+      "kind": "part",
+      "related_process_ids": [
+        "18",
+        "20",
+        "21",
+        "30",
+        "31",
+        "41",
+        "43"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "8fe587a98854f8864fd35d30301fee9abc992d2ef317a7cf0bafbf056a42b934",
+      "bytes": 4042,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "电动调节阀",
+          "阀门管件"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part06.svg": {
+      "id": "part06",
+      "name": "手动球阀",
+      "group": "阀门管件",
+      "kind": "part",
+      "related_process_ids": [
+        "18",
+        "23",
+        "29",
+        "30",
+        "31",
+        "43"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "6880279dc19386d54ef518a12e319a30f12a65f83af5d208cbf4948da76e9c46",
+      "bytes": 3508,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "手动球阀",
+          "阀门管件"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part07.svg": {
+      "id": "part07",
+      "name": "压力仪表",
+      "group": "检测仪表",
+      "kind": "part",
+      "related_process_ids": [
+        "01",
+        "04",
+        "05",
+        "20",
+        "30",
+        "40",
+        "43"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "98b1cb92a544ebae8a325d0f9da21394a420e53a85d74a12c4e134ae94942129",
+      "bytes": 3336,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "压力仪表",
+          "检测仪表"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part08.svg": {
+      "id": "part08",
+      "name": "温度变送器",
+      "group": "检测仪表",
+      "kind": "part",
+      "related_process_ids": [
+        "03",
+        "04",
+        "18",
+        "24",
+        "25",
+        "26",
+        "41"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "ac5da13a395e45e1e1115f6f587bea6fe736addff8abdaa0912c21a576c57230",
+      "bytes": 3795,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "温度变送器",
+          "检测仪表"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part09.svg": {
+      "id": "part09",
+      "name": "光电传感器",
+      "group": "检测仪表",
+      "kind": "part",
+      "related_process_ids": [
+        "01",
+        "06",
+        "07",
+        "10",
+        "33",
+        "35",
+        "36"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "3c9a8447b3bde5f0a47952d9dce18587b265d1cd78560425b73dc87653b45803",
+      "bytes": 3793,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "光电传感器",
+          "检测仪表"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part10.svg": {
+      "id": "part10",
+      "name": "工业相机",
+      "group": "检测仪表",
+      "kind": "part",
+      "related_process_ids": [
+        "10",
+        "15",
+        "37",
+        "38",
+        "39"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "aee0a218890fdf3712a7cc90fe99e98f9e5d6f572930cc00973911961eb9845b",
+      "bytes": 3727,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "工业相机",
+          "检测仪表"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part11.svg": {
+      "id": "part11",
+      "name": "滚筒输送机",
+      "group": "搬运部件",
+      "kind": "part",
+      "related_process_ids": [
+        "01",
+        "06",
+        "18",
+        "25",
+        "33",
+        "35",
+        "36"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "980951bf96b217656d1e5eae8bf6120a053b919aa4fbeba1b4156d91c382dd45",
+      "bytes": 7204,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "滚筒输送机",
+          "搬运部件"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part12.svg": {
+      "id": "part12",
+      "name": "六轴机器人",
+      "group": "搬运部件",
+      "kind": "part",
+      "related_process_ids": [
+        "05",
+        "09",
+        "12",
+        "21",
+        "34",
+        "35",
+        "36"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "fd0619a6c5e1cd4587a3d4b52240f13cba367eaf22dab3ad1089c06962d3c502",
+      "bytes": 6338,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "六轴机器人",
+          "搬运部件"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part13.svg": {
+      "id": "part13",
+      "name": "压力过滤器",
+      "group": "流体单元",
+      "kind": "part",
+      "related_process_ids": [
+        "18",
+        "23",
+        "29",
+        "30",
+        "31"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "bd1129270e172a832e8824af89232527671a5930eb78f068196efd21a75ccd47",
+      "bytes": 5177,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "压力过滤器",
+          "流体单元"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part14.svg": {
+      "id": "part14",
+      "name": "真空泵",
+      "group": "流体单元",
+      "kind": "part",
+      "related_process_ids": [
+        "16",
+        "20",
+        "40",
+        "43"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "1132e42caa1cb225dc905acd655fa4e00ac71133f1c35fb56e8cb9b2cadee45b",
+      "bytes": 6820,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "真空泵",
+          "流体单元"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part15.svg": {
+      "id": "part15",
+      "name": "板式换热器",
+      "group": "热工部件",
+      "kind": "part",
+      "related_process_ids": [
+        "19",
+        "24",
+        "25",
+        "27",
+        "41"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "01b6d26f735287024e8c3d1d5173afad449e5183845497ef9e424d51295eb558",
+      "bytes": 5707,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "板式换热器",
+          "热工部件"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part16.svg": {
+      "id": "part16",
+      "name": "加热组件",
+      "group": "热工部件",
+      "kind": "part",
+      "related_process_ids": [
+        "03",
+        "04",
+        "16",
+        "24",
+        "25",
+        "26",
+        "28"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "8803f5f08733431a3cf6687275ae713c97825f9bcc55d04a10b65da8d796d050",
+      "bytes": 4214,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "加热组件",
+          "热工部件"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part17.svg": {
+      "id": "part17",
+      "name": "离心风机",
+      "group": "热工部件",
+      "kind": "part",
+      "related_process_ids": [
+        "18",
+        "21",
+        "24",
+        "25",
+        "26",
+        "28",
+        "29",
+        "32",
+        "42"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "a22e566385e4b1bcd6835f6e2aa5ccab2bb08859c930c83c0c26f1d7fec7ffa9",
+      "bytes": 6328,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "离心风机",
+          "热工部件"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    },
+    "part18.svg": {
+      "id": "part18",
+      "name": "控制柜",
+      "group": "电气部件",
+      "kind": "part",
+      "related_process_ids": [
+        "01",
+        "04",
+        "10",
+        "15",
+        "18",
+        "28",
+        "31",
+        "35",
+        "43"
+      ],
+      "parts": null,
+      "var_refs": 2,
+      "sha256": "9623c9a8a1630315638373d484fb5b8c99057b30bdb3ccd960f012f15636c9e9",
+      "bytes": 4962,
+      "semantic_role": "可复用通用单元：可单独嵌入自绘场景，不必整套引用整机图",
+      "haiwell_selection_intent": {
+        "query_terms": [
+          "控制柜",
+          "电气部件"
+        ],
+        "lookup_chain": "picture_library.py lookup/vector/export → picture_autoplace.py autoplace --apply",
+        "runtime_use": "none",
+        "svgdata_injection": false,
+        "variable_binding": "unbound",
+        "note": "浏览器 SVG 只作语义与画风研究；海为侧设备图一律走原厂 PNG 图库，落 Shape + picture + is_part，rect 等于 PNG 像素尺寸"
+      }
+    }
+  }
+}

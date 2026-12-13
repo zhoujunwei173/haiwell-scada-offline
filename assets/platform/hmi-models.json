@@ -1,0 +1,47 @@
+{
+  "schema": "haiwell-hmi-models/1.0",
+  "updated": "2026-12-08",
+  "supported_canvases": [
+    { "width": 1024, "height": 600, "family": "A7 / A7 Pro" },
+    { "width": 1280, "height": 800, "family": "A10 / A10 Pro" },
+    { "width": 1920, "height": 1080, "family": "A15 / A15 Pro" }
+  ],
+  "engineering_payload_canvas": {
+    "width": 1024,
+    "height": 600,
+    "note": "Baseline captured templates use 1024x600 (board_shape captured at 1280x800). Toolchain dynamically emits native 1024x600, 1280x800, or 1920x1080 root <svg> and geometry matching the user-requested HMI model/resolution."
+  },
+  "native_acceptance": "unverified",
+  "families": [
+    {
+      "family": "A7 / A7 Pro",
+      "models": ["A7", "A7 Pro", "A7-G", "A7-W", "A7-G/W", "A7-GP", "A7-EP", "A7-EW"],
+      "screen_inch": 7.0,
+      "panel_type": "TFT",
+      "resolution": { "width": 1024, "height": 600 },
+      "aspect_ratio": "128:75 (~16:9.375)",
+      "payload_canvas_match": "native_1to1",
+      "design_notes": "原生 1024x600 点对点输出；7 寸物理屏较小，严格守住 48x48 触摸目标与字号 pt/px 换算，避免单页信息过密。"
+    },
+    {
+      "family": "A10 / A10 Pro",
+      "models": ["A10", "A10 Pro", "A10-G", "A10-W", "A10-G/W", "A10-EP", "A10-EW"],
+      "screen_inch": 10.1,
+      "panel_type": "TFT",
+      "resolution": { "width": 1280, "height": 800 },
+      "aspect_ratio": "16:10",
+      "payload_canvas_match": "native_1to1",
+      "design_notes": "原生 1280x800 点对点输出（16:10），直接写入 project.json canvas 与 svgdata 根标签，粘贴进 1280x800 画布 1:1 铺满；副标题不出现屏型。"
+    },
+    {
+      "family": "A15 / A15 Pro",
+      "models": ["A15", "A15 Pro", "A15-G", "A15-W", "A15-G/W", "A15-EP", "A15-EW"],
+      "screen_inch": 15.6,
+      "panel_type": "TFT",
+      "resolution": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "payload_canvas_match": "native_1to1",
+      "design_notes": "原生 1920x1080 点对点输出（16:9），直接写入 project.json canvas 与 svgdata 根标签，高清底图与拆件保持 rect 与 PNG 像素 1:1 一致；副标题不出现屏型。"
+    }
+  ]
+}

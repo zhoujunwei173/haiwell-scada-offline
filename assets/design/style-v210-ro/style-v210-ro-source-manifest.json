@@ -1,0 +1,415 @@
+{
+  "schema": "haiwell-scada-import/style-v210-ro-source-manifest/1.0",
+  "source_package": "HMI-V210-RO-water-5page-20261105-r4-startupfix",
+  "source_origin": "WinRAR temp extraction (volatile) -> workspace copy",
+  "external_full_copy": "D:\\WORKBUDDY储存\\2026-11-10-15-13-42\\v210-ro-reference",
+  "archive": "../../style-v210-ro-source.zip",
+  "archive_format": "ZIP/deflate, entry names are package-relative POSIX paths, bytes preserved",
+  "file_count": 75,
+  "total_bytes": 1410019,
+  "files": [
+    {
+      "path": "branding.json",
+      "bytes": 670,
+      "sha256": "eea026ed530100734d0dd6891efed1a7855489a3b5c5990cdd628f61f9457b02"
+    },
+    {
+      "path": "build_project.py",
+      "bytes": 19329,
+      "sha256": "5a202bcbe80ac5ffce5ce8600d3ec0705407a3407a8c8518867a9538d4d6f8bc"
+    },
+    {
+      "path": "checks/browser-report.json",
+      "bytes": 271138,
+      "sha256": "bcece50a361c88338ed275c1da5a3a6a20843c126309f79305230a9d305f83a3"
+    },
+    {
+      "path": "checks/flow-and-atlas.json",
+      "bytes": 605,
+      "sha256": "c58588030560288d828319d9131e8c66d5fd70776a629d6193a5ac55d4899f5f"
+    },
+    {
+      "path": "checks/ownership-and-ports.json",
+      "bytes": 1335,
+      "sha256": "ec20862054f3d8b542aec4cbc066f494aa2c432ec16bab03fce3e459bd314b4b"
+    },
+    {
+      "path": "checks/startup-portability-report.json",
+      "bytes": 4640,
+      "sha256": "a421842116062a3f4a63918a8bcd2be33b9bf27e08988e7b491aa5f32425c1ad"
+    },
+    {
+      "path": "component-inventory.json",
+      "bytes": 134403,
+      "sha256": "bf7b8fe7f12df97c3ddf4ff1d53b058521cdc2fe44b544d3c0414b922990f841"
+    },
+    {
+      "path": "equipment/feed_pump.svg",
+      "bytes": 2080,
+      "sha256": "3d5d94609f57e53b9198b9b3fae2d17b50c038f9b86a5400e35c039878f11005"
+    },
+    {
+      "path": "equipment/flush_valve.svg",
+      "bytes": 1478,
+      "sha256": "256d6760a4a5df8f7acfcca024c64058390ab66dea04c5de9513eada48458f3b"
+    },
+    {
+      "path": "equipment/hp_pump.svg",
+      "bytes": 1751,
+      "sha256": "f0616e73c0e295bc226f2b1f121bed1160b73e2b20c9cd784c676843c4169789"
+    },
+    {
+      "path": "equipment/inlet_valve.svg",
+      "bytes": 1478,
+      "sha256": "173f4297c4cec886fe5ed9e2331ac8d490df04c289a24ed2ba134fb8a4fa9be7"
+    },
+    {
+      "path": "equipment/pre_filter.svg",
+      "bytes": 1732,
+      "sha256": "5fc0baa6fc06fced3f529fe2f19e44638828b6c71229770529c76ee4e0fae070"
+    },
+    {
+      "path": "equipment/product_tank.svg",
+      "bytes": 1963,
+      "sha256": "508b69f1c8e09bcd5cef8017e985629015744c63630b00b700f1481e785409db"
+    },
+    {
+      "path": "equipment/raw_tank.svg",
+      "bytes": 1935,
+      "sha256": "b27479b5bdb81d7a91fde904756a0d6b833232564579eb7d810e31883135c181"
+    },
+    {
+      "path": "equipment/ro_membrane.svg",
+      "bytes": 2466,
+      "sha256": "8e2df231f5c337990e7be1ec4a1c313732a20d0688825804fc3f11fa22cd9003"
+    },
+    {
+      "path": "equipment-atlas.html",
+      "bytes": 3176,
+      "sha256": "c8392e2a0b287bfb42e4363f76cf165ad8b6619c6f989da60bd46cd6a4db64f5"
+    },
+    {
+      "path": "equipment-catalog.json",
+      "bytes": 15816,
+      "sha256": "7918019f2e03d1d25e75ab956fcf5a8baa04d609437bfe45107ea79814d22439"
+    },
+    {
+      "path": "finalize_review.py",
+      "bytes": 5611,
+      "sha256": "090c0cbb83e7dea906321011b9270b6bdd2fe83af5f8896e68e39008b6fbecf8"
+    },
+    {
+      "path": "index.html",
+      "bytes": 3099,
+      "sha256": "7f58b78fbc1c45d2344e317543047839598686a7fe9001da637ed209267b0b03"
+    },
+    {
+      "path": "launch_editor.py",
+      "bytes": 2849,
+      "sha256": "01f660d95af4f7944e1d3066db4a388732d1c4e5e3e0b588169642e5c9e65086"
+    },
+    {
+      "path": "models/io.json",
+      "bytes": 68246,
+      "sha256": "90b010e7e156f61c3e70296be5ea0b7267d6a71dd333ae71211f58489cef477e"
+    },
+    {
+      "path": "models/maintenance.json",
+      "bytes": 43776,
+      "sha256": "28a4185f93a3783a91038d4ff140b4e03f5b412a6119c9ee81bbca8327cbfbdd"
+    },
+    {
+      "path": "models/manual.json",
+      "bytes": 56280,
+      "sha256": "12e92f45f7a13e235b31d1c08990a5eff941bf8eea638c002ab9e85724ee3bdf"
+    },
+    {
+      "path": "models/overview.json",
+      "bytes": 70113,
+      "sha256": "15129ce4eb6d224cd8831249e0d493f59c9dc95729e1fe54bb99ff21029d2794"
+    },
+    {
+      "path": "models/parameters.json",
+      "bytes": 45524,
+      "sha256": "562a6b56e4bc5cb1c844185c413d9b4b3c5b21b3602900aaac3ecf2c6fc996f9"
+    },
+    {
+      "path": "models.js",
+      "bytes": 211287,
+      "sha256": "9a5e5d74ca31a5a0ec1b45da257b64f7bda6dfae7b3bacf30817059b42f07837"
+    },
+    {
+      "path": "pages.json",
+      "bytes": 648,
+      "sha256": "d0c871bfb113a8c445bed7a715da48f4b6f26aaeae55e20b935c556b74396bff"
+    },
+    {
+      "path": "preview.css",
+      "bytes": 5857,
+      "sha256": "c4cfa6d1414eee57d97a8f9e8f3fb8f5d8dac84dece9836fcfc62b07ffadb731"
+    },
+    {
+      "path": "preview.js",
+      "bytes": 18469,
+      "sha256": "c316338d25f2e8d0d7502a781099bf9d349859a0af873ded3e987ddba95b174e"
+    },
+    {
+      "path": "process-flow.html",
+      "bytes": 1335,
+      "sha256": "5e8f8e177add9375fcab846a7cb70a5d8c341cd86e787f7fead74f64cd60deba"
+    },
+    {
+      "path": "project-brief.md",
+      "bytes": 1572,
+      "sha256": "0dc25a3f07cf0f4ed47d94b575254f3c13c223c3a2079d48b2263e8156583ddb"
+    },
+    {
+      "path": "project-workflow.json",
+      "bytes": 2351,
+      "sha256": "db0e803a040a1126cf917a6631566215eb74f776e786bed105cefbf4a17d66bd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5103,
+      "sha256": "2d6c19a24e6a5c972c66ba158e43ed41e91264464efc0480c65ff9187c6fd9c0"
+    },
+    {
+      "path": "render-environment.json",
+      "bytes": 1887,
+      "sha256": "0760db3ac5ea613f605fbff9d547ad752bb3711e9efe9916714f0bc921650a8f"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 17,
+      "sha256": "a6aa4945334d7e5c05151676e8dfca726780a9e4d154310a34df06f4137f1c92"
+    },
+    {
+      "path": "reuse-record.json",
+      "bytes": 608,
+      "sha256": "7d2833fd8d0b5f1e7c9d79d1c7bf832d5db0b0c78906f334ffdc51de04d5629e"
+    },
+    {
+      "path": "review-file-manifest.json",
+      "bytes": 12543,
+      "sha256": "0fcd3d5bec7d5b7413308027b43ccc52e516f6a770cdeb85c7093e8716621186"
+    },
+    {
+      "path": "runtime/editor-kit/app.js",
+      "bytes": 10505,
+      "sha256": "c3e1e8c3ace0cb4e6f7a527bf660d478f3d6e9b80c5077939d8111d02a086e1a"
+    },
+    {
+      "path": "runtime/editor-kit/asset_cache.js",
+      "bytes": 1228,
+      "sha256": "e2f6d2e23dde867e73beb17fdb13dadc2a2ef875bf3aaf7f2fca58b2f1400810"
+    },
+    {
+      "path": "runtime/editor-kit/asset_store.py",
+      "bytes": 907,
+      "sha256": "049701a5dc1b0a12e6275de1b8335ad42f4af59936ba8144fe67b97f3cde063d"
+    },
+    {
+      "path": "runtime/editor-kit/clipboard_win.py",
+      "bytes": 2847,
+      "sha256": "15ee47960e92e64af95b46efa497719a913f8931d791185f58a89f29992ab4da"
+    },
+    {
+      "path": "runtime/editor-kit/codec-guard.json",
+      "bytes": 1027,
+      "sha256": "e232ac9b4173046e4011779c74e2966f2fc20d229c1a8dd9d1930e4f040db4c9"
+    },
+    {
+      "path": "runtime/editor-kit/control_schema.py",
+      "bytes": 2741,
+      "sha256": "d01acf93923ce5b19002d6e5ef52024cac970acec136e7ea8bc59b719a494cba"
+    },
+    {
+      "path": "runtime/editor-kit/editor.js",
+      "bytes": 9794,
+      "sha256": "dabc983c3ff3e8ce3d3db556091b2bd362006cbd646c0dfd8a4134673f7c2592"
+    },
+    {
+      "path": "runtime/editor-kit/extended_native.py",
+      "bytes": 12637,
+      "sha256": "e306a428afe99b3b3037cc40415f3937045060e1d6be68e4712cb979860a73e4"
+    },
+    {
+      "path": "runtime/editor-kit/extra_controls.js",
+      "bytes": 9380,
+      "sha256": "1cc2f3792171816a1ba773852d0d1e3c92e0833d6fb5b8b40a5824ce386f7ea2"
+    },
+    {
+      "path": "runtime/editor-kit/index.html",
+      "bytes": 6809,
+      "sha256": "15e7e9ba84f25834724554df508755558cb6132e9a5256e572f464a429044421"
+    },
+    {
+      "path": "runtime/editor-kit/model_editor.py",
+      "bytes": 7290,
+      "sha256": "988110ac3880d7a4ef2f1ce8ff7156cb0c3cd084189cfa19cc39bb7ea8f392f3"
+    },
+    {
+      "path": "runtime/editor-kit/model_validation.py",
+      "bytes": 5458,
+      "sha256": "c9cb683e85aec555481a4ec6a3489f5129edc4bacbe5988608df060f8e50d9bb"
+    },
+    {
+      "path": "runtime/editor-kit/native-structures.json",
+      "bytes": 21425,
+      "sha256": "f2dc32b44de3cde7d18d5bc997d9db3a709febec5986b1a46c7125cc44168f5e"
+    },
+    {
+      "path": "runtime/editor-kit/native_adapter.py",
+      "bytes": 17024,
+      "sha256": "739738dcee4223ed8daec1706cc38a31c15f31928b575273da11d8b631bbb438"
+    },
+    {
+      "path": "runtime/editor-kit/native_codec/mcs_button_control.py",
+      "bytes": 14429,
+      "sha256": "2d408d21ecaf30b43b368d60b1dcd1647f68022e5994275af913a7fe2b1cb888"
+    },
+    {
+      "path": "runtime/editor-kit/native_codec/mcs_input_text.py",
+      "bytes": 13963,
+      "sha256": "115529ad56fdc3460efd780e112c8f405e36c0a27035a91b45f24160eadd4a02"
+    },
+    {
+      "path": "runtime/editor-kit/native_codec/mcs_window_archive.py",
+      "bytes": 7445,
+      "sha256": "551222ad4a871ec493082eb354ff5b8c10ac61a36f01a642c3c0663330437ed7"
+    },
+    {
+      "path": "runtime/editor-kit/native_codec/native_capabilities.py",
+      "bytes": 227,
+      "sha256": "4e0cb0ab4466245a84edd2b2a9145cdf1f1e38c0b428432ab4f03438d1404861"
+    },
+    {
+      "path": "runtime/editor-kit/native_codec/native_numeric.py",
+      "bytes": 6675,
+      "sha256": "52d76d3eb47307e78cce9086827bf3c8ed89b964827f28cd0041cf29ceeb249b"
+    },
+    {
+      "path": "runtime/editor-kit/native_codec/native_picture_control.py",
+      "bytes": 2904,
+      "sha256": "9b34d5d63b2a7faba74368fa3405052d6dd6efbe458922e01fa891e6baae1f08"
+    },
+    {
+      "path": "runtime/editor-kit/native_codec/native_support.py",
+      "bytes": 135,
+      "sha256": "916965485755ecac46c2aa71b283d31ac72fcc13fa52be4b20f64957fa5689ad"
+    },
+    {
+      "path": "runtime/editor-kit/native_codec/native_ui_style.py",
+      "bytes": 5914,
+      "sha256": "b78d4f791a891a51ad422dbdee297aa4265336506d041e46c736116cada8be45"
+    },
+    {
+      "path": "runtime/editor-kit/native_codec/原生界面样式.py",
+      "bytes": 16975,
+      "sha256": "4aa61299fef9af12355fce3e64699ec06c2cfd294f70d3c3c7a0f071178bda8b"
+    },
+    {
+      "path": "runtime/editor-kit/page_catalog.py",
+      "bytes": 1951,
+      "sha256": "46f6040bd80292d6571401886ab6c64795b9408c9895d25d7d572dacfbea1bae"
+    },
+    {
+      "path": "runtime/editor-kit/runtime_context.py",
+      "bytes": 4868,
+      "sha256": "1a32b1dad7658b4c10e1608d50c3001c76d98b78e3b9765166c20e3a1e969706"
+    },
+    {
+      "path": "runtime/editor-kit/server.py",
+      "bytes": 9413,
+      "sha256": "401bc9bea55bda13256c17aac2380eb28c3a006f149fee4d17dc0058604a03cf"
+    },
+    {
+      "path": "runtime/editor-kit/static_adapter.py",
+      "bytes": 5974,
+      "sha256": "b52c08478a94ebfe4d739de6a37e6695d74a84a50bd70e6d1675d88fbba00b98"
+    },
+    {
+      "path": "runtime/editor-kit/style.css",
+      "bytes": 7367,
+      "sha256": "4415bdfca2de2434ef75f9e2a7c0181ec76b3615f74339b32a8eacdf3bcd36f8"
+    },
+    {
+      "path": "runtime/editor-kit/window_adapter.py",
+      "bytes": 5100,
+      "sha256": "b175f7b0bcafbbcc135c9d1cc6964048a0d9fded7a8848e5e9d28c6d5dbdeeb6"
+    },
+    {
+      "path": "runtime/editor-kit/windows.js",
+      "bytes": 6711,
+      "sha256": "dfc5f4a58f1e1fe8653c483240831e5f7592e92e6cf6c0d4975a6e09503d544c"
+    },
+    {
+      "path": "runtime/source-checksums.json",
+      "bytes": 3570,
+      "sha256": "7cfd0af88cc43511c52e660c8648ea48cece51e0b663bd956e067518c4606cfd"
+    },
+    {
+      "path": "session/session.json",
+      "bytes": 193,
+      "sha256": "48fe356d51e6aa6722b3cb9faa58a1263ba29c518683a95310195538a4d5df13"
+    },
+    {
+      "path": "source/equipment.py",
+      "bytes": 11337,
+      "sha256": "a79a2be178a0957fbc0bbe74780c1fa7903bcadcf89c4e9a83988e1370b8486c"
+    },
+    {
+      "path": "source-element-inventory.json",
+      "bytes": 132138,
+      "sha256": "2f966f63ce405a4e048092a803febacb3906e110d35d0fb359295fd5078ba190"
+    },
+    {
+      "path": "verify_browser.cjs",
+      "bytes": 12571,
+      "sha256": "c37ef31bcd9efb435aed1171740f8c77114da2fb217b78963d0e736d3788dfeb"
+    },
+    {
+      "path": "verify_startup.cjs",
+      "bytes": 3157,
+      "sha256": "fbef10eb4d5cc20704edf590e9d90355325a706598cf4f3c87d7a563ab52fb08"
+    },
+    {
+      "path": "启动编辑器.cmd",
+      "bytes": 2149,
+      "sha256": "85fd3a77ffde0d260e0b83f0b0dcffe55eae7d2f2e4f6e2eb31d9b32ca129c36"
+    },
+    {
+      "path": "启动说明.md",
+      "bytes": 2611,
+      "sha256": "16ca7cd63030733afd4372fe451823a3fd57961f2d6ccb187b332110c89d1928"
+    }
+  ],
+  "plaintext_exclusions": {
+    "reason": "These files contain the literal name of another configuration platform. The skill's purity gate forbids that vocabulary in plaintext deliverable files, so the full package is stored as a byte-exact ZIP archive instead; no source byte was modified.",
+    "files": [
+      "checks/browser-report.json",
+      "README.md",
+      "runtime/editor-kit/app.js",
+      "runtime/editor-kit/clipboard_win.py",
+      "runtime/editor-kit/editor.js",
+      "runtime/editor-kit/extra_controls.js",
+      "runtime/editor-kit/index.html",
+      "runtime/editor-kit/native_codec/mcs_window_archive.py",
+      "runtime/editor-kit/server.py",
+      "runtime/editor-kit/window_adapter.py",
+      "runtime/editor-kit/windows.js",
+      "启动说明.md"
+    ]
+  },
+  "plain_svg_copies": [
+    "equipment/feed_pump.svg",
+    "equipment/flush_valve.svg",
+    "equipment/hp_pump.svg",
+    "equipment/inlet_valve.svg",
+    "equipment/pre_filter.svg",
+    "equipment/product_tank.svg",
+    "equipment/raw_tank.svg",
+    "equipment/ro_membrane.svg"
+  ],
+  "coverage": "all 75 files hashed and parsed; 369 components, 241 inline SVGs, 8 masters, 9 screenshots visually reviewed; no sampling"
+}

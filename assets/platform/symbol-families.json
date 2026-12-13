@@ -1,0 +1,576 @@
+[
+  {
+    "seq": "000093",
+    "control": "TxtBlock_2",
+    "record": {
+      "SymbolGroupId": "shap001",
+      "GroupConfig": {
+        "0": "shap001_0"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#C1A075",
+          "HWBackColor3": "#ABC327",
+          "HWBorderLightColor": "#FFFFFF",
+          "HWBorderDarkColor": "#666666"
+        }
+      },
+      "StateCount": 1,
+      "SymbolType": "svg",
+      "ID": 81,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000122",
+    "control": "FunBtn_1",
+    "record": {
+      "SymbolGroupId": "btn207",
+      "GroupConfig": {
+        "0": "btn207_0",
+        "1": "btn207_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor": "#DB9019",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        },
+        "1": {
+          "HWBackColor": "#EACF02",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 105,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000150",
+    "control": "TxtBlock_1",
+    "record": {
+      "SymbolGroupId": "shap001",
+      "GroupConfig": {
+        "0": "shap001_0"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#C1A075",
+          "HWBackColor3": "#ABC327",
+          "HWBorderLightColor": "#FFFFFF",
+          "HWBorderDarkColor": "#666666"
+        }
+      },
+      "StateCount": 1,
+      "SymbolType": "svg",
+      "ID": 81,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000158",
+    "control": "WinOpBtn_1",
+    "record": {
+      "SymbolGroupId": "btn214",
+      "GroupConfig": {
+        "0": "btn214_0",
+        "1": "btn214_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor": "#77C34F",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        },
+        "1": {
+          "HWBackColor": "#61FF69",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 104,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000186",
+    "control": "Shape_1",
+    "record": {
+      "SymbolGroupId": "shap001",
+      "GroupConfig": {
+        "0": "shap001_0"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#C1A075",
+          "HWBackColor3": "#ABC327",
+          "HWBorderLightColor": "#FFFFFF",
+          "HWBorderDarkColor": "#666666"
+        }
+      },
+      "StateCount": 1,
+      "SymbolType": "svg",
+      "ID": 81,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000234",
+    "control": "BitLamp_1",
+    "record": {
+      "SymbolGroupId": "lamp013",
+      "GroupConfig": {
+        "0": "lamp013_0",
+        "1": "lamp013_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWStateColor": "#006000",
+          "HWBorderColor": "#DDDDDD"
+        },
+        "1": {
+          "HWStateColor": "#28FF28",
+          "HWBorderColor": "#DDDDDD"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 107,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000238",
+    "control": "BitSw_1",
+    "record": {
+      "SymbolGroupId": "sw006",
+      "GroupConfig": {
+        "0": "sw006_0",
+        "1": "sw006_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBorderWidth": "2",
+          "HWStateColor": "#750000",
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#666666",
+          "HWStrokeColor": "#000000"
+        },
+        "1": {
+          "HWBorderWidth": "2",
+          "HWStateColor": "#FF2D2D",
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#666666",
+          "HWStrokeColor": "#000000"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 108,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000250",
+    "control": "BitSw_1",
+    "record": {
+      "SymbolGroupId": "sw006",
+      "GroupConfig": {
+        "0": "sw006_0",
+        "1": "sw006_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBorderWidth": "2",
+          "HWStateColor": "#750000",
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#666666",
+          "HWStrokeColor": "#000000"
+        },
+        "1": {
+          "HWBorderWidth": "2",
+          "HWStateColor": "#FF2D2D",
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#666666",
+          "HWStrokeColor": "#000000"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 108,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000284",
+    "control": "WordLamp_1",
+    "record": {
+      "SymbolGroupId": "btn001",
+      "GroupConfig": {
+        "0": "btn001_0",
+        "1": "btn001_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#000000",
+          "HWBackColor3": "#006000"
+        },
+        "1": {
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#000000",
+          "HWBackColor3": "#00FF00"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 109,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000296",
+    "control": "WordSw_1",
+    "record": {
+      "SymbolGroupId": "btn201",
+      "GroupConfig": {
+        "0": "btn201_0",
+        "1": "btn201_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor": "#2E68AA",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        },
+        "1": {
+          "HWBackColor": "#0080FF",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 110,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000308",
+    "control": "MutiSw_1",
+    "record": {
+      "SymbolGroupId": "sw302",
+      "GroupConfig": {
+        "0": "sw302_0",
+        "1": "sw302_1",
+        "2": "sw302_2"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "BackColor1": "#ABC327",
+          "BackColor2": "#E5E5E5",
+          "BackColor3": "#999999",
+          "BackColor4": "#4C4C4C",
+          "BackColor5": "#7F7F7F"
+        },
+        "1": {
+          "BackColor1": "#ABC327",
+          "BackColor2": "#E5E5E5",
+          "BackColor3": "#999999",
+          "BackColor4": "#4C4C4C",
+          "BackColor5": "#7F7F7F"
+        },
+        "2": {
+          "BackColor1": "#ABC327",
+          "BackColor2": "#E5E5E5",
+          "BackColor3": "#999999",
+          "BackColor4": "#4C4C4C",
+          "BackColor5": "#7F7F7F"
+        }
+      },
+      "StateCount": 3,
+      "SymbolType": "svg",
+      "ID": 111,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000012",
+    "control": "NumShowIput_1",
+    "record": {
+      "SymbolGroupId": "btn226",
+      "GroupConfig": {
+        "0": "btn226_0",
+        "1": "btn226_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor": "#C7E1F0",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        },
+        "1": {
+          "HWBackColor": "#FFFFFF",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 112,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000024",
+    "control": "TxtShowIput_1",
+    "record": {
+      "SymbolGroupId": "btn212",
+      "GroupConfig": {
+        "0": "btn212_0",
+        "1": "btn212_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor": "#56A36C",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        },
+        "1": {
+          "HWBackColor": "#77C34F",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 113,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000036",
+    "control": "DataShowIput_1",
+    "record": {
+      "SymbolGroupId": "btn213",
+      "GroupConfig": {
+        "0": "btn213_0",
+        "1": "btn213_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor": "#5E8579",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        },
+        "1": {
+          "HWBackColor": "#ABC327",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 114,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000048",
+    "control": "MoveShape_1",
+    "record": {
+      "SymbolGroupId": "btn032",
+      "GroupConfig": {
+        "0": "btn032_0",
+        "1": "btn032_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor1": "#004080",
+          "HWBackColor2": "#FFFFFF"
+        },
+        "1": {
+          "HWBackColor1": "#0080FF",
+          "HWBackColor2": "#FFFFFF"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 115,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000060",
+    "control": "RotateShape_1",
+    "record": {
+      "SymbolGroupId": "btn033",
+      "GroupConfig": {
+        "0": "btn033_0",
+        "1": "btn033_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor1": "#004080",
+          "HWBackColor2": "#FFFFFF"
+        },
+        "1": {
+          "HWBackColor1": "#0080FF",
+          "HWBackColor2": "#FFFFFF"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 116,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000084",
+    "control": "FunBtn_1",
+    "record": {
+      "SymbolGroupId": "btn207",
+      "GroupConfig": {
+        "0": "btn207_0",
+        "1": "btn207_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor": "#DB9019",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        },
+        "1": {
+          "HWBackColor": "#EACF02",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 105,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000096",
+    "control": "WinOpBtn_1",
+    "record": {
+      "SymbolGroupId": "btn214",
+      "GroupConfig": {
+        "0": "btn214_0",
+        "1": "btn214_1"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor": "#77C34F",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        },
+        "1": {
+          "HWBackColor": "#61FF69",
+          "HWRoatX": "0",
+          "HWRoatY": "0"
+        }
+      },
+      "StateCount": 2,
+      "SymbolType": "svg",
+      "ID": 104,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000108",
+    "control": "Shape_1",
+    "record": {
+      "SymbolGroupId": "shap001",
+      "GroupConfig": {
+        "0": "shap001_0"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#C1A075",
+          "HWBackColor3": "#ABC327",
+          "HWBorderLightColor": "#FFFFFF",
+          "HWBorderDarkColor": "#666666"
+        }
+      },
+      "StateCount": 1,
+      "SymbolType": "svg",
+      "ID": 81,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  },
+  {
+    "seq": "000129",
+    "control": "TxtBlock_1",
+    "record": {
+      "SymbolGroupId": "shap001",
+      "GroupConfig": {
+        "0": "shap001_0"
+      },
+      "DefaultDisplaySetting": {
+        "0": {
+          "HWBackColor1": "#DDDDDD",
+          "HWBackColor2": "#C1A075",
+          "HWBackColor3": "#ABC327",
+          "HWBorderLightColor": "#FFFFFF",
+          "HWBorderDarkColor": "#666666"
+        }
+      },
+      "StateCount": 1,
+      "SymbolType": "svg",
+      "ID": 81,
+      "Name": null,
+      "Memo": null,
+      "ClassifyId": 0
+    }
+  }
+]

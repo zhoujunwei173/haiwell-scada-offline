@@ -1,0 +1,106 @@
+{
+  "schema": "haiwell-equipment-masters/1.0",
+  "status": "proposed",
+  "native_acceptance": "unverified",
+  "origin": "重写适配：流程关系图 -> 独立母版 -> 按端口拼装的三段法参考来源技能；端口坐标与部件落位按海为 Shape + is_part 重写",
+  "style": {
+    "camera": "consistent_three_quarter_weak_perspective",
+    "light": "soft_upper_left",
+    "material": "neutral_metal",
+    "background": "true_alpha",
+    "review_size_px": [192, 320],
+    "note": "母版只画机械本体；名称、数值、灯、状态色、品牌、外部管线一律另起控件"
+  },
+  "layer_contract": {
+    "geometry": "母版本体，一件一张透明 PNG，装 Shape + is_part:true",
+    "indicator": "状态灯另用 BitLamp / WordLamp，锚点取自端口或设备旁的独立槽位",
+    "label": "位号与名称另用 TxtBlock，不能画进 PNG",
+    "port": "连接点只作装配依据，不出现在机械图上",
+    "rule": "同一实例的三个层必须共享同一套页面绝对坐标；换设备时只换 geometry 层"
+  },
+  "flow_contract": {
+    "node_levels": ["system", "equipment", "part"],
+    "parent_rule": "part 的父必须是 equipment 或 part；父链不得成环",
+    "connection_fields": ["from_node", "from_port", "to_node", "to_port", "medium"],
+    "medium_examples": ["water", "chemical", "air", "sludge", "signal"],
+    "order": "先冻结系统/设备/零件关系图，再逐台逐件做独立母版，最后按端口层级拼装实例",
+    "pipe_rule": "每段管路单独成一件 Shape + is_part:true，与设备同层但不并进设备 PNG"
+  },
+  "masters": [
+    {
+      "id": "tank",
+      "name": "储水箱 / 调节池",
+      "size_px": [112, 164],
+      "ports": [
+        { "id": "inlet", "anchor_px": [10, 73], "medium": "water" },
+        { "id": "outlet", "anchor_px": [106, 100], "medium": "water" }
+      ],
+      "geometry_layers": ["筒体", "顶盖", "支脚", "检修口", "短管接头"],
+      "instance_hint": { "type": "Shape", "is_part": true, "rect": "[l,t,r,b] 等于 PNG 像素包围盒" }
+    },
+    {
+      "id": "pump",
+      "name": "离心泵 / 提升泵",
+      "size_px": [172, 112],
+      "ports": [
+        { "id": "suction", "anchor_px": [9, 60], "medium": "water" },
+        { "id": "discharge", "anchor_px": [62, 12], "medium": "water" }
+      ],
+      "geometry_layers": ["蜗壳", "电机散热片", "联轴区", "公共底座", "进出口法兰"],
+      "instance_hint": { "type": "Shape", "is_part": true, "rect": "[l,t,r,b] 等于 PNG 像素包围盒" }
+    },
+    {
+      "id": "valve",
+      "name": "阀门 / 进水电磁阀",
+      "size_px": [96, 96],
+      "ports": [
+        { "id": "inlet", "anchor_px": [4, 48], "medium": "water" },
+        { "id": "outlet", "anchor_px": [92, 48], "medium": "water" }
+      ],
+      "geometry_layers": ["阀体", "阀杆", "执行器", "法兰"],
+      "state_geometry": "开/关用两份同锚点母版，状态灯另用 BitLamp，不靠改色冒充开关位",
+      "instance_hint": { "type": "Shape", "is_part": true, "rect": "[l,t,r,b] 等于 PNG 像素包围盒" }
+    },
+    {
+      "id": "dosing_unit",
+      "name": "加药单元",
+      "size_px": [140, 160],
+      "ports": [
+        { "id": "inlet", "anchor_px": [8, 72], "medium": "chemical" },
+        { "id": "outlet", "anchor_px": [132, 96], "medium": "chemical" },
+        { "id": "signal", "anchor_px": [70, 4], "medium": "signal" }
+      ],
+      "geometry_layers": ["药箱", "计量泵", "支架", "液位窗", "出口管"],
+      "instance_hint": { "type": "Shape", "is_part": true, "rect": "[l,t,r,b] 等于 PNG 像素包围盒" }
+    },
+    {
+      "id": "blower",
+      "name": "风机 / 振动电机",
+      "size_px": [160, 110],
+      "ports": [
+        { "id": "inlet", "anchor_px": [8, 55], "medium": "air" },
+        { "id": "outlet", "anchor_px": [152, 55], "medium": "air" }
+      ],
+      "geometry_layers": ["壳体", "叶轮罩", "电机", "底座", "接线盒"],
+      "instance_hint": { "type": "Shape", "is_part": true, "rect": "[l,t,r,b] 等于 PNG 像素包围盒" }
+    },
+    {
+      "id": "filter",
+      "name": "过滤器 / 格栅",
+      "size_px": [120, 160],
+      "ports": [
+        { "id": "inlet", "anchor_px": [8, 60], "medium": "water" },
+        { "id": "outlet", "anchor_px": [112, 120], "medium": "water" }
+      ],
+      "geometry_layers": ["筒体", "法兰盖", "滤芯", "排污口", "支架"],
+      "instance_hint": { "type": "Shape", "is_part": true, "rect": "[l,t,r,b] 等于 PNG 像素包围盒" }
+    }
+  ],
+  "cutout_checks": [
+    "在 1024x600 全透明画布上用页面绝对坐标只画这一件",
+    "裁到 alpha 包围盒，rect 直接取同一包围盒，不另建坐标表",
+    "四周留 1px 抗锯齿余量，PNG 存 RGBA",
+    "断言 rect 宽高 == PNG 尺寸、非全透明、不越出画布",
+    "全部部件按 rect 拼回后与整张 P&ID 逐像素比对，alpha 差异必须为 0"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "haiwell-manual-clearblue-source-manifest/1.0",
+  "name": "clear-blue 手动界面样式来源清单",
+  "native_acceptance": "unverified",
+  "why_outside_design_dir": "assets/design/ 下的每个文件都会被自检当 UTF-8 文本逐份读取（要求 >100 字符、JSON 必须带 schema），PNG 放进去必然失败；来源截图按 renji / savior 同一约定放在 assets/style-manual-clearblue-source/",
+  "screens": [
+    {
+      "file": "a-approved-look-r7.png",
+      "sha256": "1a45a8bd363b7de1a29782bdd14afef2766129f138a3ec51ce14564670764a88",
+      "bytes": 99165,
+      "px": [1024, 600],
+      "role": "定稿批次 build-r7 的渲染图：双段头部 + 活动报警行 + 内缩圆角导航 + 266x148 卡片",
+      "evidence": "用户连续确认「按钮风格 / 左侧导航 / 整套手动界面 / 图标文字一体可点击」后定稿"
+    },
+    {
+      "file": "b-manual-page-20261117.png",
+      "sha256": "018b7d7e489053017873edd21036f013a49de73a0c88fec0e9d442f77aa1dbce",
+      "bytes": 101872,
+      "px": [1060, 700],
+      "role": "第二张效果图：单段 44px 深色头部 + 全高 120 宽导航 + 282x169 卡片 + 底部状态卡与图标按钮条",
+      "evidence": "用户 2026-11-17 14:09 直发，要求「这个图也要学习进去」",
+      "measure_note": "截图含 18px 左、50px 上外边距；板面 1024x610，扣除下边距 10px 后为 1024x600，与载荷画布同口径"
+    }
+  ],
+  "sampling": [
+    {"purpose": "头部 / 导航底色 -> palette.HEADER_BG", "at": [600, 60], "value": "#203C60"},
+    {"purpose": "导航选中底 -> palette.NAV_SEL_BG", "at": [60, 240], "value": "#364F70"},
+    {"purpose": "导航选中左亮条 -> palette.ACCENT", "at": [19, 240], "value": "#216BB1"},
+    {"purpose": "页面底色 -> palette.PAGE_BG", "at": [700, 120], "value": "#EAF0F7"},
+    {"purpose": "卡片描边 -> palette.CARD_BORDER", "at": [300, 200], "value": "#CCD8E8"},
+    {"purpose": "停止按钮面 -> faces.stop.fill", "at": [260, 344], "value": "#FBEDEA"},
+    {"purpose": "禁用按钮面 -> palette.DISABLED_BG", "at": [660, 610], "value": "#F2F6FA"},
+    {"purpose": "底部启动按钮 -> palette.ACCENT", "at": [560, 610], "value": "#216BB1"},
+    {"purpose": "主按钮渐变上端（shade 高光）", "at": [200, 334], "value": "#2B588B"},
+    {"purpose": "主按钮渐变下端（shade 压深）", "at": [200, 346], "value": "#183965"}
+  ],
+  "region_dominant": [
+    {"purpose": "手动模式绿按钮主体 -> faces.mode_on.fill", "box": [945, 158, 1022, 192], "value": "#237F4B", "count_min": 80},
+    {"purpose": "已打开徽章 -> faces.badge_live.fill", "box": [660, 205, 730, 232], "value": "#216BB1", "count_min": 600}
+  ],
+  "derived_geometry": {
+    "board_offset": [18, 50],
+    "header_h": 44,
+    "nav_w": 120,
+    "nav_item_pitch": 110,
+    "single_control_bar_h": 42,
+    "card": {"size": [282, 169], "pitch": [294, 180]},
+    "opbar": {"top": 537, "h": 50, "button_w": [91, 89, 89, 89, 89]}
+  }
+}

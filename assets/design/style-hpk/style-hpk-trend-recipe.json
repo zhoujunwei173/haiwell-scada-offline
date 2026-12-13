@@ -1,0 +1,105 @@
+{
+ "schema": "haiwell-hpk-trend-recipe/1.0",
+ "subject": "曲线图 / 趋势画面",
+ "native_acceptance": "unverified",
+ "evidence_level": "adapted_not_in_source",
+ "source_gap": {
+  "finding": "来源技能 hmi-process-kit 没有趋势曲线 / 历史曲线 / 折线图实现，本配方是重写适配新增，不是对来源功能的照搬",
+  "evidence": [
+   "全文检索 polyline / trend / chart / 曲线 / 趋势 / 历史曲线，80 份作者文件命中 0",
+   "61 份设备 SVG 命中 0；没有坐标轴、网格线、折线元素",
+   "4 张 1024x600 实际渲染参考图（总览 / 参数 / IO / 手动）逐张复核，均无任何时序曲线",
+   "assets/template.html 的 .plot 是工艺链 SVG（plotSvg()，viewBox 680x292），表达设备连接与运行状态，不是时序图",
+   "4 项 metrics 以 count/drift 模式驱动数字读数（250ms tick、正弦微动 |value|*0.006），没有采样缓存与绘图",
+   "五模块为 运行总览 / 手动界面 / 参数 / IO界面 / 系统维护，没有趋势或报警独立页面",
+   "报警配方把「趋势 / 历史曲线」列为可选 graphic 并标注无原生落点、需 deferred + reason",
+   "references/boundaries.md 的五个断点与未做项清单同样没有趋势实现"
+  ],
+  "conclusion": "来源可迁移的是「状态派生、令牌取色、四区几何、色+文字双通道、门禁、静态占位如实标注」这套方法论，不是一张现成的曲线图。"
+ },
+ "transferable_principles": [
+  {"principle": "IO 必须由状态派生，不能靠猜", "trend_use": "曲线采样值必须来自已声明的变量/设备状态，不得用信号名正则或数组下标猜数；无来源时标静态占位并注明"},
+  {"principle": "宁可标明，不可假装", "trend_use": "没有真实历史数据时写 from:null / fixed:true 等价的显式占位，并标 * 与注释，禁止画一条假曲线冒充趋势"},
+  {"principle": "报警必须是状态机", "trend_use": "曲线上的事件标记（故障/确认/恢复）同样按状态机派生，确认不等于恢复"},
+  {"principle": "命令有门禁，反馈不等于执行", "trend_use": "时间范围切换、翻页、导出只是界面反馈，s0/s1 不得冒充数据已刷新或已导出"},
+  {"principle": "14 槽位令牌取色", "trend_use": "曲线、网格、坐标轴、游标全部走语义槽，不在组件里写死色值"},
+  {"principle": "四区矩形切换只换数组", "trend_use": "趋势页沿用同一套 head/content/actions/nav 四区，换布局不产生遮挡"},
+  {"principle": "状态一律「色 + 文字」双通道", "trend_use": "多系列不能只靠颜色区分，必须配线型或文字图例"},
+  {"principle": "值框按符号+最大位数+小数位预留", "trend_use": "坐标轴刻度与游标读数不得出现 #### 或被截断的数字"},
+  {"principle": "参数范围与报警策略为设计推拟", "trend_use": "量程、采样周期、时间窗口、报警线均为设计推拟，须由工艺与设备负责人核实"}
+ ],
+ "page_recipe": {
+  "page_id": "trend",
+  "name": "趋势 / 历史曲线",
+  "canvas": [1024, 600],
+  "regions_xywh": {
+   "head": [16, 44, 992, 54],
+   "content": [16, 98, 992, 362],
+   "actions": [16, 472, 992, 52],
+   "nav": [0, 536, 1024, 64]
+  },
+  "content_layout": {
+   "toolbar_h": 36,
+   "plot_card": "左 1fr，曲线绘图区 + 时间轴 + 纵轴刻度 + 图例",
+   "side_card_w": 300,
+   "side": "右 300px：当前值 / 量程 / 采样周期 / 游标读数 / 报警线 / 事件标记列表",
+   "bottom_row_h": 52
+  },
+  "modules": [
+   {"id": "tr_range", "name": "时间范围切换", "role": "navigation", "native": "WinOpBtn / MutiSw",
+    "note": "实时窗口与历史窗口是两个独立范围，必须分别标注"},
+   {"id": "tr_title", "name": "曲线标题与位号", "role": "static", "native": "TxtBlock",
+    "note": "标题、页签、位号、刻度文字一律 TxtBlock，不烧进底图 PNG"},
+   {"id": "tr_plot", "name": "曲线绘图区 / 网格 / 坐标轴", "role": "graphic", "native": "无",
+    "status": "deferred", "reason": "15 类采集类型无原生趋势控件；不得映射到 MoveShape / RotateShape 后计完成"},
+   {"id": "tr_legend", "name": "多系列图例", "role": "static", "native": "TxtBlock",
+    "note": "配线型或文字，不能只靠颜色"},
+   {"id": "tr_cursor", "name": "游标读数 / 当前值", "role": "indicator", "native": "NumShowIput / WordLamp",
+    "note": "按符号+最大位数+小数位预留宽度"},
+   {"id": "tr_cmd", "name": "刷新 / 翻页 / 确认事件", "role": "command", "native": "FunBtn",
+    "note": "s0/s1 同锚点，仅按下反馈"},
+   {"id": "tr_board", "name": "绘图区底色与槽位框", "role": "static", "native": "Shape",
+    "note": "底图只承载画不出控件的东西；曲线本体不得烧进底图冒充原生趋势"}
+  ]
+ },
+ "curve_data_model": {
+  "series": "每条曲线登记 id / 名称 / 单位 / 量程 min-max / 采样周期 / 小数位 / 线型 / 语义槽",
+  "time_axis": "写清时区、时间来源、窗口长度与刻度间隔",
+  "sampling": "采样周期与刷新周期分开声明；未取得真实历史数据时不得伪造采样点",
+  "static_placeholder": "无信号来源时标 *，并写注释「需外部历史数据，静态占位」，与来源 IO 的 from:null,fixed:true 同口径",
+  "alarm_lines": "报警线数值属于设计推拟，须核实；颜色 + 文字双通道",
+  "event_marks": "故障 / 确认 / 恢复三类标记按状态机派生，确认 != 恢复"
+ },
+ "deferred_registration": {
+  "requirement": {
+   "id": "r_trend_plot",
+   "page_id": "trend",
+   "role": "graphic",
+   "component_ids": [],
+   "status": "deferred",
+   "reason": "15 类采集类型中无原生趋势/历史曲线控件；仅登记文字、按钮与底图槽位，不虚报完成"
+  },
+  "forbidden": [
+   "把 MoveShape / RotateShape 的几何动画计为原生趋势控件",
+   "把一张静态曲线 PNG 计为实现趋势图",
+   "把来源模板的数字读数漂移计为曲线采样",
+   "把报警字典计为历史报警记录"
+  ]
+ },
+ "adaptation_boundary": {
+  "canvas": "1024x600 固定；A10-G 硬件 1280x800 不写进载荷",
+  "variables": "变量绑定槽一律 unbound；不生成 PLC 地址、变量绑定或脚本",
+  "prototype_only": "网页画布是设计视图，不是海为渲染结果",
+  "acceptance": "设计检查通过 != 海为渲染通过；native_acceptance 恒为 unverified",
+  "not_a_safety_function": "软件启停与界面曲线不可替代安全回路、实体急停与能量隔离"
+ },
+ "content_checks": [
+  "实时窗口与历史窗口是否可区分？",
+  "曲线是否有明确数据来源，无数据时是否如实标注静态占位？",
+  "多系列是否「色 + 文字/线型」双通道？",
+  "坐标轴是否写清时区与来源，刻度是否被截断？",
+  "趋势绘图区是否如实标 deferred，而没有虚报原生控件？",
+  "事件标记是否遵守确认 != 恢复？",
+  "量程、采样周期、报警线是否标注为设计推拟待核实？"
+ ]
+}

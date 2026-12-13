@@ -1,0 +1,92 @@
+{
+  "schema": "haiwell-scada-import/style-renji-source-manifest/1.0",
+  "source_url": "https://hmi2d.renjihmi.com/f/vrE3sl0K",
+  "work_name": "加药系统 (2)",
+  "access": "作品数据需登录；经本机已登录浏览器 profile 副本 + CDP 真实打开",
+  "canvas_wh": [
+    1024,
+    600
+  ],
+  "screen_inches": 10.1,
+  "capture_method": "Playwright 连接 CDP，对 g.frame-container 逐页截图后 2 倍放大",
+  "capture_date": "2026-11-16",
+  "screenshot_dir": "assets/style-renji-source/screens",
+  "pages": [
+    {
+      "file": "01_flow.png",
+      "label": "流程画面",
+      "page_id": "overview",
+      "bytes": 435204,
+      "sha256": "c85719792b7941df4c49dbff2ac9912754e7f610920c4fe712817121477dafbb"
+    },
+    {
+      "file": "02_manual.png",
+      "label": "手动制备",
+      "page_id": "manual",
+      "bytes": 432980,
+      "sha256": "7ca8c60919224f0b02cc0fc9567e1dcf158615aaeab208b8f0f01bde02d91ac4"
+    },
+    {
+      "file": "03_dosing.png",
+      "label": "投加操作",
+      "page_id": "dosing",
+      "bytes": 580437,
+      "sha256": "069039f52b1c5c9a5972363c905995f9f334c11254ab87e464b72eedddb10fff"
+    },
+    {
+      "file": "04_params.png",
+      "label": "参数设置",
+      "page_id": "params",
+      "bytes": 623714,
+      "sha256": "cb50109621b15f21c10b5d1d6912bd9c80464244cd547b3146979c35b1be71bb"
+    },
+    {
+      "file": "05_alarm.png",
+      "label": "报警列表",
+      "page_id": "alarm",
+      "bytes": 367142,
+      "sha256": "10d5b97dc85fd110584bd508c5d9e7d7323ef484425f0f9b4ddb131f46cb4f25"
+    },
+    {
+      "file": "06_trend.png",
+      "label": "液位曲线",
+      "page_id": "trend",
+      "bytes": 274581,
+      "sha256": "5b467f4ac62b6028730556235975acbc9255b0c6d88cccde35455f6b259f8775"
+    },
+    {
+      "file": "07_io.png",
+      "label": "I/O监控",
+      "page_id": "io",
+      "bytes": 526676,
+      "sha256": "6b3d2f613a09bd515e70dc2c30c79de3ca01466b900e214dc1ae8ded833057f4"
+    },
+    {
+      "file": "08_params1.png",
+      "label": "参数设置1",
+      "page_id": "params1",
+      "bytes": 429654,
+      "sha256": "aafb1196257a02193e2f2b95c6822c0d86739f631a827100affe24323f53ca7e"
+    },
+    {
+      "file": "09_io1.png",
+      "label": "I/O监控1",
+      "page_id": "io1",
+      "bytes": 631473,
+      "sha256": "46a396cc0ab2329b3ab30b17f50670a82e63ce0aea8ab55e297010ee2fbb726b"
+    }
+  ],
+  "preview": {
+    "file": "ALL_PAGES.png",
+    "label": "九页汇总预览",
+    "page_id": "all_pages",
+    "bytes": 793152,
+    "sha256": "80c8c7b02b6ed586c6580bb58634809f922665389e37fb7877ac285bf95994d8"
+  },
+  "page_count": 9,
+  "excluded": [
+    "原始工程文件未复制",
+    "作品位号/数值为演示占位值"
+  ],
+  "boundary": "仅学习风格与排布；原厂显示/编译/运行未实测"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "haiwell-project/1.0",
+  "revision": "r1",
+  "software": "Haiwell Cloud Scada Designer 3.50.1.19",
+  "canvas": { "width": 1024, "height": 600 },
+  "context": {
+    "industry": "污水处理",
+    "equipment": "调节池、提升泵、搅拌机、加药泵",
+    "tasks": "监视液位与泵状态；切换到手动页执行点动与模式切换",
+    "assumptions": "演示项目；真实位号与联锁需在海为工程内另行绑定与核对"
+  },
+  "pages": [
+    {
+      "id": "overview",
+      "name": "运行总览",
+      "components": [
+        { "id": "title_txt", "type": "TxtBlock", "template": "seq000093:TxtBlock_1", "rect": [40, 24, 460, 68], "text": "污水处理 · 运行总览" },
+        { "id": "tank_shape", "type": "Shape", "template": "seq000186:Shape_1", "rect": [40, 100, 296, 292], "text": "调节池" },
+        { "id": "level_val", "type": "NumShowIput", "template": "seq000012:NumShowIput_1", "rect": [360, 120, 540, 172], "text": "0.00", "image_face": { "fill": "#E7EDF5", "border": "#B4C7DC", "radius": 6 } },
+        { "id": "pump_lamp", "type": "BitLamp", "template": "seq000234:BitLamp_1", "rect": [360, 230, 430, 290], "image_face": { "shape": "lamp", "design_state": 1, "scale": 0.70, "states": [ { "fill": "#2A3630", "border": "#3A4A42", "glow": 0.0 }, { "fill": "#2E9E5B", "border": "#66C68C", "glow": 0.70 } ] } },
+        { "id": "to_manual", "type": "WinOpBtn", "template": "seq000158:WinOpBtn_1", "rect": [820, 520, 980, 572], "text": "手动界面", "image_face": { "fill": "#2E68AA", "border": "#1D4E86", "radius": 6, "shade": 0.14 } }
+      ]
+    },
+    {
+      "id": "manual",
+      "name": "手动界面",
+      "components": [
+        { "id": "manual_title", "type": "TxtBlock", "template": "seq000093:TxtBlock_1", "rect": [40, 24, 460, 68], "text": "手动界面 · 设备点动" },
+        { "id": "pump_sw", "type": "FunBtn", "template": "seq000122:FunBtn_1", "rect": [80, 140, 240, 214], "image_face": { "shape": "switch", "border": "#B4C7DC", "states": [ { "fill": "#DDE5EE", "knob": "#7C8FA3", "arc": 0.0 }, { "fill": "#2E68AA", "knob": "#FFFFFF", "arc": 1.0 } ] } },
+        { "id": "mode_sw", "type": "FunBtn", "template": "seq000122:FunBtn_1", "rect": [280, 140, 440, 214], "text": "模式", "image_face": { "radius": 6, "border": "#B4C7DC", "design_state": 0, "states": [ { "fill": "#7A8CA0" }, { "fill": "#2FAE66", "border": "#28985A" }, { "fill": "#E74C3C", "border": "#C0392B" } ] } },
+        { "id": "speed_set", "type": "WordSw", "template": "seq000296:WordSw_1", "rect": [480, 140, 660, 214] },
+        { "id": "back_overview", "type": "WinOpBtn", "template": "seq000158:WinOpBtn_1", "rect": [820, 520, 980, 572], "text": "返回总览", "image_face": { "fill": "#2E68AA", "border": "#1D4E86", "radius": 6, "shade": 0.14 } }
+      ]
+    }
+  ],
+  "requirements": [
+    { "id": "r01", "page_id": "overview", "role": "static", "component_ids": ["title_txt"] },
+    { "id": "r02", "page_id": "overview", "role": "graphic", "component_ids": ["tank_shape"] },
+    { "id": "r03", "page_id": "overview", "role": "reading", "component_ids": ["level_val"] },
+    { "id": "r04", "page_id": "overview", "role": "indicator", "component_ids": ["pump_lamp"] },
+    { "id": "r05", "page_id": "overview", "role": "navigation", "component_ids": ["to_manual"] },
+    { "id": "r06", "page_id": "manual", "role": "static", "component_ids": ["manual_title"] },
+    { "id": "r07", "page_id": "manual", "role": "command", "component_ids": ["pump_sw"] },
+    { "id": "r08", "page_id": "manual", "role": "command", "component_ids": ["mode_sw"] },
+    { "id": "r09", "page_id": "manual", "role": "parameter", "component_ids": ["speed_set"] },
+    { "id": "r10", "page_id": "manual", "role": "navigation", "component_ids": ["back_overview"] }
+  ]
+}

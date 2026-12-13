@@ -1,0 +1,70 @@
+{
+  "schema": "haiwell-scada-import/style-savior-tokens/1.0",
+  "status": "reference_only",
+  "native_acceptance": "unverified",
+  "source": {
+    "url": "https://tool.savehmi.com/#kits",
+    "platform": "Savior 工业人机交互设计平台",
+    "access": "控件中心页面需登录（短信验证码）；经本机已登录浏览器 profile 副本 + CDP 真实打开",
+    "capture_date": "2026-11-16"
+  },
+  "scale": {
+    "controls": 245,
+    "versions": 17,
+    "state_images": 639,
+    "categories": 10
+  },
+  "versions": {
+    "brand": ["西门子·浅色", "西门子·深色", "施耐德·浅色", "施耐德·深色", "昆仑通态·经典", "昆仑通态·深色"],
+    "complete_set": ["工业黑·高级色系", "全天候·日间", "全天候·黄昏", "全天候·夜间", "全天候·强光", "深色HMI·大屏", "玻璃大屏·发光"],
+    "web_scada": ["Ant Design·亮色", "Ant Design·暗色", "Semantic UI·亮色", "shadcn·极简"]
+  },
+  "download": {
+    "formats": ["PNG 透明底", "SVG 矢量"],
+    "scales": ["1x", "2x", "3x"]
+  },
+  "states": ["启动", "运行", "故障"],
+  "colors": {
+    "brand_blue": "#0D98F4",
+    "value_blue": "#1564BD",
+    "signal_green": "#51FF00",
+    "run_green_soft": "#22C55E",
+    "alarm_red": "#F8551F",
+    "stop_red": "#E8112D",
+    "warn_yellow": "#F5A623",
+    "page_bg": "#F3F3F3",
+    "card_white": "#FFFFFF",
+    "nav_dark_gray": "#5A5B65"
+  },
+  "semantic_colors": {
+    "green": {"hex": "#51FF00", "meaning": "运行/正常/成功"},
+    "red_orange": {"hex": "#F8551F", "meaning": "报警/停止/故障"},
+    "yellow": {"hex": "#F5A623", "meaning": "预警/急停底座"},
+    "blue": {"hex": "#1564BD", "meaning": "数值/参数/读数字体"}
+  },
+  "card_radius_px": [6, 10],
+  "categories": {
+    "导航": 14,
+    "按钮": 47,
+    "开关·旋钮": 42,
+    "输入": 67,
+    "指示灯": 26,
+    "仪表·数值": 14,
+    "趋势·图表": 8,
+    "报警": 5,
+    "弹窗": 8,
+    "组合控件": 14
+  },
+  "design_language": "浅灰底+白色圆角卡片+轻投影；品牌蓝统一强调；设备三态运行/报警/故障=绿/黄/红；工业控件径向渐变+高光+底座阴影做伪3D立体；状态用小圆点数量表达",
+  "high_value_composites": ["设备面板", "启动条件", "参数表单", "事件时间轴", "数据表格"],
+  "mapping_to_project_source": {
+    "button": "FunBtn",
+    "nav_button": "WinOpBtn",
+    "lamp": "BitLamp",
+    "readout": "NumShowIput",
+    "forbidden_templates": ["MutiSw", "BitSw"],
+    "forbidden_reason": "其原生模板头带 state-count=\"0\" 残层，原厂运行态只画文字不画图形；手/自动切换必须用 FunBtn switch",
+    "safe_icons": ["▲", "●", "■", "◆"]
+  },
+  "boundary": "第三方设计参考库（非厂商官方素材）；仅学习风格与控件范式。引入海为原生项目仍须遵守图形源铁律：控件用 image_face 自带 PNG 保证运行态显示，不写 PLC 地址/变量绑定/脚本。"
+}

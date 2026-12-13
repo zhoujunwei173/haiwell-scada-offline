@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海为 svgdata 画面导入 · 1024×600</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header class="toolbar">
+    <div>
+      <span class="eyebrow">Haiwell Cloud Scada Designer · 同源构建 → 网页点复制 → 画布粘贴</span>
+      <h1>海为原生控件导入 <small>1024 × 600</small></h1>
+    </div>
+    <div class="actions">
+      <button id="check" type="button" disabled>检查结构</button>
+      <button id="copy-page" type="button" disabled>复制整页（底图＋控件）</button>
+      <button id="copy-controls" type="button" disabled>只复制控件（不含底图）</button>
+      <button id="copy-board" type="button" disabled>只复制底图</button>
+      <button id="copy-selected" type="button" disabled>复制选中控件</button>
+    </div>
+  </header>
+
+  <p class="notice">剪贴板格式按名称注册为 <code>svgdata</code>；载荷由真实采集的原生控件模板按字符串级改写生成，保留全部 15 类海为原生类型，零降级。<strong>每个控件都能单独复制</strong>：把鼠标移到画布上的控件，点右上角「复制」；或用右下角「控件清单」每行右侧的「复制」。单控件载荷只含它自己，<strong>不含底图</strong>，粘到海为后选中它即可绑变量。</p>
+  <p class="notice"><strong>整页粘贴会长得像一张图，那不是图。</strong>底图是一枚 1024×600 的 <code>Shape</code> 控件，粘完后所有对象都处于选中状态，包围盒正好等于整张画布，所以看上去“一整张”。先按 <kbd>Esc</kbd> 或点一下空白处取消选择，再单击任意一段文字，属性面板显示的就是那一个控件。<strong>想一次验证清楚，就用「只复制控件（不含底图）」</strong>：粘完没有东西压在上面，点哪选哪。底图用「只复制底图」单独粘。</p>
+  <p class="warning"><strong>原厂验收：未验证（native_acceptance: unverified）。</strong> 2026-11-08 已实测：载荷可粘贴进画布、控件可正常显示，底图（Shape + <code>&lt;image md5file href&gt;</code>）可正常出图。<strong>保存 / 关闭重开 / 编译 / 下载 / 屏上运行仍未实测</strong>；网页预览是设计视图，不等于海为画面。</p>
+
+  <section class="edit-bar">
+    <div class="edit-group">
+      <button id="undo" type="button" disabled>撤销</button>
+      <button id="redo" type="button" disabled>重做</button>
+      <span id="draft-state" class="muted">尚无修改</span>
+    </div>
+    <div class="edit-group">
+      <button id="export-draft" type="button">导出草稿</button>
+      <button id="import-draft" type="button">导入草稿</button>
+      <input id="draft-file" type="file" accept=".json,application/json" hidden>
+      <button id="discard" type="button">还原本页</button>
+    </div>
+    <div class="edit-group">
+      <label class="inline"><input id="demo-mode" type="checkbox"> 演示模式</label>
+      <button id="demo-reset" type="button" disabled>恢复演示初值</button>
+    </div>
+    <div class="edit-group">
+      <label class="inline"><input id="outlines" type="checkbox"> 显示边界</label>
+      <label class="inline">筛选
+        <select id="filter"><option value="all">全部类型</option></select>
+      </label>
+    </div>
+  </section>
+
+  <p id="demo-note" class="note-line" hidden>
+    演示模式：数值可输入、位控件可点击切换，<strong>只在网页本地生效</strong>；演示值不会写进 svgdata 载荷，也不代表已绑定变量。
+    此模式下画布点选关闭，选中控件请用右下角「控件清单」。
+  </p>
+  <p id="demo-state" class="note-line mono" hidden></p>
+
+  <section class="page-manager">
+    <div class="page-heading">
+      <div>
+        <h2>页面与批量复制</h2>
+        <p>点击页面名切换预览；勾选要一起处理的页面。海为剪贴板一次只承载一张画面，所以批量复制是「逐张写剪贴板、粘贴一张再下一张」。</p>
+      </div>
+      <span id="page-selection-count" class="muted"></span>
+    </div>
+    <div id="page-cards" class="page-cards"></div>
+    <div class="batch-bar">
+      <label class="inline span2">本页标签
+        <input id="page-alias" maxlength="30" autocomplete="off"
+               placeholder="仅本工具内的标签，不改海为画面名">
+      </label>
+      <button id="select-all-pages" type="button">全选</button>
+      <button id="select-no-pages" type="button">清空</button>
+      <button id="check-pages" type="button" disabled>检查所选页</button>
+      <button id="copy-pages" type="button" disabled>批量复制所选页</button>
+      <button id="next-page" type="button" disabled>下一张</button>
+    </div>
+    <p id="batch-note" class="hint">批量复制会把每页载荷另存一份到 <code>copies/&lt;时间戳&gt;/</code>，便于事后核对。</p>
+  </section>
+
+  <section class="layout">
+    <div class="left">
+      <div class="panel">
+        <h2>画布预览 <small>设计视图，非海为渲染；点选控件后在右侧修改</small></h2>
+        <div class="canvas-wrap"><div id="canvas" aria-label="1024乘600设计画布"></div></div>
+      </div>
+    </div>
+    <aside class="right">
+      <div class="panel" id="props" hidden>
+        <h2>控件属性 <small id="p-id"></small></h2>
+        <p class="muted" id="p-type"></p>
+        <form id="prop-form">
+          <label>原生类型 <select id="p-type-select"></select></label>
+          <label>模板 <select id="p-template"></select></label>
+          <label id="p-text-row">文字 <input id="p-text" type="text" maxlength="120"></label>
+          <div class="grid4" id="p-txtstyle-row" hidden>
+            <label>字号 <input id="p-font" type="number" min="6" max="72" step="1"></label>
+            <label>字色 <input id="p-fontcolor" type="color"></label>
+            <label>对齐 <select id="p-align">
+              <option value="left">左</option>
+              <option value="center">中</option>
+              <option value="right">右</option>
+            </select></label>
+            <label>加粗 <select id="p-bold">
+              <option value="0">否</option>
+              <option value="1">是</option>
+            </select></label>
+          </div>
+          <label id="p-picture-row" hidden>底图路径 <input id="p-picture" type="text" placeholder="bg/page.png"></label>
+          <div class="grid4">
+            <label>X <input id="p-x" type="number" step="1"></label>
+            <label>Y <input id="p-y" type="number" step="1"></label>
+            <label>W <input id="p-w" type="number" step="1"></label>
+            <label>H <input id="p-h" type="number" step="1"></label>
+          </div>
+          <div class="color-head"><span>模板调色板</span><span id="p-palette-state" class="muted"></span></div>
+          <div id="p-palette" class="swatches"></div>
+          <div class="color-head"><span>颜色替换</span><button id="p-add-color" type="button" class="mini">添加一行</button></div>
+          <div id="p-colors" class="color-list"></div>
+          <p class="hint">左：模板里的原色；点上方色块可把该色填入。右：替换成的新色。留空表示不改。</p>
+          <div class="grid2">
+            <label>变量名 <input id="p-var-name" type="text" maxlength="64" placeholder="如 SBR_21_RUN"></label>
+            <label>变量类型 <select id="p-var-kind">
+              <option value="bit">位（开关 / 灯）</option>
+              <option value="num">数值</option>
+              <option value="str">字符串</option>
+            </select></label>
+          </div>
+          <p class="hint">变量名只登记命名意图：会写进复制报告和 <code>copies/&lt;时间戳&gt;/variables.md</code>，载荷里的绑定槽位仍留空，粘贴后在海为里点选变量。</p>
+          <label>待绑定变量键 <input id="p-keys" type="text" readonly></label>
+          <p id="p-error" role="alert" class="err"></p>
+          <div class="row">
+            <button id="apply" type="submit">应用修改</button>
+            <button id="revert-one" type="button">还原此控件</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>控件清单 <span id="counts" class="muted"></span></h2>
+        <p class="hint">点名称在画布上选中并改属性；点右侧「复制」只复制这一个控件。</p>
+        <div id="layer-list" class="layer-list"></div>
+      </div>
+      <div class="panel">
+        <h2>本次结果</h2>
+        <pre id="result" class="result">尚未执行检查或复制。</pre>
+      </div>
+    </aside>
+  </section>
+
+  <div id="status" role="status" class="status">正在连接本地复制助手…</div>
+  <p class="footnote">安全边界：仅绑定 127.0.0.1，校验 Host / Origin / 会话令牌 / 模型版本 / 请求字段白名单；写剪贴板前核对序号，写后全字节回读并比对 SHA256。不读取、不写入 .hwdev 工程，不生成 PLC 地址，不替代安全回路。</p>
+</main>
+<script src="/preview_runtime.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

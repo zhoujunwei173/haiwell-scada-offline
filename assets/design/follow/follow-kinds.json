@@ -1,0 +1,113 @@
+{
+  "schema": "haiwell-follow-kinds/1.0",
+  "note": "随动选项表：一个变量推着一个可见量走。三条机制各自的取证状态不同，status 一字都不能借：available 才算能生成，blocked 只是登记了失败原因，免得下一个项目再走一遍同样的死路。",
+  "kinds": [
+    {
+      "kind": "level",
+      "title": "液位 / 储量填充随动",
+      "native_type": "HWCursor12",
+      "template": "seq900101:Cursor12_1",
+      "adapter": "cursor9_factory.adapt_cursor",
+      "status": "available",
+      "slots": [
+        "HWNumVar"
+      ],
+      "params": {
+        "min": {
+          "type": "number",
+          "required": true,
+          "note": "量程下限，与液位计量程一致；不写默认 0"
+        },
+        "max": {
+          "type": "number",
+          "required": true,
+          "note": "量程上限（米）；必须 > min，否则填充比例无意义"
+        },
+        "points": {
+          "type": "integer",
+          "required": false,
+          "default": 2,
+          "note": "显示小数位；液位一般 2 位，百分比 0 位"
+        },
+        "fill": {
+          "type": "color",
+          "required": true,
+          "note": "填充色 #rrggbb，三处副本一起换；必须与容器里的静态存液同色，否则接口处出现色差断层"
+        }
+      },
+      "constraints": {
+        "min_height": 20,
+        "min_width": 8,
+        "border": false,
+        "groove": false,
+        "why": "液位条要贴壁：带边框会在容器里画出一个框，看着像另一台设备；带槽底色则液面以下永远是灰的，填充比例看不出来"
+      },
+      "verification": {
+        "instance": "用户 2026-12-01 在 Designer 里拖出并绑定变量，实例存档 seq900101",
+        "structure": "逐字节核对：符号框=唯一 rect、填充运行期绘制、三处颜色副本、EnabledBackgroundColor 两处语义不同、记录 ID 两套",
+        "paste": "unverified",
+        "runtime": "unverified"
+      },
+      "template_seq": "900101"
+    },
+    {
+      "kind": "travel",
+      "title": "位置随动（整图位移）",
+      "native_type": "MoveShape",
+      "template": "seq000048",
+      "adapter": null,
+      "status": "blocked",
+      "slots": [
+        "XYVarChg",
+        "XVar",
+        "YVar"
+      ],
+      "params": {
+        "x": {
+          "type": "number",
+          "required": true,
+          "note": "目标画布 x；XYVarChg 是绝对坐标，不是增量"
+        },
+        "y": {
+          "type": "number",
+          "required": true,
+          "note": "目标画布 y"
+        }
+      },
+      "constraints": {
+        "why": "只绑 YVar 会把图甩到 x=0；改尺寸还需要 HwHeigthVar + HwAdjustSizeEnable（默认 false），且 pixel 分支外层有 if(wVarId>0)，必须宽高双绑"
+      },
+      "verification": {
+        "template": "seq000048 带残层（<g sign=\"svg\" state-count=N> 整层丢图），不能当替换路径",
+        "paste": "unverified",
+        "blocked_reason": "三格探针未回报；块尺寸是否随 HwHeigthVar 生效、坐标是否按 XYVarChg 绝对定位，都还没实机确认"
+      }
+    },
+    {
+      "kind": "rotate",
+      "title": "角度随动（整图旋转）",
+      "native_type": "RotateShape",
+      "template": "seq000060",
+      "adapter": null,
+      "status": "blocked",
+      "slots": [
+        "AngleVar"
+      ],
+      "params": {
+        "angle": {
+          "type": "number",
+          "required": true,
+          "note": "目标角度（度）；旋转中心由控件自身锚点决定，未验证"
+        }
+      },
+      "constraints": {
+        "why": "旋转中心与锚点偏移没有实证；模板 seq000060 同样带残层"
+      },
+      "verification": {
+        "template": "seq000060 带残层，不能当替换路径",
+        "paste": "unverified",
+        "blocked_reason": "尚未取样；没有可克隆的干净实例"
+      }
+    }
+  ]
+}

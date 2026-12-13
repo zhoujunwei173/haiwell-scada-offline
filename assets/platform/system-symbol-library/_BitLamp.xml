@@ -1,0 +1,246 @@
+<symbol id="BitLamp" title="位显示" v="0.4" appendMode="directAppend" title-zh-cn="位显示" title-zh-tw="位顯示" title-en="Bit lamp">
+		<g>
+			<hwsymbol id="BitLamp" newsym="true" defGId="lamp013" IsShowSafe="false" IsShowRemoteControl="false" IsShowShortcutKey="false">
+				<timers>
+					<timer localid="InverTm" name="BlinkingTime" interval="1000" scriptid="InverTmChg" ontick="InverTmChg()" />
+				</timers>
+				<events>
+					<event onload="TmIntervalLoad()" scriptid="TmIntervalLoad,VarChg"/>
+					<event onupdate="UpdateSymbol()" scriptid="UpdateSymbol"/>
+				</events>
+				<group name="Set" text="设置" text-zh-cn="设置" text-zh-tw="設置" text-en="Setting">
+					<variable name="RdVar" text="读取变量" type="bool" scriptid="VarChg" onchange="VarChg()" text-zh-cn="读取变量" text-zh-tw="讀取變量" text-en="Read variable" />
+					<property name="RvrsSt" text="反向显示" type="bool" default="false" text-zh-cn="反向显示" text-zh-tw="反向顯示" text-en="Reverse display" />
+					<property name="StCt" StateShape="true" StateText="true" browsable="false" HwControl="HwControlItemStateCount" type="combo" default="2" text="状态个数" text-zh-cn="状态个数" text-zh-tw="狀態個數" text-en="State count" />
+				</group>
+				<group GroupIsBr="true" text="闪烁" text-zh-cn="闪烁" text-zh-tw="閃爍" text-en="Blinking">
+					<property name="Model" cmd="{'!=state':[{'r':'Set','type':'Enabled','value':'true'}],      'state':[{'r':'Set','type':'Enabled','value':'false'}]}" HwControl="HwControlItemRadioButton" text="模式" text-zh-cn="模式" text-zh-tw="模式" text-en="Model" type="combo" items="none=无,state=状态闪烁,variable=变量闪烁" default="none" items-zh-cn="none=无,state=状态闪烁,variable=变量闪烁" items-zh-tw="none=無,state=狀態閃爍,variable=變量閃爍" items-en="none=None,state=Status flashing,variable=Variable flashing"/>
+					<variable name="EnblExps" disable-unbind-alert="true" IsNeedVisiable="true" onchange="EnblChanged()" scriptid="EnblChanged" type="bool" show-with-prop-name="Model" show-with-prop-value="state" text="控制变量" text-zh-cn="控制变量" text-zh-tw="控制變量" text-en="Control variable"/>
+					<property name="Type" IsNeedVisiable="true" ShowPositionWithPropertyName="EnblExps" HwControl="HwControlItemRadioButton" show-with-prop-name="Model" show-with-prop-value="variable" text="方式" text-zh-cn="方式" text-zh-tw="方式" text-en="Type" type="combo" items="on=ON时闪烁,off=OFF时闪烁" default="on" items-zh-cn="on=ON时闪烁,off=OFF时闪烁" items-zh-tw="on=ON時閃爍,off=OFF時閃爍" items-en="on=Blinking ON,off=Blinking OFF"/>
+					<property name="IsOFFCtrl" IsBr="true" show-with-prop-name="Model" show-with-prop-value="state" type="bool" default="false" text="OFF时控制" text-zh-cn="OFF时控制" text-zh-tw="OFF時控制" text-en="Control at OFF"/>
+					<property name="FrqTime" show-with-prop-name="Model" show-with-prop-value="state,variable" text="频率(ms)" type="int" default="1000" Minimum="100" Maximum="100000" text-zh-cn="频率(ms)" text-zh-tw="頻率(ms)" text-en="Frequency(ms)" />
+				</group>
+				<scripts>
+					<script id="UpdateSymbol">
+						<![CDATA[
+							function UpdateSymbol(){
+								if(!CurrentElement.HasAttr("v"))
+								{
+									var fontName = CurrentElement.SelectByLocalId("st").GetAttr("font-family");
+									if(CurrentElement.HashFont(fontName))
+									{
+										CurrentElement.SelectByLocalId("st").SetAttr("fonten",CurrentElement.GetFontEnglishName(fontName));
+									}
+									else
+									{
+										CurrentElement.SelectByLocalId("st").SetAttr("font-family","宋体");
+										CurrentElement.SelectByLocalId("st").SetAttr("fonten","SimSun");
+									}
+									CurrentElement.SetAttr("v","0.1");
+								}
+							}
+						]]>
+					</script>
+					<script id="EnblChanged">
+						<![CDATA[
+							function EnblChanged(){
+								var model = CurrentElement.GetAttr("Model");
+								if(model == "state")
+								{
+									var id = CurrentElement.GetAttrInt("EnblExps-id");
+									var state = true;
+									if(id != 0)
+									{
+										state = Variable.GetById(id);
+										var isOFFCtrl = CurrentElement.GetAttrBool("IsOFFCtrl");
+										if(isOFFCtrl)
+										{
+											state = !state;
+										}
+									}
+									CurrentElement.SetTimerState("BlinkingTime", state);
+									if(!state)
+									{
+										CurrentElement.SetSymbolState(0);
+										CurrentElement.SetAttr("BlinkSt",0);
+									}
+								}
+							}
+						]]>
+					</script>
+					<script id="TmIntervalLoad">
+						<![CDATA[
+							function TmIntervalLoad(){
+								CurrentElement.SetSymbolState(0);
+								var state = false;
+								var model = CurrentElement.GetAttr("Model");
+								if(model == "")
+								{
+									model = "none";
+								}
+								if(model != "none")
+								{
+									state = true;
+								}
+								if(state)
+								{
+									var interval = CurrentElement.GetAttrInt("FrqTime");
+									CurrentElement.SetTimerInterval("BlinkingTime", interval);
+									VarChg();
+								}
+								if(model == "state")
+								{
+									state = false;
+								}
+								CurrentElement.SetTimerState("BlinkingTime", state);
+							}
+						]]>
+					</script>
+					<script id="InverTmChg">
+						<![CDATA[
+							function InverTmChg(){
+								var model = CurrentElement.GetAttr("Model");
+								var stateNo = CurrentElement.GetAttrInt("BlinkSt");
+								switch(model)
+								{
+									case "state":
+										if(stateNo == 0)
+										{
+											stateNo = 1;
+										}
+										else
+										{
+											stateNo = 0;
+										}
+                    CurrentElement.SetSymbolState(stateNo);
+								    CurrentElement.SetAttr("BlinkSt",stateNo);
+										break;
+									case "variable":
+                    var unVis = CurrentElement.SelectByLocalId("si").GetAttr("unvis");
+                    if("true" == unVis)
+                    {
+                      break;
+                    }
+										var isShow = !CurrentElement.GetAttrBool("isShow");
+                    var txtEle = CurrentElement.SelectByLocalId("st")
+                    if(typeof(txtEle) != "undefined")
+                    {
+                      if("true" == txtEle.GetAttr("toPic"))
+                      {
+                        var txtElePic = CurrentElement.SelectByLocalId("sti");
+                        txtElePic.Show(isShow);
+                      }
+                      else
+                      {
+                        txtEle.Show(isShow);
+                      }
+                    }
+                    CurrentElement.Show(isShow);
+                    CurrentElement.SetAttr("isShow",isShow);
+										break;
+                  default:
+                    break;
+								}
+							} 
+						]]>
+					</script>
+					<script id="VarChg">
+						<![CDATA[
+							function VarChg(){	
+								var model = CurrentElement.GetAttr("Model");
+								if(model == "")
+								{
+									model = "none";
+								}
+								var isRun = false;
+								var type = "";
+								switch(model)
+								{
+									case "none":
+										isRun = true;
+										break;
+									case "variable":
+										isRun = true;
+										type = CurrentElement.GetAttr("Type");
+										break;
+								}
+								
+								if(isRun)
+								{
+									var value = false;
+									var readVarId = CurrentElement.GetAttrInt("RdVar-id");
+									if(readVarId != 0)
+									{
+										value = Variable.GetById(readVarId);
+										if((type == "on" && value) || (type == "off" && !value))
+										{
+											CurrentElement.SetTimerState("BlinkingTime", true);
+										}
+										else
+										{
+											CurrentElement.SetTimerState("BlinkingTime", false);
+										}
+									}
+									var oppositeState = CurrentElement.GetAttrBool("RvrsSt");
+									if(oppositeState)
+									{
+										value = !value;
+									}
+									var stateValue = 0;
+									if(value)
+									{
+										stateValue = 1;
+									}
+									CurrentElement.SetSymbolState(stateValue);
+                  var unVis = CurrentElement.SelectByLocalId("si").GetAttr("unvis");
+                  if("true" == unVis)
+                  {
+                    return;
+                  }
+                  else
+                  {
+                    var isShow = true;
+                    var txtEle = CurrentElement.SelectByLocalId("st")
+                    if(typeof(txtEle) != "undefined")
+                    {
+                      if("true" == txtEle.GetAttr("toPic"))
+                      {
+                        var txtElePic = CurrentElement.SelectByLocalId("sti");
+                        txtElePic.Show(isShow);
+                      }
+                      else
+                      {
+                        txtEle.Show(isShow);
+                      }
+                    }
+                    CurrentElement.Show(isShow);
+                    CurrentElement.SetAttr("isShow",isShow);
+                  }
+								}
+							}
+						]]>
+					</script>
+				</scripts>
+			</hwsymbol>
+      <g>
+        <g sign="state">
+          <g sign="svg">
+            <g transform="matrix(0.487805, 0, 0, 0.487805, -2E-06, 6.999937E-06)">
+              <defs>
+                <radialGradient id="HWIDone">
+                  <stop stop-color="#FFFFFF" offset="0" />
+                  <stop stop-color="#006000" offset="1" />
+                </radialGradient>
+              </defs>
+              <circle cx="105" cy="105" r="100" fill="#666666" stroke="none" />
+              <circle cx="100" cy="100" r="100" fill="#DDDDDD" stroke="none" />
+              <circle cx="100" cy="100" r="90" fill="url(#HWIDone)" stroke="none" />
+            </g>
+          </g>
+          <g sign="text">
+            <textBlock localid="st" x="0" y="0" width="100" height="100" fill="none" stroke="none" text-color="red" text-anchor="center" font-family="宋体" fonten="SimSun" font-size="10" sh="13" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </symbol>

@@ -1,0 +1,125 @@
+{
+ "schema": "haiwell-hpk-modules/1.0",
+ "source_files": [
+  "SKILL.md",
+  "references/module-recipes.md",
+  "references/data-contract.md",
+  "references/boundaries.md",
+  "assets/template.html"
+ ],
+ "architecture": "一份 PROC 对象驱动五页；五页共享同一状态 S，切页不丢数据；三条正交维度 = 工艺数据 x 5 模块 x 布局配色",
+ "canvas": [1024, 600],
+ "status_bar_h": 44,
+ "modules": [
+  {
+   "id": "overview", "name": "运行总览", "entry": "常显",
+   "structure": "左 1fr 设备面板 + 右 300px 侧栏（left 布局收窄到 292）",
+   "content": [
+    "面板头（工艺名 + 设备监视）",
+    "工艺链 SVG plotSvg()：viewBox 680x292，6 台设备等距（间距 97），基线 y=134，名称 y+58、状态 y+77",
+    "4 步工序条，第 2 项常亮表示当前工步",
+    "侧栏 2x2 指标网格（26px 数值 + 单位）",
+    "配方卡 4 行键值 + 数据状态"
+   ],
+   "linkage": "summary 中键名若与某 parameters[].label 相同则显示该参数当前值；参数页写入后总览立刻同步",
+   "live": "设备图形随状态变化：运行旋叶轮、故障变红、停用变暗；管路在两端设备都运行时才亮",
+   "haiwell_landing": "设备图走 picture_query + autoplace + Shape + is_part；工序条与指标文字逐项 TxtBlock；指标数值用 NumShowIput 类"
+  },
+  {
+   "id": "manual", "name": "手动界面", "entry": "操作需 手动模式 且 自动循环停止",
+   "structure": "顶部工具栏（模式切换）+ 3x2 设备卡网格 + 底部说明",
+   "card": "名称 + 状态徽标 / 读数 + 单位 / 允许条件 / 三个按钮（正动作、反动作、故障演示）",
+   "gates": {"单机启停/轴点动": "手动模式 且 自动循环停止", "故障注入（演示）": "无门禁，常可用"},
+   "jog": "轴点动每次 ±0.1；实际工程应为按住持续、松开释放；五重释放 = 指针松开/取消/失焦/页面隐藏/切页",
+   "haiwell_landing": "按钮用 FunBtn / BitSw；s0/s1 只表示按下反馈，不得冒充设备已执行；故障演示不进真实项目"
+  },
+  {
+   "id": "parameters", "name": "参数", "entry": "写入需停机",
+   "structure": "工具栏（草稿计数 + 撤销 + 写入）+ 6 列表格（分组/名称/设定值/单位/范围/步长）+ 底部提示",
+   "two_stage_write": [
+    "点设定值 -> 数字键盘 4x4：7 8 9 退格 / 4 5 6 负号 / 1 2 3 小数点 / 清空 0 取消 确认",
+    "校验通过进 drafts，值按钮加 dirty 描边，生效值不变",
+    "点写入参数才落到 params，且要求 !running",
+    "撤销修改清空 drafts，不影响生效值"
+   ],
+   "validation_order": ["空/非数字 -> 请输入有效数值", "超范围 -> 数值应在 min ～ max 之间", "不合步长 -> 数值不符合输入步长"],
+   "step_rule": "(v-min)/step 与 round 的差 <= 1e-6",
+   "haiwell_landing": "数值框用 NumShowIput / TxtShowIput / DataShowIput；数字键盘无原生对应，须 deferred + reason"
+  },
+  {
+   "id": "io", "name": "IO界面", "entry": "强制需 手动 且 停止",
+   "structure": "三栏同屏：DI 8 / DO 8 / AI 4，每栏底部一行注释；992 宽下每栏约 324px，8 行不需滚动",
+   "correct_vs_wrong": [
+    {"item": "DI 状态", "correct": "from:'<设备id>' 跟随设备通断，或 '!<id>' 取反", "wrong": "用信号名正则猜 ON/OFF，永远是常量"},
+    {"item": "DO 状态", "correct": "maps:'<设备id>' | '@alarm' | '@ready' 语义绑定", "wrong": "按数组下标对齐第 i 台设备"},
+    {"item": "强制", "correct": "forces[i] = on | off | undefined 三态循环，可回到自动", "wrong": "只有开/关，无法回到自动"},
+    {"item": "AI", "correct": "4 项指标全部实时刷新", "wrong": "只有第一项动，其余写死"},
+    {"item": "外部信号", "correct": "from:null, fixed:true + 标 * + 注释「需外部信号，静态占位」", "wrong": "假装有值且不声明"}
+   ],
+   "haiwell_landing": "DI/DO 状态灯用 BitLamp / WordLamp；强制按钮用 BitSw / WordSw；位号是界面逻辑位号，不是 PLC 地址"
+  },
+  {
+   "id": "maintenance", "name": "系统维护", "entry": "常显",
+   "tabs": ["设备保养", "系统设置", "工程信息"],
+   "content": [
+    "设备保养：4 项维护（名称 + 任务 + elapsed/interval h + 登记）+ 4 项点检复选；登记只把 elapsed 归零，不清零累计产量",
+    "系统设置：显示名称、刷新周期、亮度、保存/恢复默认；运行信息（模式、循环状态、活动报警、强制点数、当前配色布局）",
+    "工程信息：项目标识、显示规格、设备/点位数量、边界声明（必读）"
+   ],
+   "haiwell_landing": "全部为 TxtBlock + FunBtn 登记；边界声明必须原样保留同等口径"
+  }
+ ],
+ "global_action_bar": {
+  "composition": "消息条 + 启动 + 停止 + 复位 + 报警（带计数）",
+  "buttons": [
+   {"name": "启动", "enabled": "!running", "behaviour": "running=true，设备恢复"},
+   {"name": "停止", "enabled": "running", "behaviour": "running=false，非阀设备全部转停止"},
+   {"name": "复位", "enabled": "!running", "behaviour": "清故障、清报警确认；不清产量、不自动启动"},
+   {"name": "报警", "enabled": "常显", "behaviour": "打开报警对话框；有活动报警时计数块变红"}
+  ]
+ },
+ "permission_matrix": {
+  "能看到不等于能操作": true,
+  "手动命令": "手动模式 且 自动停止",
+  "参数写入": "自动停止",
+  "DO 强制": "手动模式 且 自动停止",
+  "复位": "自动停止",
+  "disabled_rule": "任一门禁不满足，按钮必须 disabled（视觉变淡）并在点击时给出文字原因；只置灰不解释，操作员会以为是死机"
+ },
+ "data_contract": {
+  "entry_object": "const PROC = {...} 是唯一必改对象",
+  "top_level": ["id", "code", "name", "family", "description", "steps", "message", "metrics", "devices", "parameters", "summary", "io_di", "io_do", "maintenance", "checks", "alarms", "svg"],
+  "counts_in_default": {"metrics": 4, "devices": 6, "parameters": 8, "io_di": 8, "io_do": 8, "maintenance": 4, "checks": 4, "alarms": 3, "steps": 4},
+  "device_kinds": ["motor", "pump", "valve", "axis", "heater", "instrument", "tank"],
+  "metric_modes": {"count": "随 tick 递增（产量、检测量一类累计值）", "drift": "在 value 上下按 |value|*0.006 做正弦微动，小数位继承 value 的位数"},
+  "tick": "250ms 刷新 4 项指标，1s 刷新时钟",
+  "id_rule": "id 是全局引用键：DI.from、DO.maps、报警.trigger 都靠它关联；不要重命名 id 而不改引用"
+ },
+ "boundaries": {
+  "is": "1024x600 的界面原型 / 交互样板 / 视觉与交互评审载体",
+  "is_not": "可联调的人机界面、已导入厂商软件的画面、经过核实的安全系统",
+  "must_declare": [
+   "不连 PLC：所有数值、设备状态、DI/DO/AI、报警均为本地模拟，不写真实设备",
+   "位号不是 PLC 地址，接工程须按现场变量表逐项替换",
+   "设计数据待核实：参数范围、步长、报警策略、维护周期为设计推拟",
+   "软件启停 != 安全功能：不可替代安全回路、实体急停与能量隔离"
+  ],
+  "not_done_is_not_pass": ["10 寸实机触控命中、手套操作、强光可读性", "目标面板浏览器内核兼容与性能", "全部页面 x 全部配色 x 全部布局逐张视觉复核", "现场网络、PLC 通信、真实配方与联锁", "厂商工程软件导入"],
+  "three_state_rules": ["自动停止 != 解除已有强制", "确认报警 != 故障恢复", "复位 != 清零产量、!= 自动启动"],
+  "five_source_breakpoints_fixed": [
+   "报警计数硬编码 0 / 弹窗写死无报警 -> trigger 派生活动报警",
+   "inputValue 正则猜 ON/OFF -> from:'<设备id>' 绑定设备通断",
+   "DO 按序号对齐设备 -> maps 语义映射",
+   "定时器只更新 values[0] -> 4 项指标全部实时",
+   "43 套图合并成 1.31MB 单 JS -> 资产分文件按需引用"
+  ]
+ },
+ "haiwell_landing_summary": {
+  "reuse": "方法论：状态派生不猜、令牌取色、四区几何、双通道、门禁、静态占位如实标注、边界声明口径",
+  "replace": "控件换成 15 类原生类型；role 换成 ROLES；无原生类型的仪表/填充/报警浏览/趋势/数字键盘如实 deferred + reason",
+  "never": "不注入浏览器 DOM/SVG 到 svgdata；不写 PLC 地址、变量绑定或脚本；变量槽 unbound",
+  "native_acceptance": "unverified"
+ },
+ "native_acceptance": "unverified",
+ "evidence_level": "reference_only"
+}

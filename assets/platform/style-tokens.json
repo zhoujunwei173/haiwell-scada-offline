@@ -1,0 +1,83 @@
+{
+  "control_type_counts": {
+    "TxtBlock": 6,
+    "FunBtn": 4,
+    "WinOpBtn": 4,
+    "Shape": 4,
+    "BitLamp": 2,
+    "BitSw": 3,
+    "WordLamp": 2,
+    "WordSw": 2,
+    "MutiSw": 2,
+    "NumShowIput": 2,
+    "TxtShowIput": 2,
+    "DataShowIput": 2,
+    "MoveShape": 2,
+    "RotateShape": 2,
+    "HWBoard4": 2
+  },
+  "colors": [
+    "BackColor1=#ABC327",
+    "BackColor2=#E5E5E5",
+    "BackColor3=#999999",
+    "BackColor4=#4C4C4C",
+    "BackColor5=#7F7F7F",
+    "HWBackColor1=#004080",
+    "HWBackColor1=#0080FF",
+    "HWBackColor1=#DDDDDD",
+    "HWBackColor2=#000000",
+    "HWBackColor2=#666666",
+    "HWBackColor2=#C1A075",
+    "HWBackColor2=#FFFFFF",
+    "HWBackColor3=#006000",
+    "HWBackColor3=#00FF00",
+    "HWBackColor3=#ABC327",
+    "HWBackColor=#0080FF",
+    "HWBackColor=#2E68AA",
+    "HWBackColor=#56A36C",
+    "HWBackColor=#5E8579",
+    "HWBackColor=#61FF69",
+    "HWBackColor=#778899",
+    "HWBackColor=#77C34F",
+    "HWBackColor=#ABC327",
+    "HWBackColor=#C7E1F0",
+    "HWBackColor=#DB9019",
+    "HWBackColor=#EACF02",
+    "HWBackColor=#FFFFFF",
+    "HWBorderColor=#DDDDDD",
+    "HWBorderDarkColor=#666666",
+    "HWBorderLightColor=#FFFFFF",
+    "HWStateColor=#006000",
+    "HWStateColor=#28FF28",
+    "HWStateColor=#750000",
+    "HWStateColor=#FF2D2D",
+    "HWStrokeColor=#000000",
+    "TxtColor=black",
+    "TxtColor=white",
+    "textBlock.fill=#778899",
+    "textBlock.fill=none",
+    "textBlock.stroke=none",
+    "textBlock.text-color=#000000",
+    "textBlock.text-color=black",
+    "textBlock.text-color=red",
+    "textBlock.text-color=white"
+  ],
+  "fonts": [
+    "宋体",
+    "宋体 / SimSun"
+  ],
+  "font_sizes_local": [
+    "10",
+    "12",
+    "16",
+    "20"
+  ],
+  "text_align": [
+    "center",
+    "left"
+  ],
+  "languages": [
+    "en_0",
+    "zh_0"
+  ]
+}

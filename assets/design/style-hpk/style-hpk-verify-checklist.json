@@ -1,0 +1,313 @@
+{
+ "schema": "haiwell-hpk-verify-checklist/1.0",
+ "source": "scripts/verify.cjs (jsdom interaction smoke test)",
+ "assertion_call_sites": 54,
+ "runtime_assertions_measured": 60,
+ "runtime_fail": 0,
+ "measurement": "node scripts/verify.cjs assets/template.html, 2026-11-12; static ok() call sites expand through forEach loops and conditional branches",
+ "sections": {
+  "initial-render-and-navigation": 12,
+  "manual-gates": 4,
+  "parameter-two-stage-write": 9,
+  "io-derivation-and-force": 9,
+  "alarm-state-machine": 9,
+  "reset-semantics": 4,
+  "maintenance": 6,
+  "design-tokens": 1
+ },
+ "alarm_assertions": [
+  "ok(!!wb, '注入故障后未出现报警徽标');",
+  "ok($('[data-act=\"alarm\"]').textContent.includes('1'), '报警计数应为1');",
+  "ok(!!wb2 && wb2.textContent.includes('1'), '未映射报警的设备不应增加计数');",
+  "ok($('#dlg-alarm').open === true, '报警对话框未打开');",
+  "ok(!!ackBtn, '缺少确认按钮');",
+  "ok($('#alarm-body').textContent.includes('未确认 0'), '确认后未确认数未归零');",
+  "ok($('#alarm-body').textContent.includes('已确认'), '缺少已确认状态');",
+  "ok($('#dlg-alarm').open === true, '确认后对话框应保持打开');",
+  "ok(!!$('.badge.warn'), '确认后活动报警不应消失（确认≠恢复）');"
+ ],
+ "reset_assertions": [
+  "ok($$('.badge.warn').length === 0, '复位后仍有活动报警');",
+  "ok($('[data-act=\"alarm\"]').textContent.includes('0'), '复位后报警计数未归零');",
+  "ok($('[data-metric=\"0\"]').textContent === prod, '复位竟清零产量');",
+  "ok($('[data-act=\"start\"]').disabled === false, '复位后未转为可启动');"
+ ],
+ "haiwell_adaptation": {
+  "note": "These assertions run against a browser DOM prototype. They are NOT haiwell acceptance tests.",
+  "must": "Translate them into design-contract rules; haiwell acceptance stays native_acceptance=unverified."
+ },
+ "native_acceptance": "unverified",
+ "evidence_level": "reference_only",
+ "assertions": [
+  {
+   "line": 69,
+   "section": "initial-render-and-navigation",
+   "source": "ok($('#hmi').children.length > 0, '初始渲染为空');"
+  },
+  {
+   "line": 70,
+   "section": "initial-render-and-navigation",
+   "source": "ok($$('.ni').length === 5, '导航项应为5，实际' + $$('.ni').length);"
+  },
+  {
+   "line": 71,
+   "section": "initial-render-and-navigation",
+   "source": "ok($$('.steps i').length === (PROC.steps || []).length, '工序条数量不符');"
+  },
+  {
+   "line": 72,
+   "section": "initial-render-and-navigation",
+   "source": "ok($$('.metric').length === N_METRIC, `指标数应为${N_METRIC}，实际${$$('.metric').length}`);"
+  },
+  {
+   "line": 73,
+   "section": "initial-render-and-navigation",
+   "source": "ok($$('.plot svg').length === 1, '工艺链 SVG 缺失');"
+  },
+  {
+   "line": 74,
+   "section": "initial-render-and-navigation",
+   "source": "ok($$('.plot svg text').length === N_DEV * 2, `工艺链标签应为${N_DEV * 2}（${N_DEV}名称+${N_DEV}状态），实际${$$('.plot svg text').length}`);"
+  },
+  {
+   "line": 75,
+   "section": "initial-render-and-navigation",
+   "source": "ok($('[data-act=\"start\"]').disabled === true, '运行中「启动」应禁用');"
+  },
+  {
+   "line": 76,
+   "section": "initial-render-and-navigation",
+   "source": "ok($('[data-act=\"reset\"]').disabled === true, '运行中「复位」应禁用');"
+  },
+  {
+   "line": 77,
+   "section": "initial-render-and-navigation",
+   "source": "ok($('[data-act=\"stop\"]').disabled === false, '运行中「停止」应可用');"
+  },
+  {
+   "line": 78,
+   "section": "initial-render-and-navigation",
+   "source": "ok($('.plot svg').textContent.includes(PROC.devices[0].name), '工艺链首台设备名未渲染');"
+  },
+  {
+   "line": 81,
+   "section": "initial-render-and-navigation",
+   "source": "try { navTo(m); ok($('#hmi').textContent.length > 50, '切页 ' + m + ' 内容为空'); }"
+  },
+  {
+   "line": 82,
+   "section": "initial-render-and-navigation",
+   "source": "catch (e) { ok(false, '切页 ' + m + ' 异常：' + e.message); }"
+  },
+  {
+   "line": 86,
+   "section": "manual-gates",
+   "source": "ok($$('.dcard').length === N_DEV, `设备卡应为${N_DEV}，实际${$$('.dcard').length}`);"
+  },
+  {
+   "line": 87,
+   "section": "manual-gates",
+   "source": "ok($('[data-act=\"dev-on\"]').disabled === true, '自动模式下单机启动应禁用');"
+  },
+  {
+   "line": 89,
+   "section": "manual-gates",
+   "source": "ok($('[data-act=\"dev-on\"]').disabled === false, '手动且停止时单机启动应可用');"
+  },
+  {
+   "line": 96,
+   "section": "manual-gates",
+   "source": "ok(get() !== p0, `轴「${ax.name}」点动未改变位置（${p0}）`);"
+  },
+  {
+   "line": 101,
+   "section": "parameter-two-stage-write",
+   "source": "ok($$('.vbtn').length === N_PARAM, `参数行应为${N_PARAM}，实际${$$('.vbtn').length}`);"
+  },
+  {
+   "line": 104,
+   "section": "parameter-two-stage-write",
+   "source": "ok($('#dlg-num').open === true, '数字键盘未打开');"
+  },
+  {
+   "line": 107,
+   "section": "parameter-two-stage-write",
+   "source": "ok(/之间|范围/.test($('#num-err').textContent), '越界未被拦截');"
+  },
+  {
+   "line": 109,
+   "section": "parameter-two-stage-write",
+   "source": "ok(/步长/.test($('#num-err').textContent), '步长违规未被拦截（' + nb.value + '）');"
+  },
+  {
+   "line": 114,
+   "section": "parameter-two-stage-write",
+   "source": "ok($('#dlg-num').open === false, '合法值未关闭键盘');"
+  },
+  {
+   "line": 115,
+   "section": "parameter-two-stage-write",
+   "source": "ok($('[data-key=\"' + P.key + '\"]').classList.contains('dirty'), '草稿未标脏');"
+  },
+  {
+   "line": 118,
+   "section": "parameter-two-stage-write",
+   "source": "ok($('[data-key=\"' + P.key + '\"]').classList.contains('dirty') === true, '运行中竟允许写入参数');"
+  },
+  {
+   "line": 120,
+   "section": "parameter-two-stage-write",
+   "source": "ok(Math.abs(Number($('[data-key=\"' + P.key + '\"]').textContent.trim()) - nv) < 1e-6, '写入未生效');"
+  },
+  {
+   "line": 121,
+   "section": "parameter-two-stage-write",
+   "source": "ok($('[data-key=\"' + P.key + '\"]').classList.contains('dirty') === false, '写入后仍标脏');"
+  },
+  {
+   "line": 124,
+   "section": "io-derivation-and-force",
+   "source": "ok($$('.fbtn').length === N_DO, `DO 强制按钮应为${N_DO}，实际${$$('.fbtn').length}`);"
+  },
+  {
+   "line": 126,
+   "section": "io-derivation-and-force",
+   "source": "ok($$('.led.stat').length === staticN, `静态 DI 标记应为${staticN}，实际${$$('.led.stat').length}`);"
+  },
+  {
+   "line": 127,
+   "section": "io-derivation-and-force",
+   "source": "ok($$('.io-row').length >= N_DI + N_DO, 'IO 行数不足');"
+  },
+  {
+   "line": 128,
+   "section": "io-derivation-and-force",
+   "source": "ok($('[data-act=\"force\"]').disabled === false, '手动+停止时强制应可用');"
+  },
+  {
+   "line": 131,
+   "section": "io-derivation-and-force",
+   "source": "ok($('[data-act=\"force\"]').disabled === true, '运行中强制按钮应禁用');"
+  },
+  {
+   "line": 134,
+   "section": "io-derivation-and-force",
+   "source": "ok($('[data-act=\"force\"]').disabled === false, '手动停止时强制应可用');"
+  },
+  {
+   "line": 136,
+   "section": "io-derivation-and-force",
+   "source": "ok($$('.fbtn.f').length === 1, '第一次强制未生效');"
+  },
+  {
+   "line": 138,
+   "section": "io-derivation-and-force",
+   "source": "ok($$('.fbtn.f').length === 1, '第二次应为强制 OFF');"
+  },
+  {
+   "line": 140,
+   "section": "io-derivation-and-force",
+   "source": "ok($$('.fbtn.f').length === 0, '第三次应解除回自动');"
+  },
+  {
+   "line": 148,
+   "section": "alarm-state-machine",
+   "source": "ok(!!wb, '注入故障后未出现报警徽标');"
+  },
+  {
+   "line": 149,
+   "section": "alarm-state-machine",
+   "source": "ok($('[data-act=\"alarm\"]').textContent.includes('1'), '报警计数应为1');"
+  },
+  {
+   "line": 157,
+   "section": "alarm-state-machine",
+   "source": "ok(!!wb2 && wb2.textContent.includes('1'), '未映射报警的设备不应增加计数');"
+  },
+  {
+   "line": 160,
+   "section": "alarm-state-machine",
+   "source": "ok($('#dlg-alarm').open === true, '报警对话框未打开');"
+  },
+  {
+   "line": 163,
+   "section": "alarm-state-machine",
+   "source": "ok(!!ackBtn, '缺少确认按钮');"
+  },
+  {
+   "line": 166,
+   "section": "alarm-state-machine",
+   "source": "ok($('#alarm-body').textContent.includes('未确认 0'), '确认后未确认数未归零');"
+  },
+  {
+   "line": 167,
+   "section": "alarm-state-machine",
+   "source": "ok($('#alarm-body').textContent.includes('已确认'), '缺少已确认状态');"
+  },
+  {
+   "line": 168,
+   "section": "alarm-state-machine",
+   "source": "ok($('#dlg-alarm').open === true, '确认后对话框应保持打开');"
+  },
+  {
+   "line": 169,
+   "section": "alarm-state-machine",
+   "source": "ok(!!$('.badge.warn'), '确认后活动报警不应消失（确认≠恢复）');"
+  },
+  {
+   "line": 179,
+   "section": "reset-semantics",
+   "source": "ok($$('.badge.warn').length === 0, '复位后仍有活动报警');"
+  },
+  {
+   "line": 180,
+   "section": "reset-semantics",
+   "source": "ok($('[data-act=\"alarm\"]').textContent.includes('0'), '复位后报警计数未归零');"
+  },
+  {
+   "line": 181,
+   "section": "reset-semantics",
+   "source": "ok($('[data-metric=\"0\"]').textContent === prod, '复位竟清零产量');"
+  },
+  {
+   "line": 182,
+   "section": "reset-semantics",
+   "source": "ok($('[data-act=\"start\"]').disabled === false, '复位后未转为可启动');"
+  },
+  {
+   "line": 185,
+   "section": "maintenance",
+   "source": "ok($$('[data-act=\"svc\"]').length === N_SVC, `维护项应为${N_SVC}`);"
+  },
+  {
+   "line": 186,
+   "section": "maintenance",
+   "source": "ok($$('[data-act=\"chk\"]').length === N_CHK, `点检项应为${N_CHK}`);"
+  },
+  {
+   "line": 190,
+   "section": "maintenance",
+   "source": "ok(a0 !== a1, '登记保养未重置周期计数 ' + a0 + '→' + a1);"
+  },
+  {
+   "line": 195,
+   "section": "maintenance",
+   "source": "ok(new RegExp('1 / ' + N_CHK).test($('#hmi').textContent), '点检计数未更新');"
+  },
+  {
+   "line": 198,
+   "section": "maintenance",
+   "source": "ok(/显示与数据/.test($('#hmi').textContent), '设置子页未打开');"
+  },
+  {
+   "line": 200,
+   "section": "maintenance",
+   "source": "ok(/边界声明/.test($('#hmi').textContent), '工程信息子页未打开');"
+  },
+  {
+   "line": 204,
+   "section": "design-tokens",
+   "source": "ok(cs.getPropertyValue('--' + t).trim() !== '', '令牌 --' + t + ' 未注入');"
+  }
+ ]
+}

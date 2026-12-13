@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>dy工控北极熊 · 水处理界面模板</title>
+  <link rel="stylesheet" href="assets/gallery.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <a class="brand" href="index.html" aria-label="水处理界面图库首页">
+        <span class="brand-mark"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 2C10 9 4 15 4 21a10 10 0 0 0 20 0C24 15 18 9 14 2Z"/><path d="M9 21a5 5 0 0 0 5 5M8 16h12"/></svg></span>
+        <span><span class="brand-eyebrow">WATER TREATMENT</span><strong>dy工控北极熊</strong></span>
+      </a>
+      <div class="project-meta"><span>10 英寸触摸屏</span><strong>1024 × 600 px</strong><small>全套交互预览 · 第 3 版</small></div>
+    </header>
+
+    <section class="intro-row">
+      <div><h1>一览工艺，细看设备。</h1><p>选择主题，比较三套配色与布局；点选画面内设备查看详情。</p></div>
+      <dl class="summary-counts" aria-label="图库范围">
+        <div><dt>工艺路线</dt><dd id="process-count">32</dd></div>
+        <div><dt>设备图鉴</dt><dd id="equipment-page-count">8</dd></div>
+        <div><dt>设备类型</dt><dd id="equipment-count">64</dd></div>
+        <div><dt>预览画面</dt><dd id="view-count">720</dd></div>
+      </dl>
+    </section>
+
+    <button type="button" class="directory-toggle" id="directory-toggle" data-state="s0" aria-expanded="false" aria-controls="directory"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span>筛选与选择主题</span><span id="mobile-current">工艺路线</span><span class="toggle-chevron">⌄</span></button>
+
+    <div class="workspace" id="workspace">
+      <aside class="directory" id="directory" aria-label="主题目录">
+        <div class="directory-heading"><h2>主题目录</h2><span id="directory-total">40 个主题</span></div>
+        <div class="kind-switch" aria-label="主题类别">
+          <button type="button" data-kind="process" aria-pressed="true" data-state="s0">工艺路线 <span id="kind-process-count">32</span></button>
+          <button type="button" data-kind="equipment" aria-pressed="false" data-state="s0">设备图鉴 <span id="kind-equipment-count">8</span></button>
+        </div>
+        <label class="search-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索工艺或设备" aria-label="搜索工艺或设备"><button type="button" class="clear-search" id="clear-search" data-state="s0" aria-label="清除搜索" hidden>×</button></label>
+        <label class="group-field"><span>工艺分组</span><select id="group-filter" aria-label="按分组筛选"><option value="all">全部分组</option></select></label>
+        <div class="list-heading"><span id="result-count">全部 32 条工艺</span><span>选择查看</span></div>
+        <nav class="theme-list" id="theme-list" aria-label="预览主题"></nav>
+        <div class="empty-results" id="empty-results" hidden><strong>没有找到匹配主题</strong><span>换个关键词，或选择全部分组。</span><button type="button" id="clear-filters" data-state="s0">清除筛选</button></div>
+        <div class="directory-note"><span class="note-dot"></span><span>常见工艺覆盖 · 所有数据为本地模拟</span></div>
+      </aside>
+
+      <main class="viewer" aria-label="工艺与设备预览">
+        <div class="viewer-title-row">
+          <div class="current-identity"><div class="current-breadcrumb"><span id="current-kind">工艺路线</span><span>/</span><span id="current-group">给水净化</span></div><h2 id="current-title">正在载入主题</h2></div>
+          <div class="sequence-controls"><button type="button" id="previous-page" data-state="s0" aria-label="上一个主题">←</button><span id="page-position">1 / 32</span><button type="button" id="next-page" data-state="s0" aria-label="下一个主题">→</button></div>
+        </div>
+        <p class="current-description" id="current-description">工艺主线、关键支路和设备状态集中呈现。</p>
+
+        <div class="variant-choices" role="tablist" aria-label="配色与布局方案">
+          <button type="button" class="variant-choice" id="variant-a" data-variant="A" role="tab" aria-selected="true" aria-controls="preview-stage" data-state="s0"><span class="palette palette-a"><i></i><i></i><i></i></span><span><strong>A · 深蓝青蓝</strong><small>底部导航 · 流程优先</small></span><span class="choice-check">✓</span></button>
+          <button type="button" class="variant-choice" id="variant-b" data-variant="B" role="tab" aria-selected="false" aria-controls="preview-stage" data-state="s0"><span class="palette palette-b"><i></i><i></i><i></i></span><span><strong>B · 浅灰青绿</strong><small>左侧导航 · 集中监测</small></span><span class="choice-check">✓</span></button>
+          <button type="button" class="variant-choice" id="variant-c" data-variant="C" role="tab" aria-selected="false" aria-controls="preview-stage" data-state="s0"><span class="palette palette-c"><i></i><i></i><i></i></span><span><strong>C · 石墨灰橙</strong><small>顶部导航 · 指标优先</small></span><span class="choice-check">✓</span></button>
+        </div>
+
+        <div class="full-module-choices" aria-label="六项完整业务页面"><button data-state="s0" data-module-choice="overview" aria-pressed="true">工艺总览</button><button data-state="s0" data-module-choice="control" aria-pressed="false">设备控制</button><button data-state="s0" data-module-choice="quality" aria-pressed="false">水质监测</button><button data-state="s0" data-module-choice="trends" aria-pressed="false">运行趋势</button><button data-state="s0" data-module-choice="alarms" aria-pressed="false">报警记录</button><button data-state="s0" data-module-choice="settings" aria-pressed="false">系统设置</button></div>
+        <div class="stage-toolbar"><span class="stage-label"><i class="live-dot"></i><span id="preview-status" aria-live="polite">本地模拟预览</span></span><div class="stage-tools"><button type="button" id="fit-mode" data-state="s0" aria-pressed="true">适应窗口</button><button type="button" id="native-mode" data-state="s0" aria-pressed="false">100%</button><a id="standalone-link" href="#" target="_blank" rel="noopener">单独打开 <span aria-hidden="true">↗</span></a></div></div>
+        <section class="preview-stage" id="preview-stage" role="tabpanel" aria-labelledby="variant-a"><div class="viewport" id="viewport"><div id="frame-box"><iframe id="preview-frame" title="水处理触摸屏预览" width="1024" height="600"></iframe></div></div></section>
+        <div class="stage-caption"><span>原生画布 <b>1024 × 600</b></span><span id="variant-caption">方案 A · 底部六项导航</span></div>
+
+        <section class="simulation-tools" aria-label="本地模拟工具">
+          <div class="simulation-title"><strong>预览模拟</strong><small>只改变演示状态</small></div>
+          <div class="scenario-field"><span class="tool-label">状态场景</span><div class="scenario-buttons"><button type="button" data-scenario="normal" data-state="s0" aria-pressed="true">正常</button><button type="button" data-scenario="offline" data-state="s0" aria-pressed="false">通信中断</button><button type="button" data-scenario="stale" data-state="s0" aria-pressed="false">数据陈旧</button><button type="button" data-scenario="alarm" data-state="s0" aria-pressed="false">设备故障</button></div></div>
+          <label class="load-field"><span><span class="tool-label">模拟流量倍率</span><output id="load-output">100%</output></span><input id="load-range" type="range" min="70" max="130" step="1" value="100" aria-label="模拟流量倍率"></label>
+          <button type="button" class="reset-button" id="reset-preview" data-state="s0">重置</button>
+        </section>
+        <div class="review-note"><span class="review-note-icon">i</span><p><strong>六项导航均有实际内容与本地交互。</strong>40 个主题、3 套方案，共 720 个可访问页面状态。设备命令、水质、趋势、报警和设置共享当前主题的数据；全部为离线模拟。</p></div>
+      </main>
+    </div>
+    <footer class="page-footer"><span>工控北极熊（抖音）制作</span><span id="footer-scope">32 条工艺 / 64 类设备 / 720 个模块画面</span></footer>
+    <div id="data-error" role="alert" hidden>预览目录暂不可用。请从完整目录打开本入口。</div>
+  </div>
+  <script src="assets/catalog-data.js"></script>
+  <script src="assets/view-index.js"></script>
+  <script src="assets/gallery.js"></script>
+</body>
+</html>

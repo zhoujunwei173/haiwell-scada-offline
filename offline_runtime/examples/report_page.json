@@ -1,0 +1,52 @@
+{
+  "name": "ReportDemo",
+  "width": 1024,
+  "height": 600,
+  "canvas": "#111923",
+  "pages": [
+    {
+      "name": "运行总览",
+      "elements": [
+        {"kind": "panel", "x": 0, "y": 0, "w": 1024, "h": 600, "fill": "#111923", "radius": 0},
+        {"kind": "text", "x": 24, "y": 16, "w": 320, "h": 26, "text": "运行总览", "size": 19, "bold": true, "color": "#E8EFF6"},
+        {"kind": "number", "x": 24, "y": 64, "w": 120, "h": 28, "size": 18},
+        {"kind": "text", "x": 152, "y": 70, "w": 60, "h": 18, "text": "℃ 送风", "size": 10, "color": "#B4C4D4"}
+      ]
+    },
+    {
+      "name": "数据报表",
+      "elements": [
+        {"kind": "panel", "x": 0, "y": 0, "w": 1024, "h": 600, "fill": "#111923", "radius": 0},
+        {"kind": "text", "x": 24, "y": 16, "w": 320, "h": 26, "text": "数据报表", "size": 19, "bold": true, "color": "#E8EFF6"},
+
+        {"kind": "text", "x": 24, "y": 52, "w": 200, "h": 18, "text": "主机负荷趋势", "size": 12, "bold": true, "color": "#E8EFF6"},
+        {"kind": "trend", "x": 24, "y": 74, "w": 620, "h": 232},
+
+        {"kind": "text", "x": 664, "y": 52, "w": 200, "h": 18, "text": "分项能耗", "size": 12, "bold": true, "color": "#E8EFF6"},
+        {"kind": "barchart", "x": 664, "y": 74, "w": 336, "h": 232},
+
+        {"kind": "text", "x": 24, "y": 340, "w": 200, "h": 18, "text": "能耗构成", "size": 12, "bold": true, "color": "#E8EFF6"},
+        {"kind": "piechart", "x": 24, "y": 362, "w": 220, "h": 200}
+      ]
+    },
+    {
+      "name": "故障报警",
+      "elements": [
+        {"kind": "panel", "x": 0, "y": 0, "w": 1024, "h": 600, "fill": "#111923", "radius": 0},
+        {"kind": "text", "x": 24, "y": 16, "w": 320, "h": 26, "text": "故障报警", "size": 19, "bold": true, "color": "#E8EFF6"},
+        {
+          "kind": "alarm", "x": 24, "y": 56, "w": 976, "h": 480,
+          "theme": {
+            "panel": "#101214", "text": "#eef3f5", "soft": "#24282c", "line": "#3a4046",
+            "fault": "#ff7b6e", "warn": "#ffb454", "ok": "#4fe08a",
+            "accent": "#25b9c9", "accent_d": "#1c95a4",
+            "alarm_bg": "#101214", "alarm_head": "#24282c", "alarm_title": "#24282c",
+            "alarm_title_fg": "#25b9c9", "alarm_grid": "#3a4046",
+            "alarm_frame": "#3a4046", "alarm_title_border": "#3a4046"
+          }
+        }
+      ]
+    }
+  ],
+  "nav": {"x": 24, "y": 546, "w": 118, "h": 40, "gap": 8, "fill": "#1C2937"}
+}

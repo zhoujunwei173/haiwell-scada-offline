@@ -1,0 +1,92 @@
+{
+  "schema": "haiwell-scada-import/style-renji-tokens/1.0",
+  "status": "reference_only",
+  "native_acceptance": "unverified",
+  "name": "人机大师 PAM 加药系统风格",
+  "source": {
+    "url": "https://hmi2d.renjihmi.com/f/vrE3sl0K",
+    "work_name": "加药系统 (2)",
+    "canvas_wh": [1024, 600],
+    "screen_inches": 10.1,
+    "capture_method": "CDP 接管已登录浏览器 profile 副本，逐页截取真实画布元素",
+    "capture_date": "2026-11-16"
+  },
+  "style": "浅色工业风 / 蓝色科技感 / 扁平+控件轻拟物",
+  "approved_color_name": "浅色工业蓝",
+  "canvas_wh": [1024, 600],
+  "screen_inches": 10.1,
+  "rect_convention": "ltrb",
+  "theme_consistent_across_pages": true,
+  "colors": {
+    "brand_blue": "#0D98F4",
+    "value_blue": "#1564BD",
+    "signal_green": "#51FF00",
+    "start_green": "#2FA84F",
+    "alarm_red": "#F8551F",
+    "alarm_icon_red": "#FF5733",
+    "nav_dark_gray": "#5A5B65",
+    "panel_bg": "#FCFCFC",
+    "main_bg": "#F3F3F3",
+    "card_border": "#D4D3D8",
+    "divider": "#CCCCD1",
+    "readout_border": "#D1EBFF",
+    "btn_gradient": ["#FFFFFF", "#E9E9E9", "#D5D5D5"],
+    "text_primary": "#2B2F36",
+    "text_secondary": "#7A7F88",
+    "text_white": "#FFFFFF"
+  },
+  "semantic_colors": {
+    "green": {"hex": "#51FF00", "means": ["运行", "正常", "启动", "开阀", "通讯正常", "已备妥"]},
+    "red_orange": {"hex": "#F8551F", "means": ["停止", "急停", "报警", "故障", "未恢复"]},
+    "blue": {"hex": "#1564BD", "means": ["数值", "参数", "设定值", "I/O地址", "信息"]}
+  },
+  "typography": {
+    "font_cn": "Microsoft YaHei / Source Han Sans",
+    "font_en": "Arial",
+    "title": {"size": 22, "weight": "bold", "color": "#2B2F36"},
+    "group_title": {"size": 14, "weight": "bold", "color": "#1564BD"},
+    "value": {"size": 17, "weight": "bold", "color": "#1564BD"},
+    "label": {"size": 13, "weight": "normal", "color": "#2B2F36"},
+    "unit": {"size": 11, "weight": "normal", "color": "#7A7F88"},
+    "ladder": "title 22 > group 14 > value 17 > label 13 > unit 11"
+  },
+  "frame": {
+    "header_height": 50,
+    "bottom_nav_height": 48,
+    "nav_items": ["流程画面", "手动制备", "投加操作", "参数设置", "报警列表", "液位曲线", "I/O监控"],
+    "header_parts": ["logo", "cn_en_title", "alarm_strip", "refresh", "plc_dcs_link_lamps", "user", "datetime", "settings"],
+    "structure": "top_status_bar + content_cards + bottom_tab_navigation"
+  },
+  "controls": {
+    "button": {"bg": "vertical-gradient #FFFFFF->#E9E9E9->#D5D5D5", "border": "1px #CCCCD1", "radius": 4, "icon_text": true, "safe_icons": ["▲", "●", "■", "◆"]},
+    "readout": {"bg": "#FFFFFF", "border": "1px #D1EBFF", "radius": 4, "value_color": "#1564BD", "unit_right": true},
+    "lamp": {"shape": "circle", "on": "#51FF00", "off": "#B8B8B8", "highlight": true},
+    "slider": {"track": "#C8C8C8", "fill": "#0D98F4", "knob": "white circle with shadow"},
+    "card": {"bg": "gradient #FCFCFC->#F8F8F8", "border": "1px #D4D3D8", "radius": 6, "shadow": "subtle"}
+  },
+  "page_recipes": {
+    "overview": "工艺矢量 + 右侧窄系统控制栏 + 散布读数框 + 红色 3D 泵点睛",
+    "manual": "左右对分：设备控制/液位参数；每行绿灯+名称+按钮组",
+    "dosing": "上三栏设备读数 + 下数据设定（滑块+旋钮+数值框）",
+    "params": "三列分组 + 细竖线 + 翻页按钮",
+    "alarm": "日期筛选 + 5 列表格 + 未恢复整行红字",
+    "trend": "整页趋势图卡，浅灰网格 0-100",
+    "io": "4 页签 + 4 竖列通道（数值框/圆形状态灯两视图）"
+  },
+  "mapping_to_project_source": {
+    "colors": "填入 components[].colors 重填令牌",
+    "frame": "顶部状态栏 + 底部导航用 WinOpBtn/FunBtn + TxtBlock；底图画框架与卡片底色",
+    "buttons": "FunBtn (seq000122) image_face 银灰渐变；手/自动切换必须 FunBtn switch",
+    "lamps": "BitLamp (seq000234) image 两态 image_face",
+    "readouts": "NumShowIput (seq000012) image_face 白底淡蓝边",
+    "forbidden_templates": ["MutiSw", "BitSw"],
+    "forbidden_reason": "模板头带 state-count=0 残层，原厂只画 text 层导致图形丢失",
+    "geometry": "rect 整数 ltrb；导航按钮高≥48；内容区底部留足导航空间"
+  },
+  "boundaries": [
+    "仅学习风格与排布，不复制原作品工程文件",
+    "截图数值为演示占位值，非真实工艺数据",
+    "图标符号依赖字体，迁移时需在原厂字体下复核",
+    "native_acceptance 未验证：原厂粘贴/显示/编译/运行未实测"
+  ]
+}

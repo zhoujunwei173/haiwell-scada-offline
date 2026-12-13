@@ -1,0 +1,1489 @@
+{
+  "schema": "haiwell-scada-import/style-v210-ro-layouts/1.0",
+  "status": "reference_only",
+  "canvas_wh": [
+    1024,
+    600
+  ],
+  "rect_convention": "ltrb",
+  "brief_geometry_from_project_brief": {
+    "status_bar": [
+      0,
+      0,
+      1024,
+      64
+    ],
+    "alarm_strip": [
+      0,
+      64,
+      1024,
+      28
+    ],
+    "sidebar": [
+      0,
+      92,
+      160,
+      508
+    ],
+    "content_left": 180,
+    "content_right": 1004
+  },
+  "public_frame": {
+    "background": [
+      0,
+      0,
+      1024,
+      600
+    ],
+    "status_bar": [
+      0,
+      0,
+      1024,
+      64
+    ],
+    "alarm_strip": [
+      0,
+      64,
+      1024,
+      92
+    ],
+    "sidebar": [
+      0,
+      92,
+      160,
+      600
+    ],
+    "sim_badge": [
+      536,
+      18,
+      630,
+      46
+    ],
+    "footer_plate": [
+      180,
+      556,
+      1004,
+      584
+    ],
+    "page_title": [
+      180,
+      109,
+      660,
+      139
+    ],
+    "page_caption": [
+      180,
+      148,
+      996,
+      169
+    ]
+  },
+  "public_frame_identical_on_all_pages": true,
+  "navigation": {
+    "button_rects_ltrb": [
+      [
+        12,
+        156,
+        148,
+        207
+      ],
+      [
+        12,
+        221,
+        148,
+        272
+      ],
+      [
+        12,
+        286,
+        148,
+        337
+      ],
+      [
+        12,
+        351,
+        148,
+        402
+      ],
+      [
+        12,
+        416,
+        148,
+        467
+      ]
+    ],
+    "button_wh": [
+      136,
+      51
+    ],
+    "step_y_px": 65,
+    "icon_rect_ltrb": [
+      23,
+      172,
+      41,
+      190
+    ]
+  },
+  "pages": {
+    "overview": {
+      "frame": {
+        "background": [
+          0,
+          0,
+          1024,
+          600
+        ],
+        "status_background": [
+          0,
+          0,
+          1024,
+          64
+        ],
+        "alarm_strip": [
+          0,
+          64,
+          1024,
+          92
+        ],
+        "sidebar": [
+          0,
+          92,
+          160,
+          600
+        ],
+        "sim_badge": [
+          536,
+          18,
+          630,
+          46
+        ],
+        "footer_plate": [
+          180,
+          556,
+          1004,
+          584
+        ]
+      },
+      "cards": {
+        "kpi_card0": [
+          180,
+          184,
+          374,
+          266
+        ],
+        "kpi_card1": [
+          390,
+          184,
+          584,
+          266
+        ],
+        "kpi_card2": [
+          600,
+          184,
+          794,
+          266
+        ],
+        "kpi_card3": [
+          810,
+          184,
+          1004,
+          266
+        ],
+        "process_card": [
+          180,
+          282,
+          768,
+          540
+        ],
+        "operation_card": [
+          784,
+          282,
+          1004,
+          540
+        ]
+      },
+      "regions": {
+        "background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            600
+          ],
+          "role": "background",
+          "z": 0
+        },
+        "status_background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            64
+          ],
+          "role": "layout",
+          "z": 1
+        },
+        "sim_badge": {
+          "rect_ltrb": [
+            536,
+            18,
+            630,
+            46
+          ],
+          "role": "layout",
+          "z": 4
+        },
+        "sidebar": {
+          "rect_ltrb": [
+            0,
+            92,
+            160,
+            600
+          ],
+          "role": "layout",
+          "z": 10
+        },
+        "icon_overview": {
+          "rect_ltrb": [
+            23,
+            172,
+            41,
+            190
+          ],
+          "role": "icon",
+          "z": 13
+        },
+        "icon_manual": {
+          "rect_ltrb": [
+            23,
+            237,
+            41,
+            255
+          ],
+          "role": "icon",
+          "z": 15
+        },
+        "icon_parameters": {
+          "rect_ltrb": [
+            23,
+            302,
+            41,
+            320
+          ],
+          "role": "icon",
+          "z": 17
+        },
+        "icon_io": {
+          "rect_ltrb": [
+            23,
+            367,
+            41,
+            385
+          ],
+          "role": "icon",
+          "z": 19
+        },
+        "icon_maintenance": {
+          "rect_ltrb": [
+            23,
+            432,
+            41,
+            450
+          ],
+          "role": "icon",
+          "z": 21
+        },
+        "footer_plate": {
+          "rect_ltrb": [
+            180,
+            556,
+            1004,
+            584
+          ],
+          "role": "layout",
+          "z": 27
+        },
+        "kpi_card0": {
+          "rect_ltrb": [
+            180,
+            184,
+            374,
+            266
+          ],
+          "role": "layout",
+          "z": 29
+        },
+        "kpi_card1": {
+          "rect_ltrb": [
+            390,
+            184,
+            584,
+            266
+          ],
+          "role": "layout",
+          "z": 33
+        },
+        "kpi_card2": {
+          "rect_ltrb": [
+            600,
+            184,
+            794,
+            266
+          ],
+          "role": "layout",
+          "z": 37
+        },
+        "kpi_card3": {
+          "rect_ltrb": [
+            810,
+            184,
+            1004,
+            266
+          ],
+          "role": "layout",
+          "z": 41
+        },
+        "process_card": {
+          "rect_ltrb": [
+            180,
+            282,
+            768,
+            540
+          ],
+          "role": "layout",
+          "z": 45
+        },
+        "pipe_0": {
+          "rect_ltrb": [
+            258,
+            418,
+            286,
+            430
+          ],
+          "role": "pipe",
+          "z": 54
+        },
+        "arrow_0": {
+          "rect_ltrb": [
+            269,
+            420,
+            276,
+            428
+          ],
+          "role": "flow_arrow",
+          "z": 55
+        },
+        "pipe_1": {
+          "rect_ltrb": [
+            346,
+            418,
+            374,
+            430
+          ],
+          "role": "pipe",
+          "z": 56
+        },
+        "arrow_1": {
+          "rect_ltrb": [
+            357,
+            420,
+            364,
+            428
+          ],
+          "role": "flow_arrow",
+          "z": 57
+        },
+        "pipe_2": {
+          "rect_ltrb": [
+            434,
+            418,
+            462,
+            430
+          ],
+          "role": "pipe",
+          "z": 58
+        },
+        "arrow_2": {
+          "rect_ltrb": [
+            445,
+            420,
+            452,
+            428
+          ],
+          "role": "flow_arrow",
+          "z": 59
+        },
+        "pipe_3": {
+          "rect_ltrb": [
+            522,
+            418,
+            550,
+            430
+          ],
+          "role": "pipe",
+          "z": 60
+        },
+        "arrow_3": {
+          "rect_ltrb": [
+            533,
+            420,
+            540,
+            428
+          ],
+          "role": "flow_arrow",
+          "z": 61
+        },
+        "pipe_4": {
+          "rect_ltrb": [
+            626,
+            418,
+            682,
+            430
+          ],
+          "role": "pipe",
+          "z": 62
+        },
+        "arrow_4": {
+          "rect_ltrb": [
+            651,
+            420,
+            658,
+            428
+          ],
+          "role": "flow_arrow",
+          "z": 63
+        },
+        "concentrate_pipe": {
+          "rect_ltrb": [
+            582,
+            458,
+            594,
+            514
+          ],
+          "role": "pipe",
+          "z": 64
+        },
+        "drain_arrow": {
+          "rect_ltrb": [
+            584,
+            508,
+            592,
+            515
+          ],
+          "role": "flow_arrow",
+          "z": 65
+        },
+        "eq_raw_tank": {
+          "rect_ltrb": [
+            198,
+            354,
+            258,
+            458
+          ],
+          "role": "equipment",
+          "z": 67
+        },
+        "eq_feed_pump": {
+          "rect_ltrb": [
+            286,
+            384,
+            346,
+            454
+          ],
+          "role": "equipment",
+          "z": 68
+        },
+        "eq_pre_filter": {
+          "rect_ltrb": [
+            374,
+            354,
+            434,
+            458
+          ],
+          "role": "equipment",
+          "z": 69
+        },
+        "eq_hp_pump": {
+          "rect_ltrb": [
+            462,
+            384,
+            522,
+            454
+          ],
+          "role": "equipment",
+          "z": 70
+        },
+        "eq_ro_membrane": {
+          "rect_ltrb": [
+            550,
+            354,
+            626,
+            458
+          ],
+          "role": "equipment",
+          "z": 71
+        },
+        "eq_product_tank": {
+          "rect_ltrb": [
+            682,
+            354,
+            742,
+            458
+          ],
+          "role": "equipment",
+          "z": 72
+        },
+        "operation_card": {
+          "rect_ltrb": [
+            784,
+            282,
+            1004,
+            540
+          ],
+          "role": "layout",
+          "z": 83
+        }
+      },
+      "component_count": 91
+    },
+    "manual": {
+      "frame": {
+        "background": [
+          0,
+          0,
+          1024,
+          600
+        ],
+        "status_background": [
+          0,
+          0,
+          1024,
+          64
+        ],
+        "alarm_strip": [
+          0,
+          64,
+          1024,
+          92
+        ],
+        "sidebar": [
+          0,
+          92,
+          160,
+          600
+        ],
+        "sim_badge": [
+          536,
+          18,
+          630,
+          46
+        ],
+        "footer_plate": [
+          180,
+          556,
+          1004,
+          584
+        ]
+      },
+      "cards": {
+        "manual_condition_plate": [
+          180,
+          184,
+          1004,
+          238
+        ],
+        "manual_table": [
+          180,
+          254,
+          1004,
+          540
+        ]
+      },
+      "regions": {
+        "background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            600
+          ],
+          "role": "background",
+          "z": 0
+        },
+        "status_background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            64
+          ],
+          "role": "layout",
+          "z": 1
+        },
+        "sim_badge": {
+          "rect_ltrb": [
+            536,
+            18,
+            630,
+            46
+          ],
+          "role": "layout",
+          "z": 4
+        },
+        "sidebar": {
+          "rect_ltrb": [
+            0,
+            92,
+            160,
+            600
+          ],
+          "role": "layout",
+          "z": 10
+        },
+        "icon_overview": {
+          "rect_ltrb": [
+            23,
+            172,
+            41,
+            190
+          ],
+          "role": "icon",
+          "z": 13
+        },
+        "icon_manual": {
+          "rect_ltrb": [
+            23,
+            237,
+            41,
+            255
+          ],
+          "role": "icon",
+          "z": 15
+        },
+        "icon_parameters": {
+          "rect_ltrb": [
+            23,
+            302,
+            41,
+            320
+          ],
+          "role": "icon",
+          "z": 17
+        },
+        "icon_io": {
+          "rect_ltrb": [
+            23,
+            367,
+            41,
+            385
+          ],
+          "role": "icon",
+          "z": 19
+        },
+        "icon_maintenance": {
+          "rect_ltrb": [
+            23,
+            432,
+            41,
+            450
+          ],
+          "role": "icon",
+          "z": 21
+        },
+        "footer_plate": {
+          "rect_ltrb": [
+            180,
+            556,
+            1004,
+            584
+          ],
+          "role": "layout",
+          "z": 27
+        },
+        "manual_condition_plate": {
+          "rect_ltrb": [
+            180,
+            184,
+            1004,
+            238
+          ],
+          "role": "layout",
+          "z": 29
+        },
+        "manual_table": {
+          "rect_ltrb": [
+            180,
+            254,
+            1004,
+            540
+          ],
+          "role": "layout",
+          "z": 32
+        },
+        "manual_sepfeed": {
+          "rect_ltrb": [
+            196,
+            294,
+            988,
+            295
+          ],
+          "role": "separator",
+          "z": 37
+        },
+        "eq_feed_pump": {
+          "rect_ltrb": [
+            196,
+            298,
+            242,
+            352
+          ],
+          "role": "equipment",
+          "z": 39
+        },
+        "manual_sephp": {
+          "rect_ltrb": [
+            196,
+            351,
+            988,
+            352
+          ],
+          "role": "separator",
+          "z": 45
+        },
+        "eq_hp_pump": {
+          "rect_ltrb": [
+            196,
+            355,
+            242,
+            409
+          ],
+          "role": "equipment",
+          "z": 47
+        },
+        "manual_sepinlet": {
+          "rect_ltrb": [
+            196,
+            408,
+            988,
+            409
+          ],
+          "role": "separator",
+          "z": 53
+        },
+        "eq_inlet_valve": {
+          "rect_ltrb": [
+            196,
+            412,
+            242,
+            466
+          ],
+          "role": "equipment",
+          "z": 55
+        },
+        "manual_sepflush": {
+          "rect_ltrb": [
+            196,
+            465,
+            988,
+            466
+          ],
+          "role": "separator",
+          "z": 61
+        },
+        "eq_flush_valve": {
+          "rect_ltrb": [
+            196,
+            469,
+            242,
+            523
+          ],
+          "role": "equipment",
+          "z": 63
+        }
+      },
+      "component_count": 69
+    },
+    "parameters": {
+      "frame": {
+        "background": [
+          0,
+          0,
+          1024,
+          600
+        ],
+        "status_background": [
+          0,
+          0,
+          1024,
+          64
+        ],
+        "alarm_strip": [
+          0,
+          64,
+          1024,
+          92
+        ],
+        "sidebar": [
+          0,
+          92,
+          160,
+          600
+        ],
+        "sim_badge": [
+          536,
+          18,
+          630,
+          46
+        ],
+        "footer_plate": [
+          180,
+          556,
+          1004,
+          584
+        ]
+      },
+      "cards": {
+        "parameter_table": [
+          180,
+          184,
+          1004,
+          476
+        ]
+      },
+      "regions": {
+        "background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            600
+          ],
+          "role": "background",
+          "z": 0
+        },
+        "status_background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            64
+          ],
+          "role": "layout",
+          "z": 1
+        },
+        "sim_badge": {
+          "rect_ltrb": [
+            536,
+            18,
+            630,
+            46
+          ],
+          "role": "layout",
+          "z": 4
+        },
+        "sidebar": {
+          "rect_ltrb": [
+            0,
+            92,
+            160,
+            600
+          ],
+          "role": "layout",
+          "z": 10
+        },
+        "icon_overview": {
+          "rect_ltrb": [
+            23,
+            172,
+            41,
+            190
+          ],
+          "role": "icon",
+          "z": 13
+        },
+        "icon_manual": {
+          "rect_ltrb": [
+            23,
+            237,
+            41,
+            255
+          ],
+          "role": "icon",
+          "z": 15
+        },
+        "icon_parameters": {
+          "rect_ltrb": [
+            23,
+            302,
+            41,
+            320
+          ],
+          "role": "icon",
+          "z": 17
+        },
+        "icon_io": {
+          "rect_ltrb": [
+            23,
+            367,
+            41,
+            385
+          ],
+          "role": "icon",
+          "z": 19
+        },
+        "icon_maintenance": {
+          "rect_ltrb": [
+            23,
+            432,
+            41,
+            450
+          ],
+          "role": "icon",
+          "z": 21
+        },
+        "footer_plate": {
+          "rect_ltrb": [
+            180,
+            556,
+            1004,
+            584
+          ],
+          "role": "layout",
+          "z": 27
+        },
+        "parameter_table": {
+          "rect_ltrb": [
+            180,
+            184,
+            1004,
+            476
+          ],
+          "role": "layout",
+          "z": 29
+        },
+        "param_sep_pressure_target": {
+          "rect_ltrb": [
+            196,
+            268,
+            988,
+            269
+          ],
+          "role": "separator",
+          "z": 35
+        },
+        "param_sep_conductivity_limit": {
+          "rect_ltrb": [
+            196,
+            315,
+            988,
+            316
+          ],
+          "role": "separator",
+          "z": 41
+        },
+        "param_sep_raw_low_limit": {
+          "rect_ltrb": [
+            196,
+            362,
+            988,
+            363
+          ],
+          "role": "separator",
+          "z": 47
+        },
+        "param_sep_product_high_limit": {
+          "rect_ltrb": [
+            196,
+            409,
+            988,
+            410
+          ],
+          "role": "separator",
+          "z": 53
+        }
+      },
+      "component_count": 62
+    },
+    "io": {
+      "frame": {
+        "background": [
+          0,
+          0,
+          1024,
+          600
+        ],
+        "status_background": [
+          0,
+          0,
+          1024,
+          64
+        ],
+        "alarm_strip": [
+          0,
+          64,
+          1024,
+          92
+        ],
+        "sidebar": [
+          0,
+          92,
+          160,
+          600
+        ],
+        "sim_badge": [
+          536,
+          18,
+          630,
+          46
+        ],
+        "footer_plate": [
+          180,
+          556,
+          1004,
+          584
+        ]
+      },
+      "cards": {
+        "di_panel": [
+          180,
+          184,
+          466,
+          540
+        ],
+        "do_panel": [
+          482,
+          184,
+          1004,
+          540
+        ]
+      },
+      "regions": {
+        "background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            600
+          ],
+          "role": "background",
+          "z": 0
+        },
+        "status_background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            64
+          ],
+          "role": "layout",
+          "z": 1
+        },
+        "sim_badge": {
+          "rect_ltrb": [
+            536,
+            18,
+            630,
+            46
+          ],
+          "role": "layout",
+          "z": 4
+        },
+        "sidebar": {
+          "rect_ltrb": [
+            0,
+            92,
+            160,
+            600
+          ],
+          "role": "layout",
+          "z": 10
+        },
+        "icon_overview": {
+          "rect_ltrb": [
+            23,
+            172,
+            41,
+            190
+          ],
+          "role": "icon",
+          "z": 13
+        },
+        "icon_manual": {
+          "rect_ltrb": [
+            23,
+            237,
+            41,
+            255
+          ],
+          "role": "icon",
+          "z": 15
+        },
+        "icon_parameters": {
+          "rect_ltrb": [
+            23,
+            302,
+            41,
+            320
+          ],
+          "role": "icon",
+          "z": 17
+        },
+        "icon_io": {
+          "rect_ltrb": [
+            23,
+            367,
+            41,
+            385
+          ],
+          "role": "icon",
+          "z": 19
+        },
+        "icon_maintenance": {
+          "rect_ltrb": [
+            23,
+            432,
+            41,
+            450
+          ],
+          "role": "icon",
+          "z": 21
+        },
+        "footer_plate": {
+          "rect_ltrb": [
+            180,
+            556,
+            1004,
+            584
+          ],
+          "role": "layout",
+          "z": 27
+        },
+        "di_panel": {
+          "rect_ltrb": [
+            180,
+            184,
+            466,
+            540
+          ],
+          "role": "layout",
+          "z": 29
+        },
+        "di_sep1": {
+          "rect_ltrb": [
+            196,
+            263,
+            450,
+            264
+          ],
+          "role": "separator",
+          "z": 32
+        },
+        "di_sep2": {
+          "rect_ltrb": [
+            196,
+            324,
+            450,
+            325
+          ],
+          "role": "separator",
+          "z": 35
+        },
+        "di_sep3": {
+          "rect_ltrb": [
+            196,
+            385,
+            450,
+            386
+          ],
+          "role": "separator",
+          "z": 38
+        },
+        "di_sep4": {
+          "rect_ltrb": [
+            196,
+            446,
+            450,
+            447
+          ],
+          "role": "separator",
+          "z": 41
+        },
+        "do_panel": {
+          "rect_ltrb": [
+            482,
+            184,
+            1004,
+            540
+          ],
+          "role": "layout",
+          "z": 45
+        },
+        "do_sep_feed": {
+          "rect_ltrb": [
+            498,
+            291,
+            988,
+            292
+          ],
+          "role": "separator",
+          "z": 52
+        },
+        "do_sep_hp": {
+          "rect_ltrb": [
+            498,
+            343,
+            988,
+            344
+          ],
+          "role": "separator",
+          "z": 61
+        },
+        "do_sep_inlet": {
+          "rect_ltrb": [
+            498,
+            395,
+            988,
+            396
+          ],
+          "role": "separator",
+          "z": 70
+        },
+        "do_sep_flush": {
+          "rect_ltrb": [
+            498,
+            447,
+            988,
+            448
+          ],
+          "role": "separator",
+          "z": 79
+        }
+      },
+      "component_count": 89
+    },
+    "maintenance": {
+      "frame": {
+        "background": [
+          0,
+          0,
+          1024,
+          600
+        ],
+        "status_background": [
+          0,
+          0,
+          1024,
+          64
+        ],
+        "alarm_strip": [
+          0,
+          64,
+          1024,
+          92
+        ],
+        "sidebar": [
+          0,
+          92,
+          160,
+          600
+        ],
+        "sim_badge": [
+          536,
+          18,
+          630,
+          46
+        ],
+        "footer_plate": [
+          180,
+          556,
+          1004,
+          584
+        ]
+      },
+      "cards": {
+        "diagnostic_card": [
+          180,
+          184,
+          580,
+          338
+        ],
+        "simulation_card": [
+          596,
+          184,
+          1004,
+          338
+        ],
+        "maintenance_card": [
+          180,
+          354,
+          1004,
+          540
+        ]
+      },
+      "regions": {
+        "background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            600
+          ],
+          "role": "background",
+          "z": 0
+        },
+        "status_background": {
+          "rect_ltrb": [
+            0,
+            0,
+            1024,
+            64
+          ],
+          "role": "layout",
+          "z": 1
+        },
+        "sim_badge": {
+          "rect_ltrb": [
+            536,
+            18,
+            630,
+            46
+          ],
+          "role": "layout",
+          "z": 4
+        },
+        "sidebar": {
+          "rect_ltrb": [
+            0,
+            92,
+            160,
+            600
+          ],
+          "role": "layout",
+          "z": 10
+        },
+        "icon_overview": {
+          "rect_ltrb": [
+            23,
+            172,
+            41,
+            190
+          ],
+          "role": "icon",
+          "z": 13
+        },
+        "icon_manual": {
+          "rect_ltrb": [
+            23,
+            237,
+            41,
+            255
+          ],
+          "role": "icon",
+          "z": 15
+        },
+        "icon_parameters": {
+          "rect_ltrb": [
+            23,
+            302,
+            41,
+            320
+          ],
+          "role": "icon",
+          "z": 17
+        },
+        "icon_io": {
+          "rect_ltrb": [
+            23,
+            367,
+            41,
+            385
+          ],
+          "role": "icon",
+          "z": 19
+        },
+        "icon_maintenance": {
+          "rect_ltrb": [
+            23,
+            432,
+            41,
+            450
+          ],
+          "role": "icon",
+          "z": 21
+        },
+        "footer_plate": {
+          "rect_ltrb": [
+            180,
+            556,
+            1004,
+            584
+          ],
+          "role": "layout",
+          "z": 27
+        },
+        "diagnostic_card": {
+          "rect_ltrb": [
+            180,
+            184,
+            580,
+            338
+          ],
+          "role": "layout",
+          "z": 29
+        },
+        "simulation_card": {
+          "rect_ltrb": [
+            596,
+            184,
+            1004,
+            338
+          ],
+          "role": "layout",
+          "z": 37
+        },
+        "maintenance_card": {
+          "rect_ltrb": [
+            180,
+            354,
+            1004,
+            540
+          ],
+          "role": "layout",
+          "z": 43
+        },
+        "maint_sep1": {
+          "rect_ltrb": [
+            196,
+            400,
+            988,
+            401
+          ],
+          "role": "separator",
+          "z": 46
+        },
+        "maint_sep2": {
+          "rect_ltrb": [
+            196,
+            442,
+            988,
+            443
+          ],
+          "role": "separator",
+          "z": 50
+        },
+        "maint_sep3": {
+          "rect_ltrb": [
+            196,
+            484,
+            988,
+            485
+          ],
+          "role": "separator",
+          "z": 54
+        }
+      },
+      "component_count": 58
+    }
+  },
+  "note": "models/*.json rect is [left,top,right,bottom]; equipment-catalog.json instances use [x,y,width,height] and must be converted before reuse."
+}

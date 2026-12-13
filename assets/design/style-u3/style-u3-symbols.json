@@ -1,0 +1,4282 @@
+{
+ "schema": "haiwell-style-u3-symbols/1.0",
+ "status": "reference_only",
+ "native_acceptance": "unverified",
+ "source_files": [
+  "assets/style-u3-source/assets/symbols-01.js",
+  "assets/style-u3-source/assets/symbols-02.js",
+  "assets/style-u3-source/assets/catalog-data.js"
+ ],
+ "design_space_px": [
+  160,
+  110
+ ],
+ "symbol_keys": [
+  "e01",
+  "e02",
+  "e03",
+  "e04",
+  "e05",
+  "e06",
+  "e07",
+  "e08",
+  "e09",
+  "e10",
+  "e11",
+  "e12",
+  "e13",
+  "e14",
+  "e15",
+  "e16",
+  "e17",
+  "e18",
+  "e19",
+  "e20",
+  "e21",
+  "e22",
+  "e23",
+  "e24",
+  "e25",
+  "e26",
+  "e27",
+  "e28",
+  "e29",
+  "e30",
+  "e31",
+  "e32",
+  "e33",
+  "e34",
+  "e35",
+  "e36",
+  "e37",
+  "e38",
+  "e39",
+  "e40",
+  "e41",
+  "e42",
+  "e43",
+  "e44",
+  "e45",
+  "e46",
+  "e47",
+  "e48",
+  "e49",
+  "e50",
+  "e51",
+  "e52",
+  "e53",
+  "e54",
+  "e55",
+  "e56",
+  "e57",
+  "e58",
+  "e59",
+  "e60",
+  "e61",
+  "e62",
+  "e63",
+  "e64"
+ ],
+ "symbol_count": 64,
+ "drawing_recipe": {
+  "stroke": "var(--equip-stroke)",
+  "stroke_width_px": 1.6,
+  "stroke_cap_join": "round",
+  "gradients": [
+   "metal: 横向三段 steel-a → steel-b → steel-c（金属高光）",
+   "vertical/flat: 纵向 steel-b → steel-a（立面）",
+   "water/liquid: 纵向 --water 半透明 .55~.9（介质液位）"
+  ],
+  "primitives": [
+   "rect/ellipse/circle/path/line",
+   "ribs 电机散热筋",
+   "gauge 表盘",
+   "motor 电机组",
+   "valve 阀体",
+   "feet 支脚",
+   "base 底座",
+   "pipe 双层描边管路",
+   "arrow 方向箭头",
+   "dots 状态点"
+  ],
+  "state_expression": "active ? --accent : --muted 填小圆点/叶轮；液位由 level 参数控制",
+  "shadow": "Ellipse(80,103,54,3) 以 --ink 7% 透明度做落地投影",
+  "background": "透明，不画方框；名称/位号/状态由外层 HMI 文字承载",
+  "display_sizes_px": {
+   "node": [
+    100,
+    69
+   ],
+   "equipment_card": [
+    150,
+    103
+   ],
+   "detail_dialog": [
+    160,
+    110
+   ],
+   "extra_unit": [
+    96,
+    66
+   ]
+  }
+ },
+ "part_extraction": {
+  "target": "Shape + is_part:true + 透明 PNG",
+  "rule": "每件设备/每段管路单独一张透明 PNG，rect 等于 PNG 像素尺寸；底图只留图框/面板/槽位",
+  "reference": "SKILL.md「设备与管路：picture + is_part」"
+ },
+ "symbols": [
+  {
+   "id": "e01",
+   "name": "卧式离心泵",
+   "group": 1,
+   "shape_features": [
+    "蜗壳泵体",
+    "横置电机与联轴器",
+    "共用底座和进出水接口"
+   ],
+   "states": [
+    "运行",
+    "停止",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E01",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e01.svg",
+    "bytes": 2617,
+    "sha256": "8a549ce633fb1cdbc6c43f86f584ab4fd87d08a98285dc6e3a65e42e5bfa7ad8",
+    "geometry_sha256": "0f0a4402d7d31d1ab525735d85df527913c5b7ec58384b268d4b36e62be303aa",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     64,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e02",
+   "name": "立式多级高压泵",
+   "group": 1,
+   "shape_features": [
+    "立式细长多级泵体",
+    "顶部电机",
+    "底部进出水法兰"
+   ],
+   "states": [
+    "运行",
+    "待机",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E02",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e02.svg",
+    "bytes": 2896,
+    "sha256": "f56200b33f005cf7b343240ed10b1f87d2841ed90a81c7b35452f29d21a0c706",
+    "geometry_sha256": "6598a7df3c9a4e5105f8cf4f60428f0f104654366bcdf27dd5754f4495d9fadc",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     313,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e03",
+   "name": "潜水排污泵",
+   "group": 1,
+   "shape_features": [
+    "水下浸没泵体",
+    "顶部提手和电缆",
+    "底部吸入口与排水弯管"
+   ],
+   "states": [
+    "运行",
+    "停止",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E03",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e03.svg",
+    "bytes": 2091,
+    "sha256": "993c727bb28b51a6d69153cb342cfd6926449c866b09331ab84e1e866d10f45e",
+    "geometry_sha256": "64a868258fe43fc49e1602000265c488503a5bc6dddc0ec6d188ca87943480ac",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     561,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e04",
+   "name": "螺杆污泥泵",
+   "group": 1,
+   "shape_features": [
+    "横置长螺杆定子壳体",
+    "驱动电机与传动段",
+    "料斗或偏心进料口"
+   ],
+   "states": [
+    "运行",
+    "停止",
+    "堵塞反馈"
+   ],
+   "assembly": false,
+   "code": "E04",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e04.svg",
+    "bytes": 2472,
+    "sha256": "8fc249d535a9172ad2058a440c72174123a4c283363f8942d979cd77aed33730",
+    "geometry_sha256": "dd5d731d3f38716ced28428efbfc501590f5f9cfa0671bd9e6b704a63b34a4f4",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     810,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e05",
+   "name": "鼓风机",
+   "group": 1,
+   "shape_features": [
+    "鼓风机双腔或回转机壳",
+    "电机底座",
+    "消声器和空气管接口"
+   ],
+   "states": [
+    "运行",
+    "待机",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E05",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e05.svg",
+    "bytes": 2740,
+    "sha256": "fbcc853c8742d0da69fa1db9d929999ff6118913b1def7008142afba6adb9adc",
+    "geometry_sha256": "cd1246c0065ac1c0bdf9863f40a0fd4d577230a53206e585b4a0621b205c0d0e",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     64,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e06",
+   "name": "电动蝶阀",
+   "group": 1,
+   "shape_features": [
+    "管道圆盘阀体",
+    "阀杆与蝶板方向标记",
+    "上置电动执行器"
+   ],
+   "states": [
+    "已开",
+    "已关",
+    "位置未知"
+   ],
+   "assembly": false,
+   "code": "E06",
+   "default_state": "已开",
+   "svg": {
+    "file": "equipment-symbols/e06.svg",
+    "bytes": 2454,
+    "sha256": "b6bf5bc983b771bc95f96c1c367183b2b03ea7ab45df2b4c6f6f6355628a4320",
+    "geometry_sha256": "3351b4d4d9cd705e2939492a1c28477828d2ffbe9ed437cd12d2a43913f93c23",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     313,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e07",
+   "name": "调节阀",
+   "group": 1,
+   "shape_features": [
+    "可辨识节流阀体",
+    "外露阀杆",
+    "膜头或比例执行器"
+   ],
+   "states": [
+    "调节中",
+    "保持",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E07",
+   "default_state": "调节中",
+   "svg": {
+    "file": "equipment-symbols/e07.svg",
+    "bytes": 2171,
+    "sha256": "d295bd854440e1110d48bd9972a3b88a5d82aca2db17cccf022227aa5436e08c",
+    "geometry_sha256": "b8cd5c1a4975493dbdae599951a7e4d1e2d01486ba315ae072a1a280fe3f2cba",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     561,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e08",
+   "name": "机械格栅除污机",
+   "group": 1,
+   "shape_features": [
+    "倾斜栅条",
+    "链耙和顶部驱动",
+    "排渣口与集渣方向"
+   ],
+   "states": [
+    "运行",
+    "停止",
+    "卡阻反馈"
+   ],
+   "assembly": false,
+   "code": "E08",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e08.svg",
+    "bytes": 2258,
+    "sha256": "2217bb6ec80fd39255273d81bb636fd6986d0446795ba38b88d20a9cf351a04a",
+    "geometry_sha256": "d026355fc6fd95bbf1fe519e2483b96a7736ae8911fcdc1957197f50c3f5eacf",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     810,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e09",
+   "name": "压力介质过滤器",
+   "group": 2,
+   "shape_features": [
+    "立式圆罐及上下封头",
+    "介质床剖面纹理",
+    "进出水和反洗接口；砂滤与碳滤作为介质变体"
+   ],
+   "states": [
+    "过滤",
+    "反洗",
+    "停用"
+   ],
+   "assembly": false,
+   "code": "E09",
+   "default_state": "过滤",
+   "svg": {
+    "file": "equipment-symbols/e09.svg",
+    "bytes": 2958,
+    "sha256": "948cd945dae92243ad261ca6a679ab75dc3dc6383b8e3589c9c45604467e100b",
+    "geometry_sha256": "b59489a296f07b7305bbef811bb8aadb86b3cf99c592fdc27935181e98eb9c0a",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     64,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e10",
+   "name": "离子交换软化柱",
+   "group": 2,
+   "shape_features": [
+    "树脂床和中心布水管",
+    "柱体检修口",
+    "制水及再生接口"
+   ],
+   "states": [
+    "制水",
+    "再生",
+    "待机"
+   ],
+   "assembly": false,
+   "code": "E10",
+   "default_state": "制水",
+   "svg": {
+    "file": "equipment-symbols/e10.svg",
+    "bytes": 2801,
+    "sha256": "9b8ed7d29e107b0ddf4546e3f07eefc54872cfd98d5fe858a4e804f972e2b9f1",
+    "geometry_sha256": "e238452903a228cc385dac6e717da4bc4e6190199f73ef98830bb4b91899d902",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     313,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e11",
+   "name": "保安过滤器",
+   "group": 2,
+   "shape_features": [
+    "细长筒体",
+    "快开顶盖与压力表接口",
+    "内部滤芯束"
+   ],
+   "states": [
+    "投用",
+    "停用",
+    "压差报警"
+   ],
+   "assembly": false,
+   "code": "E11",
+   "default_state": "投用",
+   "svg": {
+    "file": "equipment-symbols/e11.svg",
+    "bytes": 2389,
+    "sha256": "db27746804dffbfe437bc592229f58778860cb8064f6d3607321155e800bf139",
+    "geometry_sha256": "2bdb91d8957505dc5d85ab0db243f8f93129b9f2a7ae6e63bd21c229477a3ac3",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     561,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e12",
+   "name": "自动反洗过滤器",
+   "group": 2,
+   "shape_features": [
+    "管道滤筒",
+    "清洗轴与驱动端",
+    "独立排污支口"
+   ],
+   "states": [
+    "过滤",
+    "清洗",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E12",
+   "default_state": "过滤",
+   "svg": {
+    "file": "equipment-symbols/e12.svg",
+    "bytes": 3164,
+    "sha256": "d50716c349a687fe7cfb6b67c733a10ac4f1fbbce2c0a9a6da946c91ba84b15b",
+    "geometry_sha256": "fb6e77f193c67c4d92a5ef9b2050b8df349bcee603f6f4049f96dceac228b13a",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     810,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e13",
+   "name": "超滤膜组",
+   "group": 2,
+   "shape_features": [
+    "竖直中空纤维膜筒阵列",
+    "上下汇流管",
+    "产水与反洗接口"
+   ],
+   "states": [
+    "过滤",
+    "反洗",
+    "清洗"
+   ],
+   "assembly": true,
+   "code": "E13",
+   "default_state": "过滤",
+   "svg": {
+    "file": "equipment-symbols/e13.svg",
+    "bytes": 3387,
+    "sha256": "f2473105c41c6903e1cd8113b2ea0b8c862d27f10285188b2aa96f5eac098eba",
+    "geometry_sha256": "52760645fd52263324b59af4a5adb72fb5cc839200e43d1fc1b3c7ddda660962",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     64,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e14",
+   "name": "RO压力膜架",
+   "group": 2,
+   "shape_features": [
+    "横置压力膜壳阵列",
+    "承重支架",
+    "进水、产水与浓水接口"
+   ],
+   "states": [
+    "制水",
+    "冲洗",
+    "停机"
+   ],
+   "assembly": true,
+   "code": "E14",
+   "default_state": "制水",
+   "svg": {
+    "file": "equipment-symbols/e14.svg",
+    "bytes": 2795,
+    "sha256": "6b516a744018f46164468cd2cc081c4c26d3ae6943ffd68e0baa3f293b27ecd1",
+    "geometry_sha256": "62b8c6b4af9f1ec32e293e303995eb2a6926f4901872d555436d86556c159635",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     313,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e15",
+   "name": "EDI模块",
+   "group": 2,
+   "shape_features": [
+    "矩形膜堆",
+    "电极端板与接线端",
+    "淡水和浓水流道接口"
+   ],
+   "states": [
+    "运行",
+    "待机",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E15",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e15.svg",
+    "bytes": 2631,
+    "sha256": "11aae20664a951b8c3538244ae5f3e9b46d3e50dec31e00d44450f20392d1f05",
+    "geometry_sha256": "7664ec8f8a310b930f2ac99f7635a85b173c2549bdbcaa6c7ab57c0f02a794c7",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     561,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e16",
+   "name": "浸没式MBR膜箱",
+   "group": 2,
+   "shape_features": [
+    "浸没膜片或膜丝盒",
+    "顶部集水管",
+    "底部曝气接口"
+   ],
+   "states": [
+    "产水",
+    "反洗",
+    "维护"
+   ],
+   "assembly": false,
+   "code": "E16",
+   "default_state": "产水",
+   "svg": {
+    "file": "equipment-symbols/e16.svg",
+    "bytes": 3304,
+    "sha256": "2883740092febb689a494629cdb07dc985f4165b8c5849f570cb124b98ea99b0",
+    "geometry_sha256": "65056a9c8b5b2e41e849db7e92f8de6b59b1d63230b40e405fe6b4cd67f336b9",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     810,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e17",
+   "name": "常压储水罐",
+   "group": 3,
+   "shape_features": [
+    "圆柱罐体与通气口",
+    "独立液位窗或液位条",
+    "进出水口；原水与产水用途通过原生标签区分"
+   ],
+   "states": [
+    "储水",
+    "低液位",
+    "高液位"
+   ],
+   "assembly": false,
+   "code": "E17",
+   "default_state": "储水",
+   "svg": {
+    "file": "equipment-symbols/e17.svg",
+    "bytes": 2291,
+    "sha256": "710362597a4aea71fbd425947eabcded7f6147eee76e5be620dbd416342a6787",
+    "geometry_sha256": "f10252b37bbfe0f154ff25aa89443487743590ce1e0db73f33270c4e2991461a",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     64,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e18",
+   "name": "敞口调节池",
+   "group": 3,
+   "shape_features": [
+    "地下或敞口矩形池",
+    "可变水面与液位标记",
+    "进水及提升取水接口"
+   ],
+   "states": [
+    "正常液位",
+    "低液位",
+    "高液位"
+   ],
+   "assembly": false,
+   "code": "E18",
+   "default_state": "正常液位",
+   "svg": {
+    "file": "equipment-symbols/e18.svg",
+    "bytes": 2035,
+    "sha256": "68658158bfe39202c1ac54565462c0a346b7e87477e464d44dee3ed21012bf0d",
+    "geometry_sha256": "9e9a5cde311550bc209903598adea45b087fc27eebfde759f8e944aee6d1d843",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     313,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e19",
+   "name": "机械搅拌器",
+   "group": 3,
+   "shape_features": [
+    "驱动电机",
+    "传动轴",
+    "浸没桨叶或推进叶轮"
+   ],
+   "states": [
+    "搅拌",
+    "停止",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E19",
+   "default_state": "搅拌",
+   "svg": {
+    "file": "equipment-symbols/e19.svg",
+    "bytes": 2160,
+    "sha256": "c940f9e91af966194387a76ffd59a13ebbb903dbc482472beab4416f2dbb3acd",
+    "geometry_sha256": "27ed57e68af3ca6bec6e9fe1b2af4483685fbe315034cf4bbec0389f2ed001dd",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     561,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e20",
+   "name": "曝气池及曝气单元",
+   "group": 3,
+   "shape_features": [
+    "敞口反应池",
+    "底部曝气盘管",
+    "空气入口与可独立表示的气泡层"
+   ],
+   "states": [
+    "曝气",
+    "停止",
+    "反馈未知"
+   ],
+   "assembly": true,
+   "code": "E20",
+   "default_state": "曝气",
+   "svg": {
+    "file": "equipment-symbols/e20.svg",
+    "bytes": 2597,
+    "sha256": "f420d6d0c4d42f5411f25645974ff18c07e6f319369c6115af940f6c8d5656e7",
+    "geometry_sha256": "4e94918a58ede0989d793f9725599872e5b873f81f6976c72772632419ac45a6",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     810,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e21",
+   "name": "厌氧反应器",
+   "group": 3,
+   "shape_features": [
+    "高立式反应塔",
+    "顶部三相分离区",
+    "底部布水和独立气体出口"
+   ],
+   "states": [
+    "运行",
+    "待机",
+    "异常反馈"
+   ],
+   "assembly": false,
+   "code": "E21",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e21.svg",
+    "bytes": 2190,
+    "sha256": "e9f61a06f0591d3ddf2194edb7fd20a4e5c0ca6492bf3cdd39b0c6004dff3e10",
+    "geometry_sha256": "16a91f8d57de36bf547c29dd8cd32f39876d5cc0f331d451e0cd4eb449b76a57",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     64,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e22",
+   "name": "冷却塔",
+   "group": 3,
+   "shape_features": [
+    "塔体和顶部风机",
+    "内部填料层",
+    "底部集水盘及循环水接口"
+   ],
+   "states": [
+    "运行",
+    "待机",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E22",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e22.svg",
+    "bytes": 2253,
+    "sha256": "0584cd2d60a27c071922c806a13dfe5f22865999651dfeaeed776bfb5f8c16e5",
+    "geometry_sha256": "5cfb098856158d117c678c720cce18a0935539a417719b9cfeae9576bcaae3eb",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     313,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e23",
+   "name": "板式换热器",
+   "group": 3,
+   "shape_features": [
+    "夹紧端板",
+    "板片堆与拉紧螺杆",
+    "两种介质共四个管道接口"
+   ],
+   "states": [
+    "投用",
+    "旁通",
+    "停用"
+   ],
+   "assembly": false,
+   "code": "E23",
+   "default_state": "投用",
+   "svg": {
+    "file": "equipment-symbols/e23.svg",
+    "bytes": 2793,
+    "sha256": "de0681e2814ad75487b8552a4738241304f7f7acb3734ead20b400815b0ef80a",
+    "geometry_sha256": "1c1a804564903f9901854f5f2409658ccf2aaf77c0cc00daa633657142c2d3e2",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     561,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e24",
+   "name": "除氧器",
+   "group": 3,
+   "shape_features": [
+    "卧式储水箱",
+    "顶部除氧塔头",
+    "蒸汽、水及排气接口"
+   ],
+   "states": [
+    "运行",
+    "待机",
+    "异常反馈"
+   ],
+   "assembly": true,
+   "code": "E24",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e24.svg",
+    "bytes": 2438,
+    "sha256": "b862e5897ca772b81444b5a6e7c444276179d0c05659331411b2cc7d14cfa6c8",
+    "geometry_sha256": "a852f6b0f4cbacd9fe58d68c6072ac8a4f5f16fd49bb8e6cbfee28f4a7326b71",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     810,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e25",
+   "name": "药剂搅拌箱",
+   "group": 4,
+   "shape_features": [
+    "平底或锥底药液箱",
+    "顶部搅拌电机与轴",
+    "液位窗和出药口"
+   ],
+   "states": [
+    "搅拌",
+    "停止",
+    "低液位"
+   ],
+   "assembly": true,
+   "code": "E25",
+   "default_state": "搅拌",
+   "svg": {
+    "file": "equipment-symbols/e25.svg",
+    "bytes": 2483,
+    "sha256": "433f2c82f33d360be63fd0a858d8c102f0e6612c25cb1bd41951533e5b690931",
+    "geometry_sha256": "9d0e55cd993994f854e8565719320aabe00de203283d6a5af3aa861fba626774",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     64,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e26",
+   "name": "干粉投加与溶药装置",
+   "group": 4,
+   "shape_features": [
+    "粉料斗",
+    "给料螺杆",
+    "多格溶药槽与搅拌单元"
+   ],
+   "states": [
+    "配药",
+    "待机",
+    "缺料反馈"
+   ],
+   "assembly": true,
+   "code": "E26",
+   "default_state": "配药",
+   "svg": {
+    "file": "equipment-symbols/e26.svg",
+    "bytes": 2788,
+    "sha256": "ea6b4496a081a403beab17c40433caebb0363c66105c31cfe7dc3eff0c66246d",
+    "geometry_sha256": "92350f98ebb5ad4b8fefeaaa8153b22edf3e44ce9231f9e281ac638ab958aedc",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     313,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e27",
+   "name": "隔膜计量泵",
+   "group": 4,
+   "shape_features": [
+    "驱动电机",
+    "独立隔膜泵头",
+    "吸药与排药细管"
+   ],
+   "states": [
+    "投加",
+    "停止",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E27",
+   "default_state": "投加",
+   "svg": {
+    "file": "equipment-symbols/e27.svg",
+    "bytes": 2671,
+    "sha256": "240f4fd5b713a9f8820335bf20bee966b7721c323aff03780bd361d078918721",
+    "geometry_sha256": "f6fdde72e8cd4a9e18bc6b570772ec04ff0ba1c1260cef1df0b97597dbee9207",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     561,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e28",
+   "name": "管道静态混合器",
+   "group": 4,
+   "shape_features": [
+    "短管段外壳",
+    "可见螺旋或折板混合芯",
+    "无电机的被动混合结构"
+   ],
+   "states": [
+    "投用",
+    "旁通",
+    "状态未知"
+   ],
+   "assembly": false,
+   "code": "E28",
+   "default_state": "投用",
+   "svg": {
+    "file": "equipment-symbols/e28.svg",
+    "bytes": 2297,
+    "sha256": "1f9f988f4fdd01b9fc52bd2454f596faa0496612ec65e3947a09b8f792854c76",
+    "geometry_sha256": "122658d89926ef4aa74b49b9a31cdd3267514f7b5336d4a2de6a981c54edac2f",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     810,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e29",
+   "name": "次氯酸钠发生装置",
+   "group": 4,
+   "shape_features": [
+    "电解槽模块",
+    "整流电源柜",
+    "盐水与药液接口"
+   ],
+   "states": [
+    "制备",
+    "待机",
+    "故障"
+   ],
+   "assembly": true,
+   "code": "E29",
+   "default_state": "制备",
+   "svg": {
+    "file": "equipment-symbols/e29.svg",
+    "bytes": 2833,
+    "sha256": "3d8b9e8b86b92e4f8b5a2f99d162c51446125029dfb6a31c9ad415dee69b78a8",
+    "geometry_sha256": "a521451bc55bdc3ec793c541130636cd2b402756a06221998c7198725292052b",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     64,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e30",
+   "name": "二氧化氯发生装置",
+   "group": 4,
+   "shape_features": [
+    "反应器",
+    "药剂计量支路",
+    "吸收或输送管路"
+   ],
+   "states": [
+    "制备",
+    "待机",
+    "故障"
+   ],
+   "assembly": true,
+   "code": "E30",
+   "default_state": "制备",
+   "svg": {
+    "file": "equipment-symbols/e30.svg",
+    "bytes": 2539,
+    "sha256": "e66c0c05d23e8954a431501c2e7bfd593b682e182ff6527858d4ffeab01f72f7",
+    "geometry_sha256": "983650a3896ddb35ef0bc6b8911e5d03d6204a05779e120fb414650eb322c2a6",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     313,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e31",
+   "name": "臭氧发生与接触装置",
+   "group": 4,
+   "shape_features": [
+    "臭氧发生机柜",
+    "独立接触柱",
+    "气体输送与尾气接口"
+   ],
+   "states": [
+    "投加",
+    "停止",
+    "故障"
+   ],
+   "assembly": true,
+   "code": "E31",
+   "default_state": "投加",
+   "svg": {
+    "file": "equipment-symbols/e31.svg",
+    "bytes": 2786,
+    "sha256": "8c451e6b60e5697fa7ac7b3f8c25520355ce9c03cc9709322b05ddc66ac3105f",
+    "geometry_sha256": "27aff8d1f19b868b7d4842049ba23b86bf8061fbe7282214ccb30e5b85cf77aa",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     561,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e32",
+   "name": "紫外线消毒器",
+   "group": 4,
+   "shape_features": [
+    "管道或槽式反应腔",
+    "灯管束",
+    "检修盖与电源接口"
+   ],
+   "states": [
+    "点亮",
+    "关闭",
+    "灯组故障"
+   ],
+   "assembly": false,
+   "code": "E32",
+   "default_state": "点亮",
+   "svg": {
+    "file": "equipment-symbols/e32.svg",
+    "bytes": 2917,
+    "sha256": "3dd50f67ea4c2306e5db6396ee94020f0ea1f17f6d5ba7710f186c2fbad9cfc4",
+    "geometry_sha256": "118555b8748f2486a8c8e21060898d0b26d2c473ed5be9be92010cad7825e05b",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "hmi-eq-prefixed",
+    "source_had_fallback": true,
+    "svg_rect": [
+     810,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e33",
+   "name": "斜管或斜板沉淀池",
+   "group": 5,
+   "shape_features": [
+    "矩形池体",
+    "倾斜管板组",
+    "底部泥斗与排泥口"
+   ],
+   "states": [
+    "投用",
+    "排泥",
+    "停用"
+   ],
+   "assembly": false,
+   "code": "E33",
+   "default_state": "投用",
+   "svg": {
+    "file": "equipment-symbols/e33.svg",
+    "bytes": 2819,
+    "sha256": "a7f238389a7d3d4ccfc6b12772a319166b6b9184a71115368492db2576b36fbc",
+    "geometry_sha256": "edd7080b5e3eefa50e61dfb3829c97e149eeee168c5a9696e9ed9c5c815ba9a1",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     64,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e34",
+   "name": "溶气气浮机",
+   "group": 5,
+   "shape_features": [
+    "水面浮渣层",
+    "刮渣机构",
+    "溶气回流支路与集渣口"
+   ],
+   "states": [
+    "运行",
+    "待机",
+    "故障"
+   ],
+   "assembly": true,
+   "code": "E34",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e34.svg",
+    "bytes": 3299,
+    "sha256": "1ac317d4edff3e5c68e14f13fb3f6d4ded46c155cf8be6d4f7d9a13938dc410d",
+    "geometry_sha256": "1d708c2a7b7865cecc1c89c0f18173e11c648e8bb09fbb087e955ef7d8bad8c9",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     313,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e35",
+   "name": "辐流式二沉池",
+   "group": 5,
+   "shape_features": [
+    "圆形池体",
+    "中心进水筒",
+    "桥架、刮泥机与周边出水堰"
+   ],
+   "states": [
+    "运行",
+    "停止",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E35",
+   "default_state": "运行",
+   "svg": {
+    "file": "equipment-symbols/e35.svg",
+    "bytes": 3122,
+    "sha256": "df5761bd0893d5c8dba76b0cfaff4186cb243aa50749641eee7891c0c58c1e4f",
+    "geometry_sha256": "9982405825d652ec6b1a524300ced852820e5f4ee6dd1f3dec8181ddcf872f23",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     561,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e36",
+   "name": "污泥浓缩机",
+   "group": 5,
+   "shape_features": [
+    "浓缩槽",
+    "慢速耙架与驱动",
+    "底部浓泥出口"
+   ],
+   "states": [
+    "浓缩",
+    "停止",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E36",
+   "default_state": "浓缩",
+   "svg": {
+    "file": "equipment-symbols/e36.svg",
+    "bytes": 2136,
+    "sha256": "b63ba5cfcbb48507e8ee6fc0a2099ce6f7c8aaba3453a4f705209ba104324cbf",
+    "geometry_sha256": "41cdd8f3b9f04a72ee3136b375037471877b64c9605b3f8126feca51a93c344e",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     810,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e37",
+   "name": "带式压滤机",
+   "group": 5,
+   "shape_features": [
+    "多组辊轮",
+    "上下滤带",
+    "滤液收集与泥饼出口"
+   ],
+   "states": [
+    "脱水",
+    "清洗",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E37",
+   "default_state": "脱水",
+   "svg": {
+    "file": "equipment-symbols/e37.svg",
+    "bytes": 2861,
+    "sha256": "c089361ccbf13b2a87f5816847d37fad006e8758ef49eb7cd158debfd5e81021",
+    "geometry_sha256": "79cc30d61b09e0c70dce973599e1556447d51f723c4b79f1f9722bc6bdd2428d",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     64,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e38",
+   "name": "板框压滤机",
+   "group": 5,
+   "shape_features": [
+    "连续板片排列",
+    "压紧机构",
+    "滤液槽与卸饼区域"
+   ],
+   "states": [
+    "进料",
+    "压滤",
+    "卸料"
+   ],
+   "assembly": false,
+   "code": "E38",
+   "default_state": "进料",
+   "svg": {
+    "file": "equipment-symbols/e38.svg",
+    "bytes": 3336,
+    "sha256": "328056443c206a80b69a457ad102a60c798376f54ab164b6d41780d8b5da9ef6",
+    "geometry_sha256": "7018839487f49a47e49f0b431b85894f751f691ac83ba12e10e10e6323d84f6b",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     313,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e39",
+   "name": "卧螺离心脱水机",
+   "group": 5,
+   "shape_features": [
+    "横置转鼓",
+    "锥形螺旋分离端",
+    "驱动电机及固液两路出口"
+   ],
+   "states": [
+    "分离",
+    "停止",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E39",
+   "default_state": "分离",
+   "svg": {
+    "file": "equipment-symbols/e39.svg",
+    "bytes": 2771,
+    "sha256": "af525416e88559462145a8eefb2fa58f1b3b612106295ce2ff7cdb31f1d0a2b3",
+    "geometry_sha256": "53270616a1807de1200e15ac00a742871254c7877db193dac909df3cacb629df",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     561,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e40",
+   "name": "MVR蒸发装置",
+   "group": 5,
+   "shape_features": [
+    "换热器",
+    "气液分离罐",
+    "蒸汽压缩机及蒸汽回路"
+   ],
+   "states": [
+    "蒸发",
+    "待机",
+    "异常反馈"
+   ],
+   "assembly": true,
+   "code": "E40",
+   "default_state": "蒸发",
+   "svg": {
+    "file": "equipment-symbols/e40.svg",
+    "bytes": 3449,
+    "sha256": "01c71e6190953828869bc5be337fd626c9f43bfe52fce7b041eefd8486254346",
+    "geometry_sha256": "a89b0ac3ab2b00a5ebc98873cbbd4b21ec3090b54ed3620ecc9dff24e0a24395",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     810,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e41",
+   "name": "电磁流量计",
+   "group": 6,
+   "shape_features": [
+    "管段测量筒",
+    "两端法兰",
+    "独立显示表头"
+   ],
+   "states": [
+    "有效",
+    "陈旧",
+    "离线"
+   ],
+   "assembly": false,
+   "code": "E41",
+   "default_state": "有效",
+   "svg": {
+    "file": "equipment-symbols/e41.svg",
+    "bytes": 2019,
+    "sha256": "aa50ebc296c1d392331c4dc3ae3bc8b2a6d4f6de6103513d68956e3757f66312",
+    "geometry_sha256": "ed2cf8092d2cf2fb82b3e44f717eb5b9138bcd61399370444c1d9f01b7fb2cf2",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     64,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e42",
+   "name": "压力仪表",
+   "group": 6,
+   "shape_features": [
+    "压力取样口",
+    "圆形表盘或变送器表头",
+    "可独立绑定的指针或数字显示"
+   ],
+   "states": [
+    "有效",
+    "超量程",
+    "离线"
+   ],
+   "assembly": false,
+   "code": "E42",
+   "default_state": "有效",
+   "svg": {
+    "file": "equipment-symbols/e42.svg",
+    "bytes": 2077,
+    "sha256": "9f100b13876b283e1af705e8204e8323c414f07d575a3717e0e2cfb2175a6b9b",
+    "geometry_sha256": "9354c887545d49ffa96e47036d769aae9994258909340c44dfbc21bd1a3c6637",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     313,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e43",
+   "name": "连续液位仪表",
+   "group": 6,
+   "shape_features": [
+    "罐顶探头或侧装液位柱",
+    "独立测量指示",
+    "与池罐液位变量分层绑定"
+   ],
+   "states": [
+    "有效",
+    "无效",
+    "离线"
+   ],
+   "assembly": false,
+   "code": "E43",
+   "default_state": "有效",
+   "svg": {
+    "file": "equipment-symbols/e43.svg",
+    "bytes": 2339,
+    "sha256": "2db460403945bc140689af0609f4c4b7f7e2799767768ebe90c1279a04df729c",
+    "geometry_sha256": "eedcf6f4926b7add406eac53ebb2afe7363391c31ed4fcece082002446e08f3e",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     561,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e44",
+   "name": "pH/ORP电极仪表",
+   "group": 6,
+   "shape_features": [
+    "浸入式电极",
+    "保护护套",
+    "变送器；pH与ORP的名称和单位独立绑定"
+   ],
+   "states": [
+    "测量",
+    "校准",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E44",
+   "default_state": "测量",
+   "svg": {
+    "file": "equipment-symbols/e44.svg",
+    "bytes": 1983,
+    "sha256": "b68950fffe1b57e11965050bbd1c42b3916fe744857853b49f1da0507976cad9",
+    "geometry_sha256": "61350b6a4eb074de0fc40da2043cddcdb0b361d12ba32edc1f5a3266bb03751d",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     810,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e45",
+   "name": "电导率/电阻率仪表",
+   "group": 6,
+   "shape_features": [
+    "流通池或浸入式探头",
+    "表头和电缆",
+    "电导率与电阻率变量及单位独立绑定"
+   ],
+   "states": [
+    "有效",
+    "校准",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E45",
+   "default_state": "有效",
+   "svg": {
+    "file": "equipment-symbols/e45.svg",
+    "bytes": 2301,
+    "sha256": "1d0efe47273e6d12b832095dcd5fb054664f70ec62e2d14f02eecb0c7d1c2d16",
+    "geometry_sha256": "81706248220e9e6671f753006da5d195611f2d6efc9114af5d0a2c480ed35668",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     64,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e46",
+   "name": "浊度仪",
+   "group": 6,
+   "shape_features": [
+    "旁流测量池",
+    "光学检测窗",
+    "采样进水与排水接口"
+   ],
+   "states": [
+    "测量",
+    "清洗",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E46",
+   "default_state": "测量",
+   "svg": {
+    "file": "equipment-symbols/e46.svg",
+    "bytes": 2589,
+    "sha256": "c3a97510c1b86761abdd39175806e45056f1dc85e7ae210a86bc1fb222af7d46",
+    "geometry_sha256": "26929ed02b5a6e5244133946d234ab8850e56676eade9c84dd2185889d2245e7",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     313,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e47",
+   "name": "溶解氧仪",
+   "group": 6,
+   "shape_features": [
+    "池中溶解氧探头",
+    "安装支架",
+    "独立变送器"
+   ],
+   "states": [
+    "测量",
+    "维护",
+    "离线"
+   ],
+   "assembly": false,
+   "code": "E47",
+   "default_state": "测量",
+   "svg": {
+    "file": "equipment-symbols/e47.svg",
+    "bytes": 2200,
+    "sha256": "dd708d831c51e4b043a8924469603d9067775ea4c1bba3ce4e5557fe3c1dffd5",
+    "geometry_sha256": "8c5466dacd86479ab836786910c705d8ce772c16089b8caf46a5ded4b86f6b90",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     561,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e48",
+   "name": "在线水质分析柜",
+   "group": 6,
+   "shape_features": [
+    "采样管路",
+    "分析单元和试剂位置",
+    "可检修柜体；分析项目不计为新图形家族"
+   ],
+   "states": [
+    "采样",
+    "分析",
+    "维护"
+   ],
+   "assembly": true,
+   "code": "E48",
+   "default_state": "采样",
+   "svg": {
+    "file": "equipment-symbols/e48.svg",
+    "bytes": 2211,
+    "sha256": "5fe40ddcd8da23532416fe209f196b0bd52fc0f4ebacc141b50bc56ba5589024",
+    "geometry_sha256": "b4606c0728379d1f385ac122c03396039e54b0a177a550f509d2c7c913b04827",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     810,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e49",
+   "name": "叠螺脱水机",
+   "group": 7,
+   "shape_features": [
+    "倾斜叠片螺旋脱水筒",
+    "前端絮凝混合槽",
+    "背压泥饼出口与滤液槽"
+   ],
+   "states": [
+    "脱水",
+    "清洗",
+    "故障"
+   ],
+   "assembly": true,
+   "code": "E49",
+   "default_state": "脱水",
+   "svg": {
+    "file": "equipment-symbols/e49.svg",
+    "bytes": 3693,
+    "sha256": "b5571e5277d6b2b7d2c9d5aaa88e612e4c614e1bd7a725efbe2ba08b3736269a",
+    "geometry_sha256": "bfe0f5b25f355265a9c6fc8b5896a62e25be077e956afe5dd9b0771c6f9654fc",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     64,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e50",
+   "name": "污泥干化机",
+   "group": 7,
+   "shape_features": [
+    "封闭干化腔体",
+    "进泥与干泥输送接口",
+    "热风或热媒及尾气处理接口"
+   ],
+   "states": [
+    "干化",
+    "待机",
+    "故障"
+   ],
+   "assembly": true,
+   "code": "E50",
+   "default_state": "干化",
+   "svg": {
+    "file": "equipment-symbols/e50.svg",
+    "bytes": 2334,
+    "sha256": "a96cc5c422cb460dd23ce93c6fff21aeaded47694e3dea8f74577c81eb85d46c",
+    "geometry_sha256": "204ee95d676f04cc82ec29c56e97556e8988fb087890cf3cd1878469b876a924",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     313,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e51",
+   "name": "螺旋输送机",
+   "group": 7,
+   "shape_features": [
+    "水平或倾斜U形槽",
+    "可辨螺旋轴",
+    "进料斗、末端出料口及电机"
+   ],
+   "states": [
+    "输送",
+    "停止",
+    "卡阻反馈"
+   ],
+   "assembly": false,
+   "code": "E51",
+   "default_state": "输送",
+   "svg": {
+    "file": "equipment-symbols/e51.svg",
+    "bytes": 2706,
+    "sha256": "cc5479725fe6ecbd9317ec33b56689f635547a049fffcc59885e578989dfee5e",
+    "geometry_sha256": "269346450a98b81e9c7a128006b3e09dd79b2b146d6790084be272c8d1835a38",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     561,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e52",
+   "name": "厌氧消化池",
+   "group": 7,
+   "shape_features": [
+    "封闭消化池体",
+    "顶部集气空间",
+    "进出泥、搅拌或循环及气体接口"
+   ],
+   "states": [
+    "消化运行",
+    "待机",
+    "异常反馈"
+   ],
+   "assembly": false,
+   "code": "E52",
+   "default_state": "消化运行",
+   "svg": {
+    "file": "equipment-symbols/e52.svg",
+    "bytes": 2538,
+    "sha256": "5ea184310afcff1b697df5077de4c1c34820698a7faff609659a8c6a5ec6041c",
+    "geometry_sha256": "635663c6c2993f3a5874fea34029dbd76dcca6e444093fc716dfff0feb566676",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     810,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e53",
+   "name": "双膜储气柜",
+   "group": 7,
+   "shape_features": [
+    "半球形外膜",
+    "独立可变内膜轮廓",
+    "底座及气体进出管"
+   ],
+   "states": [
+    "储气",
+    "供气",
+    "异常反馈"
+   ],
+   "assembly": false,
+   "code": "E53",
+   "default_state": "储气",
+   "svg": {
+    "file": "equipment-symbols/e53.svg",
+    "bytes": 1909,
+    "sha256": "9f72c586f67540665f3c95475c2d6457f46e4dcad1fb344f22e803e2646284d6",
+    "geometry_sha256": "21ffd2c094ab0a671c3dbfe267f251e6f0943266613d1e994bb7b4b20acb7f1d",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     64,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e54",
+   "name": "沼气火炬",
+   "group": 7,
+   "shape_features": [
+    "立式火炬筒体",
+    "燃烧头与火焰反馈图层",
+    "底部气体接口与阀组位置"
+   ],
+   "states": [
+    "燃烧反馈",
+    "待机",
+    "点火故障"
+   ],
+   "assembly": false,
+   "code": "E54",
+   "default_state": "燃烧反馈",
+   "svg": {
+    "file": "equipment-symbols/e54.svg",
+    "bytes": 2077,
+    "sha256": "0bcb13c392e02653888f4a6089b1cee20124671b24a99a76274ac2df9b0b2825",
+    "geometry_sha256": "e5aeb0473894513c889ba71de767d652f44d9d3df7d215dfd7b91350d46c2016",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     313,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e55",
+   "name": "结晶器",
+   "group": 7,
+   "shape_features": [
+    "圆筒与锥底结晶室",
+    "循环或搅拌结构",
+    "母液、蒸汽及晶浆接口"
+   ],
+   "states": [
+    "结晶运行",
+    "待机",
+    "异常反馈"
+   ],
+   "assembly": false,
+   "code": "E55",
+   "default_state": "结晶运行",
+   "svg": {
+    "file": "equipment-symbols/e55.svg",
+    "bytes": 2570,
+    "sha256": "b3449c85971662229fce739832154957cc66a4a3af6acd8df51cd392938a92f4",
+    "geometry_sha256": "cc961d3a0e5589557d77af5598ea7482491ba8e8dfff4a9fc4254e102098a8c4",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     561,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e56",
+   "name": "盐浆离心机",
+   "group": 7,
+   "shape_features": [
+    "区别于卧螺机的立式或篮式转鼓",
+    "晶浆进料管",
+    "母液与盐饼分离出口"
+   ],
+   "states": [
+    "分离",
+    "卸料",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E56",
+   "default_state": "分离",
+   "svg": {
+    "file": "equipment-symbols/e56.svg",
+    "bytes": 3979,
+    "sha256": "f6358e62b2fd65fb778979cf5bfef8ff864f47f4f82068e5a0c9a865c9920836",
+    "geometry_sha256": "5114cee1f0ffd8b8cd4b8f65afa01ebf5969d5354de590591927a1fdca09c889",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     810,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e57",
+   "name": "纳滤膜架",
+   "group": 8,
+   "shape_features": [
+    "横置纳滤压力膜壳和支架",
+    "明确NF模块标识",
+    "进水、透过水与浓水汇流管；与RO共享基础膜架几何"
+   ],
+   "states": [
+    "过滤",
+    "冲洗",
+    "停机"
+   ],
+   "assembly": true,
+   "code": "E57",
+   "default_state": "过滤",
+   "svg": {
+    "file": "equipment-symbols/e57.svg",
+    "bytes": 2405,
+    "sha256": "acd9c6d659139e2fa8a6b338ee86bb7eb9b4393c4f0c447d73cec61b0f845e7f",
+    "geometry_sha256": "0c2127ee00ec77d89bb1c06b7d8c7e22624589ac40bc85b283aab8593a809ac9",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     64,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e58",
+   "name": "EDR电渗析膜堆",
+   "group": 8,
+   "shape_features": [
+    "夹紧式矩形膜堆",
+    "两端电极与可独立表示的极性标记",
+    "淡水、浓水和极水多路接口"
+   ],
+   "states": [
+    "脱盐运行",
+    "倒极切换",
+    "故障"
+   ],
+   "assembly": false,
+   "code": "E58",
+   "default_state": "脱盐运行",
+   "svg": {
+    "file": "equipment-symbols/e58.svg",
+    "bytes": 3629,
+    "sha256": "c78937b60c9f809c7ae8e4ab6152d8be69f8504d68e754ecfd2ceebc1009e61d",
+    "geometry_sha256": "2a0537e920249cc16d762ab6793d7d9d2c5e398fe61ed3a9e976f26dec1e7552",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     313,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e59",
+   "name": "MED多效蒸馏装置",
+   "group": 8,
+   "shape_features": [
+    "多级蒸发效体阵列",
+    "逐效连接的蒸汽通道",
+    "冷凝产水与浓盐水回路"
+   ],
+   "states": [
+    "蒸馏运行",
+    "待机",
+    "异常反馈"
+   ],
+   "assembly": true,
+   "code": "E59",
+   "default_state": "蒸馏运行",
+   "svg": {
+    "file": "equipment-symbols/e59.svg",
+    "bytes": 3445,
+    "sha256": "c4f63e585fbfb1029bc17132553054917e3864d9f4078a61ea0b03223f9c4e68",
+    "geometry_sha256": "1c127ff267e394112df8558c87c2f3098507f3e2bd2cbae35428f9706906e0bd",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     561,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e60",
+   "name": "膜反洗装置",
+   "group": 8,
+   "shape_features": [
+    "反洗水箱",
+    "反洗泵与切换阀组",
+    "通往膜组的反洗和排放回路"
+   ],
+   "states": [
+    "反洗",
+    "待机",
+    "故障"
+   ],
+   "assembly": true,
+   "code": "E60",
+   "default_state": "反洗",
+   "svg": {
+    "file": "equipment-symbols/e60.svg",
+    "bytes": 3123,
+    "sha256": "f64bb73e02e818d92d0a003f6f367efc013c5f038b25d5fc730ee8e2604e7b89",
+    "geometry_sha256": "d37c0e1d7b63e92ff28c2e9416d392c7a72718cb0b4a480f9b1346db265e5e84",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     810,
+     151,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     142,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e61",
+   "name": "CIP清洗装置",
+   "group": 8,
+   "shape_features": [
+    "清洗药液箱",
+    "循环清洗泵与过滤器",
+    "连接被清洗对象的供回液闭环"
+   ],
+   "states": [
+    "循环清洗",
+    "冲洗",
+    "待机"
+   ],
+   "assembly": true,
+   "code": "E61",
+   "default_state": "循环清洗",
+   "svg": {
+    "file": "equipment-symbols/e61.svg",
+    "bytes": 3383,
+    "sha256": "9991eb5989b254b5ea79c834e443a94c1a92d9971234caa8662c153c33ec673c",
+    "geometry_sha256": "78cddb8c0b326a31e72f819f82ab13b92fb25348619e9345612d3fbefca8e2a7",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     64,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     20,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e62",
+   "name": "SWRO能量回收器",
+   "group": 8,
+   "shape_features": [
+    "压力交换或回收器本体",
+    "高压浓水与高压补压水接口",
+    "低压海水与低压排放接口及流向区分"
+   ],
+   "states": [
+    "投用",
+    "旁通",
+    "反馈未知"
+   ],
+   "assembly": false,
+   "code": "E62",
+   "default_state": "投用",
+   "svg": {
+    "file": "equipment-symbols/e62.svg",
+    "bytes": 2392,
+    "sha256": "031f4f7275b136b287f6b002c8612b10eceb005d0245f7d35f3f408a849bf7e3",
+    "geometry_sha256": "9e25eec26601f19191c2c9d80f3807b5fa8c2bb75b2064cbbfe0649f7490ac32",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     313,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     269,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e63",
+   "name": "SBR滗水器",
+   "group": 8,
+   "shape_features": [
+    "池面浮筒或升降取水堰",
+    "活动取水管与转动支点",
+    "独立排水接口"
+   ],
+   "states": [
+    "滗水",
+    "停靠",
+    "位置未知"
+   ],
+   "assembly": false,
+   "code": "E63",
+   "default_state": "滗水",
+   "svg": {
+    "file": "equipment-symbols/e63.svg",
+    "bytes": 2189,
+    "sha256": "a4b94d4c52a195cb086e2e404372eb556584bb219dd7030cafdf0631d8bc0137",
+    "geometry_sha256": "248f81b41fddd91400e57b652a9e3c1d23980394ea461f3fb9e4c7a6ed92de89",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     561,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     517,
+     342,
+     239,
+     190
+    ]
+   }
+  },
+  {
+   "id": "e64",
+   "name": "MBBR载体与拦截筛",
+   "group": 8,
+   "shape_features": [
+    "池内可辨环状或多孔悬浮载体",
+    "出水端拦截筛组件",
+    "载体、筛网和水流分别分层表达"
+   ],
+   "states": [
+    "投用",
+    "维护",
+    "状态未知"
+   ],
+   "assembly": true,
+   "code": "E64",
+   "default_state": "投用",
+   "svg": {
+    "file": "equipment-symbols/e64.svg",
+    "bytes": 3794,
+    "sha256": "0881893a63249b1a5eed1ce50011a57af9c14e814c54b6d8ea3a70cc902cdc72",
+    "geometry_sha256": "10826559ffac86135b0732f5ca472887c13143f4402109e83cf754ed4f4231a3",
+    "viewBox": "0 0 160 110",
+    "geometry_consistent_across_variants": true,
+    "id_scheme": "bare-page-variant",
+    "source_had_fallback": false,
+    "svg_rect": [
+     810,
+     351,
+     150,
+     103
+    ],
+    "card_rect": [
+     766,
+     342,
+     239,
+     190
+    ]
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "name": "泵、阀与机械输送",
+   "equipment_ids": [
+    "e01",
+    "e02",
+    "e03",
+    "e04",
+    "e05",
+    "e06",
+    "e07",
+    "e08"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "过滤与膜法设备",
+   "equipment_ids": [
+    "e09",
+    "e10",
+    "e11",
+    "e12",
+    "e13",
+    "e14",
+    "e15",
+    "e16"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "储存、生化与公用设备",
+   "equipment_ids": [
+    "e17",
+    "e18",
+    "e19",
+    "e20",
+    "e21",
+    "e22",
+    "e23",
+    "e24"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "加药与消毒",
+   "equipment_ids": [
+    "e25",
+    "e26",
+    "e27",
+    "e28",
+    "e29",
+    "e30",
+    "e31",
+    "e32"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "分离、污泥与蒸发",
+   "equipment_ids": [
+    "e33",
+    "e34",
+    "e35",
+    "e36",
+    "e37",
+    "e38",
+    "e39",
+    "e40"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "测量与分析仪表",
+   "equipment_ids": [
+    "e41",
+    "e42",
+    "e43",
+    "e44",
+    "e45",
+    "e46",
+    "e47",
+    "e48"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "污泥与资源回收",
+   "equipment_ids": [
+    "e49",
+    "e50",
+    "e51",
+    "e52",
+    "e53",
+    "e54",
+    "e55",
+    "e56"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "膜法与工艺专用单元",
+   "equipment_ids": [
+    "e57",
+    "e58",
+    "e59",
+    "e60",
+    "e61",
+    "e62",
+    "e63",
+    "e64"
+   ]
+  }
+ ],
+ "standalone_svg": {
+  "dir": "equipment-symbols/",
+  "count": 64,
+  "total_bytes": 170877,
+  "origin": "extracted card-by-card from 24 equipment catalogue pages (equipment-01..08 x A/B/C) with Edge headless CDP at 1024x600; the page order matches style-u3-catalog equipment 64/64 by name",
+  "extracted_at": "2026-11-13",
+  "viewBox": "0 0 160 110",
+  "renderer_note": "each file is self-contained: xmlns declared, every var(--x) carries the theme A value as fallback, ids namespaced per symbol so several symbols can be inlined on one canvas",
+  "id_scheme_split": {
+   "hmi-eq-prefixed": 32,
+   "bare-page-variant": 32,
+   "note": "the source package renders e01-e32 with an hmi-eq- id prefix and e33-e64 without it; normalisation makes both forms reusable"
+  }
+ },
+ "card_mapping": [
+  {
+   "page": "equipment-01-a.html",
+   "card_index": 0,
+   "symbol": "e01",
+   "name": "卧式离心泵",
+   "svg_sha256": "8805129e7491da5f0849ef922ddddf2a19d0a2d98bb4acf27a99f32d4d01a3e9"
+  },
+  {
+   "page": "equipment-01-b.html",
+   "card_index": 0,
+   "symbol": "e01",
+   "name": "卧式离心泵",
+   "svg_sha256": "c2e11a1e674d7d27a32399bbdee4dfc44d7e7077da30ba35dec1ddd6b32e6be4"
+  },
+  {
+   "page": "equipment-01-c.html",
+   "card_index": 0,
+   "symbol": "e01",
+   "name": "卧式离心泵",
+   "svg_sha256": "e3f379c5238bd3ee2bf9641ea30e04ad006bcac2749cd2621a6d6d4dbc2e9ee6"
+  },
+  {
+   "page": "equipment-01-a.html",
+   "card_index": 1,
+   "symbol": "e02",
+   "name": "立式多级高压泵",
+   "svg_sha256": "67154040c43fcb651bb2061164a0a022a0288a9dd37479576bbef7f3a31c4dcd"
+  },
+  {
+   "page": "equipment-01-b.html",
+   "card_index": 1,
+   "symbol": "e02",
+   "name": "立式多级高压泵",
+   "svg_sha256": "849bfa5bcb73c2a8f1ad4187754a4bc3e7f425cd5c886b4300ba3e36e5bfa464"
+  },
+  {
+   "page": "equipment-01-c.html",
+   "card_index": 1,
+   "symbol": "e02",
+   "name": "立式多级高压泵",
+   "svg_sha256": "8b2dbb8916893bb8216a757c38ccec197870bab8cdb06a03c59d79a11d93ff26"
+  },
+  {
+   "page": "equipment-01-a.html",
+   "card_index": 2,
+   "symbol": "e03",
+   "name": "潜水排污泵",
+   "svg_sha256": "d14cf5fc31448d80f3e49a0500044d8e84fec9181a5d7237713729340a86b546"
+  },
+  {
+   "page": "equipment-01-b.html",
+   "card_index": 2,
+   "symbol": "e03",
+   "name": "潜水排污泵",
+   "svg_sha256": "f6e07bb78533af2ca307ee160ad7470a33fffdf20f8dadb6ce413ae49234e7c1"
+  },
+  {
+   "page": "equipment-01-c.html",
+   "card_index": 2,
+   "symbol": "e03",
+   "name": "潜水排污泵",
+   "svg_sha256": "9bc0d57158b695fe775ff163d46c503f699bfea24f2572a5726169db5444fc16"
+  },
+  {
+   "page": "equipment-01-a.html",
+   "card_index": 3,
+   "symbol": "e04",
+   "name": "螺杆污泥泵",
+   "svg_sha256": "78cef4d152999db9ea41e4e8115e16c6bbaa5412aa89a79422a57eaa7dffeeba"
+  },
+  {
+   "page": "equipment-01-b.html",
+   "card_index": 3,
+   "symbol": "e04",
+   "name": "螺杆污泥泵",
+   "svg_sha256": "cc00e79d562a3eefa833df0e6ef0c4e4d088559ce9baf0d3d32617c05bcada30"
+  },
+  {
+   "page": "equipment-01-c.html",
+   "card_index": 3,
+   "symbol": "e04",
+   "name": "螺杆污泥泵",
+   "svg_sha256": "f87ef90bff141c88a6af3c4539fb8761529e54116defd3383925ad97eac11c63"
+  },
+  {
+   "page": "equipment-01-a.html",
+   "card_index": 4,
+   "symbol": "e05",
+   "name": "鼓风机",
+   "svg_sha256": "765e3749aec0e93398ed104f30d45fbab8f3246c4e0fb12dc418ef05a788ae4d"
+  },
+  {
+   "page": "equipment-01-b.html",
+   "card_index": 4,
+   "symbol": "e05",
+   "name": "鼓风机",
+   "svg_sha256": "5c89f65dd2d0c0f89ce8c7d301e7703cab543844c5410a88d5462a25153108d3"
+  },
+  {
+   "page": "equipment-01-c.html",
+   "card_index": 4,
+   "symbol": "e05",
+   "name": "鼓风机",
+   "svg_sha256": "0d66d55078b573383e7e8b3309f48e56c8c1f9c2787fbb3f64b46e18d2d19a08"
+  },
+  {
+   "page": "equipment-01-a.html",
+   "card_index": 5,
+   "symbol": "e06",
+   "name": "电动蝶阀",
+   "svg_sha256": "45b571f73a16ef40fbcf4c7c9a19c4ee61ac272cc77d1177093718845a8bb642"
+  },
+  {
+   "page": "equipment-01-b.html",
+   "card_index": 5,
+   "symbol": "e06",
+   "name": "电动蝶阀",
+   "svg_sha256": "ee2e83f1883c7a40eb6aac3bec715bdabde452d8b22df72256619f95ab13b6c1"
+  },
+  {
+   "page": "equipment-01-c.html",
+   "card_index": 5,
+   "symbol": "e06",
+   "name": "电动蝶阀",
+   "svg_sha256": "a0d961ee1ba8e57b583ffa2726af865c322f1f599df90dc647097f9395e64eae"
+  },
+  {
+   "page": "equipment-01-a.html",
+   "card_index": 6,
+   "symbol": "e07",
+   "name": "调节阀",
+   "svg_sha256": "03a2375ec40f4be65600e2ba727d4a9c4d3ca3c6171cd95b41c1a1b165cf80e3"
+  },
+  {
+   "page": "equipment-01-b.html",
+   "card_index": 6,
+   "symbol": "e07",
+   "name": "调节阀",
+   "svg_sha256": "d2e7fe37240c8d3edf00c0602c3ff57143ada9b03793892fa65819942db8a71e"
+  },
+  {
+   "page": "equipment-01-c.html",
+   "card_index": 6,
+   "symbol": "e07",
+   "name": "调节阀",
+   "svg_sha256": "1d586daa4b59297ea9499f5843f61efd4b5a00e7a42b685aa1f15df1b1f0b08a"
+  },
+  {
+   "page": "equipment-01-a.html",
+   "card_index": 7,
+   "symbol": "e08",
+   "name": "机械格栅除污机",
+   "svg_sha256": "4f83b78caf559dcfb7ee6bf292ad8232ed15ae04da345d356e8839314bcbe434"
+  },
+  {
+   "page": "equipment-01-b.html",
+   "card_index": 7,
+   "symbol": "e08",
+   "name": "机械格栅除污机",
+   "svg_sha256": "409e965696a02ff8307f45b5ff080505257effbb5f3287e7bfb72a9f1293d2f9"
+  },
+  {
+   "page": "equipment-01-c.html",
+   "card_index": 7,
+   "symbol": "e08",
+   "name": "机械格栅除污机",
+   "svg_sha256": "a11efc1b40f95c19a90cd1daa7feed005e3230f14b9e01ff3e7243d877fcf979"
+  },
+  {
+   "page": "equipment-02-a.html",
+   "card_index": 0,
+   "symbol": "e09",
+   "name": "压力介质过滤器",
+   "svg_sha256": "77201632eba51329f1e311cb00158ba58843bf77d14aafc8ee9411cb5c323df9"
+  },
+  {
+   "page": "equipment-02-b.html",
+   "card_index": 0,
+   "symbol": "e09",
+   "name": "压力介质过滤器",
+   "svg_sha256": "2b6e5f7de5b4fd5c000a6639fdf079767f7fd37561690d54ca3a0558622b4f10"
+  },
+  {
+   "page": "equipment-02-c.html",
+   "card_index": 0,
+   "symbol": "e09",
+   "name": "压力介质过滤器",
+   "svg_sha256": "641cec49dcb38a10e248a01cb8be6895564379fa549aee72a5a1bb028dea5833"
+  },
+  {
+   "page": "equipment-02-a.html",
+   "card_index": 1,
+   "symbol": "e10",
+   "name": "离子交换软化柱",
+   "svg_sha256": "3ec4d23b7da3e0d9fd1985eea9c7a527f056514533797bbc6aaf5907e4db496f"
+  },
+  {
+   "page": "equipment-02-b.html",
+   "card_index": 1,
+   "symbol": "e10",
+   "name": "离子交换软化柱",
+   "svg_sha256": "ff564dedfe0d3476f9fbe718f3fe60dce330df973ea9169452eaa982ad04b9f3"
+  },
+  {
+   "page": "equipment-02-c.html",
+   "card_index": 1,
+   "symbol": "e10",
+   "name": "离子交换软化柱",
+   "svg_sha256": "436185c06c592932a61d3e6b49ef298f9e0690273db2ac6f350c1295b9c347e5"
+  },
+  {
+   "page": "equipment-02-a.html",
+   "card_index": 2,
+   "symbol": "e11",
+   "name": "保安过滤器",
+   "svg_sha256": "4da8a3c93418fd698b5eb1680aa966e1cde8ac82f9d1ed550047dbd7008e4457"
+  },
+  {
+   "page": "equipment-02-b.html",
+   "card_index": 2,
+   "symbol": "e11",
+   "name": "保安过滤器",
+   "svg_sha256": "1f0594c375da106bfe43441364ea9fbc59bdce64fb54a2e15590493df5f80738"
+  },
+  {
+   "page": "equipment-02-c.html",
+   "card_index": 2,
+   "symbol": "e11",
+   "name": "保安过滤器",
+   "svg_sha256": "939a1319d56dc22fd711c8e639f9d22f4b1556b20f94e644e0f21a0fd344d080"
+  },
+  {
+   "page": "equipment-02-a.html",
+   "card_index": 3,
+   "symbol": "e12",
+   "name": "自动反洗过滤器",
+   "svg_sha256": "1da1e709a70b2c23725805806b822bf5e89f0e69b9913a445d2ba1973b2ea985"
+  },
+  {
+   "page": "equipment-02-b.html",
+   "card_index": 3,
+   "symbol": "e12",
+   "name": "自动反洗过滤器",
+   "svg_sha256": "533919b112be9a657de2c6cd016d4bc50681b23dbe4b66165cec46ca0682822c"
+  },
+  {
+   "page": "equipment-02-c.html",
+   "card_index": 3,
+   "symbol": "e12",
+   "name": "自动反洗过滤器",
+   "svg_sha256": "275091e187f93cb37eb45ee848740656237ba84cd5b68912631fb4481fc1d8ed"
+  },
+  {
+   "page": "equipment-02-a.html",
+   "card_index": 4,
+   "symbol": "e13",
+   "name": "超滤膜组",
+   "svg_sha256": "4166729493d65ea8f1ed78c06648d8a55aa6ead10fe66352d3c94c5b7a3b8a90"
+  },
+  {
+   "page": "equipment-02-b.html",
+   "card_index": 4,
+   "symbol": "e13",
+   "name": "超滤膜组",
+   "svg_sha256": "9bb18adfc7097b6940d02c4def788a5ee0316a813d52aaf0cdb776ace0d3c260"
+  },
+  {
+   "page": "equipment-02-c.html",
+   "card_index": 4,
+   "symbol": "e13",
+   "name": "超滤膜组",
+   "svg_sha256": "ad8a0d514fb46f9f2528bb4e3df510080e8c44fede60213fa9b5e14550362918"
+  },
+  {
+   "page": "equipment-02-a.html",
+   "card_index": 5,
+   "symbol": "e14",
+   "name": "RO压力膜架",
+   "svg_sha256": "661e1c791fc5ad6c9be5649f9b7837dc9817deacfca8ae952e28d73356a9ecda"
+  },
+  {
+   "page": "equipment-02-b.html",
+   "card_index": 5,
+   "symbol": "e14",
+   "name": "RO压力膜架",
+   "svg_sha256": "d0ffce843ceb9adf2f396d54fd4b1e25a7d49aac7e960929b7dc68382f6f3bfc"
+  },
+  {
+   "page": "equipment-02-c.html",
+   "card_index": 5,
+   "symbol": "e14",
+   "name": "RO压力膜架",
+   "svg_sha256": "94cb67151659507eb48f54adafcd5dad270b2a5eb58d40facd399aa55ac8b45a"
+  },
+  {
+   "page": "equipment-02-a.html",
+   "card_index": 6,
+   "symbol": "e15",
+   "name": "EDI模块",
+   "svg_sha256": "33907cbdc08dac335e220857492c12db49d01b242ae439295dcb303b650b0feb"
+  },
+  {
+   "page": "equipment-02-b.html",
+   "card_index": 6,
+   "symbol": "e15",
+   "name": "EDI模块",
+   "svg_sha256": "40e736febf7dd19be8107faefae3e9b3c9832e329f87d13ddf209ceeb92fe0b7"
+  },
+  {
+   "page": "equipment-02-c.html",
+   "card_index": 6,
+   "symbol": "e15",
+   "name": "EDI模块",
+   "svg_sha256": "acd0cd939330b616faa6fdfcc9556bec2bb34ff0f67476a5035e80be4afdae82"
+  },
+  {
+   "page": "equipment-02-a.html",
+   "card_index": 7,
+   "symbol": "e16",
+   "name": "浸没式MBR膜箱",
+   "svg_sha256": "6a5ca6bb0c5b17da5165abf9093a3c2e1383d0cea626fedff2ecb2679c19013d"
+  },
+  {
+   "page": "equipment-02-b.html",
+   "card_index": 7,
+   "symbol": "e16",
+   "name": "浸没式MBR膜箱",
+   "svg_sha256": "261004652a281728c35a22f8ade8dec4030496099dcfc6ca0ad10c768d3f89a4"
+  },
+  {
+   "page": "equipment-02-c.html",
+   "card_index": 7,
+   "symbol": "e16",
+   "name": "浸没式MBR膜箱",
+   "svg_sha256": "6e4b21d0a0f1e858b595f2a9cd81c20806a339324c918e550aae3ab579e71769"
+  },
+  {
+   "page": "equipment-03-a.html",
+   "card_index": 0,
+   "symbol": "e17",
+   "name": "常压储水罐",
+   "svg_sha256": "142471a15cfa7ded3036180afdd8cca239b7ad478b5754528da5a951f80f83af"
+  },
+  {
+   "page": "equipment-03-b.html",
+   "card_index": 0,
+   "symbol": "e17",
+   "name": "常压储水罐",
+   "svg_sha256": "1acad22c0de7a6a3acd174f6f7c797ba013bd99b6c2671c55bb57fd3dd912056"
+  },
+  {
+   "page": "equipment-03-c.html",
+   "card_index": 0,
+   "symbol": "e17",
+   "name": "常压储水罐",
+   "svg_sha256": "abae84c0d3fb047530c911ef4bba82d7623e4d0e2d4f16c58b4923fb0866daa4"
+  },
+  {
+   "page": "equipment-03-a.html",
+   "card_index": 1,
+   "symbol": "e18",
+   "name": "敞口调节池",
+   "svg_sha256": "32c68868342d178b12758d8646862af76897d607458b6b1689840a963c77a75e"
+  },
+  {
+   "page": "equipment-03-b.html",
+   "card_index": 1,
+   "symbol": "e18",
+   "name": "敞口调节池",
+   "svg_sha256": "8c9ac9e0f5852cd2a8f4d378e5292b9ed6b10583edd595090a32dc067ef8435e"
+  },
+  {
+   "page": "equipment-03-c.html",
+   "card_index": 1,
+   "symbol": "e18",
+   "name": "敞口调节池",
+   "svg_sha256": "09966c9601d4da367fe8585904c32b2134c77586c94d9cd807103e1d115e3147"
+  },
+  {
+   "page": "equipment-03-a.html",
+   "card_index": 2,
+   "symbol": "e19",
+   "name": "机械搅拌器",
+   "svg_sha256": "b7a92768f644a9aa5ff1f5d20f042c199ac470f55c3c6e27de8a153134fbb63e"
+  },
+  {
+   "page": "equipment-03-b.html",
+   "card_index": 2,
+   "symbol": "e19",
+   "name": "机械搅拌器",
+   "svg_sha256": "205a13e1e82073cc1834bf1731abd0e327a2d80bf16a3e3c171d6fd76f9fd859"
+  },
+  {
+   "page": "equipment-03-c.html",
+   "card_index": 2,
+   "symbol": "e19",
+   "name": "机械搅拌器",
+   "svg_sha256": "f13dc9754449c8fa0e30dfe05c34c9f7362805daa0706248d40e37a76bf7f3cb"
+  },
+  {
+   "page": "equipment-03-a.html",
+   "card_index": 3,
+   "symbol": "e20",
+   "name": "曝气池及曝气单元",
+   "svg_sha256": "35fe68321b872e54b67c76e7f3f8ad3ff26a3816ebf33b656f682a3b30292950"
+  },
+  {
+   "page": "equipment-03-b.html",
+   "card_index": 3,
+   "symbol": "e20",
+   "name": "曝气池及曝气单元",
+   "svg_sha256": "449c6fa1d483233a0983118a22d20c9dcd213f84450833ffe8d8212812efb32a"
+  },
+  {
+   "page": "equipment-03-c.html",
+   "card_index": 3,
+   "symbol": "e20",
+   "name": "曝气池及曝气单元",
+   "svg_sha256": "ee985e086f6829d957c087973b0ac4fb3e859e530e8c6222004e8682427acd17"
+  },
+  {
+   "page": "equipment-03-a.html",
+   "card_index": 4,
+   "symbol": "e21",
+   "name": "厌氧反应器",
+   "svg_sha256": "6b81e25dc2fdd1a2599af0eb2e1f7783f905e2bd035376031ba17c199ba5e009"
+  },
+  {
+   "page": "equipment-03-b.html",
+   "card_index": 4,
+   "symbol": "e21",
+   "name": "厌氧反应器",
+   "svg_sha256": "beeaafa21a1ad78cab6d63ac8ad29dd1aec5cb9ca1b547434dbc823d87f60d09"
+  },
+  {
+   "page": "equipment-03-c.html",
+   "card_index": 4,
+   "symbol": "e21",
+   "name": "厌氧反应器",
+   "svg_sha256": "c454ddc5e6e189cf73f41a24f9f98629db3a930f48e1283519f9488afea78e8b"
+  },
+  {
+   "page": "equipment-03-a.html",
+   "card_index": 5,
+   "symbol": "e22",
+   "name": "冷却塔",
+   "svg_sha256": "6fe9aa9e3f19962e9be2dedf97877c9ed7e419722abda0da7320c37e32a84aa5"
+  },
+  {
+   "page": "equipment-03-b.html",
+   "card_index": 5,
+   "symbol": "e22",
+   "name": "冷却塔",
+   "svg_sha256": "ce277f312cfbaf5c728e274b97b0ecf7470f054ac8064fa80a9cc2deae0a5fd6"
+  },
+  {
+   "page": "equipment-03-c.html",
+   "card_index": 5,
+   "symbol": "e22",
+   "name": "冷却塔",
+   "svg_sha256": "c6998efb889c10122c848dda154096a4449d62be48371527aaca16e4fdb082b2"
+  },
+  {
+   "page": "equipment-03-a.html",
+   "card_index": 6,
+   "symbol": "e23",
+   "name": "板式换热器",
+   "svg_sha256": "f2b2cbaa53d8c852d89d51a01b5280e91b7bc4a86ea8899533dfa695311dec58"
+  },
+  {
+   "page": "equipment-03-b.html",
+   "card_index": 6,
+   "symbol": "e23",
+   "name": "板式换热器",
+   "svg_sha256": "a155d6762d96b1819e247c2124164f433eddb40e193b18298876c331a4feb0ea"
+  },
+  {
+   "page": "equipment-03-c.html",
+   "card_index": 6,
+   "symbol": "e23",
+   "name": "板式换热器",
+   "svg_sha256": "5da9aa0bec8c0227cad331278f36c15ad11761eee9eea447ef396878e61910e1"
+  },
+  {
+   "page": "equipment-03-a.html",
+   "card_index": 7,
+   "symbol": "e24",
+   "name": "除氧器",
+   "svg_sha256": "a9464dc24845afe50ecbecc9a3232b0e6533780248b025201936249959c61173"
+  },
+  {
+   "page": "equipment-03-b.html",
+   "card_index": 7,
+   "symbol": "e24",
+   "name": "除氧器",
+   "svg_sha256": "fdb87fce6c4a2559696d2b37b1a61b6f7dd200d3d60a9cbec59afbf657f94e08"
+  },
+  {
+   "page": "equipment-03-c.html",
+   "card_index": 7,
+   "symbol": "e24",
+   "name": "除氧器",
+   "svg_sha256": "30a32f289c61617a1bcd2f39b9ddfcf9f8da001aa903a345b51f1bbc19e15784"
+  },
+  {
+   "page": "equipment-04-a.html",
+   "card_index": 0,
+   "symbol": "e25",
+   "name": "药剂搅拌箱",
+   "svg_sha256": "d6bb06f043d7bd240814de6e3b463c1741647916439dbf00fd357bba087f2daa"
+  },
+  {
+   "page": "equipment-04-b.html",
+   "card_index": 0,
+   "symbol": "e25",
+   "name": "药剂搅拌箱",
+   "svg_sha256": "5a810b23f597308fc12a9f75b27966d91f1d11408b1ce86ea2d6d77651b8bc02"
+  },
+  {
+   "page": "equipment-04-c.html",
+   "card_index": 0,
+   "symbol": "e25",
+   "name": "药剂搅拌箱",
+   "svg_sha256": "1cffab942b6acd36e504af203a2b0e7494c254fb184235e9943fc8bf7bd02c94"
+  },
+  {
+   "page": "equipment-04-a.html",
+   "card_index": 1,
+   "symbol": "e26",
+   "name": "干粉投加与溶药装置",
+   "svg_sha256": "6a5857bb6c2385b3d04b828beab52ca09461d98f72d9dff382719f7665f5365a"
+  },
+  {
+   "page": "equipment-04-b.html",
+   "card_index": 1,
+   "symbol": "e26",
+   "name": "干粉投加与溶药装置",
+   "svg_sha256": "463465ee7f6d97061c90514da6dac49c7178cd99ceeb474592c08f6ba3e33405"
+  },
+  {
+   "page": "equipment-04-c.html",
+   "card_index": 1,
+   "symbol": "e26",
+   "name": "干粉投加与溶药装置",
+   "svg_sha256": "16ffd151ac5b1d55976d8a2b879d8f1e3e4a33fc2feadf1fada11c18863f08ce"
+  },
+  {
+   "page": "equipment-04-a.html",
+   "card_index": 2,
+   "symbol": "e27",
+   "name": "隔膜计量泵",
+   "svg_sha256": "dcf68308d69de3d667e1fc04b939afb2b3d95d7c5edcd89497c6151f260ac18f"
+  },
+  {
+   "page": "equipment-04-b.html",
+   "card_index": 2,
+   "symbol": "e27",
+   "name": "隔膜计量泵",
+   "svg_sha256": "3d04ffe169e0af1ba5e68c999a3667f2f5439e46f048c6b9ab80cc6e4c2172c1"
+  },
+  {
+   "page": "equipment-04-c.html",
+   "card_index": 2,
+   "symbol": "e27",
+   "name": "隔膜计量泵",
+   "svg_sha256": "9ffb36ed9d49d19e530b817751971ee0d3dea38e61b0f048e9460632da4f69cf"
+  },
+  {
+   "page": "equipment-04-a.html",
+   "card_index": 3,
+   "symbol": "e28",
+   "name": "管道静态混合器",
+   "svg_sha256": "45f2d833b315d22a00dc2a0d04fb19c626140b5d08e94b3200f95feccb5a8418"
+  },
+  {
+   "page": "equipment-04-b.html",
+   "card_index": 3,
+   "symbol": "e28",
+   "name": "管道静态混合器",
+   "svg_sha256": "b27fe7a41a2db6d687f287feb5f0fe83640d55898d2814c2eae5c69d27d2c9a0"
+  },
+  {
+   "page": "equipment-04-c.html",
+   "card_index": 3,
+   "symbol": "e28",
+   "name": "管道静态混合器",
+   "svg_sha256": "a85ff6036e3641fd15df2c5a180f16f3409174e27ae1e5c8f2f4eaa581aa0f29"
+  },
+  {
+   "page": "equipment-04-a.html",
+   "card_index": 4,
+   "symbol": "e29",
+   "name": "次氯酸钠发生装置",
+   "svg_sha256": "8a5dbb009497a291c8bb2a1b7d3a945d049a1ae4e2e1d5e41fe8df85d4619064"
+  },
+  {
+   "page": "equipment-04-b.html",
+   "card_index": 4,
+   "symbol": "e29",
+   "name": "次氯酸钠发生装置",
+   "svg_sha256": "db956b8862405cab3b044472dc3eeddf60ae121e4c2f9dea90fff0c835780535"
+  },
+  {
+   "page": "equipment-04-c.html",
+   "card_index": 4,
+   "symbol": "e29",
+   "name": "次氯酸钠发生装置",
+   "svg_sha256": "6df455b82d4e5c0a1596da009e492019190300f4685fedf277757d05099127d9"
+  },
+  {
+   "page": "equipment-04-a.html",
+   "card_index": 5,
+   "symbol": "e30",
+   "name": "二氧化氯发生装置",
+   "svg_sha256": "5e060db16e242ca47858980ec0c85d398c59b41e6d739deddf26f62927e34e32"
+  },
+  {
+   "page": "equipment-04-b.html",
+   "card_index": 5,
+   "symbol": "e30",
+   "name": "二氧化氯发生装置",
+   "svg_sha256": "8a5485ea07e5d41461a25af547b610f1f09c7ce7ed22dec64a768787a6ee99d2"
+  },
+  {
+   "page": "equipment-04-c.html",
+   "card_index": 5,
+   "symbol": "e30",
+   "name": "二氧化氯发生装置",
+   "svg_sha256": "a8bf801ae8d246a2ac7505708b637ab4626283277fc276ed1cd31b2519a27611"
+  },
+  {
+   "page": "equipment-04-a.html",
+   "card_index": 6,
+   "symbol": "e31",
+   "name": "臭氧发生与接触装置",
+   "svg_sha256": "155cad0c57b11fa19a1b7763716ea6474c9ee60d4c1df67f8d94f845c7934e28"
+  },
+  {
+   "page": "equipment-04-b.html",
+   "card_index": 6,
+   "symbol": "e31",
+   "name": "臭氧发生与接触装置",
+   "svg_sha256": "977eadca7b8e49b7c52709e99389602d77183f3354a52d5e05ef69ffb7e2604d"
+  },
+  {
+   "page": "equipment-04-c.html",
+   "card_index": 6,
+   "symbol": "e31",
+   "name": "臭氧发生与接触装置",
+   "svg_sha256": "96d3a9f9f46b94779eff4be975a935a3a8c4cd9ccd9447575627b6b47ebbb14b"
+  },
+  {
+   "page": "equipment-04-a.html",
+   "card_index": 7,
+   "symbol": "e32",
+   "name": "紫外线消毒器",
+   "svg_sha256": "917ca5b86311c0d859b19050877077fec548b72789523df9a9ec91612d919735"
+  },
+  {
+   "page": "equipment-04-b.html",
+   "card_index": 7,
+   "symbol": "e32",
+   "name": "紫外线消毒器",
+   "svg_sha256": "44402b9f2ba39e621504b0c16ddfca92f8a63bfdd0a82790819f4eac3ae5fbf5"
+  },
+  {
+   "page": "equipment-04-c.html",
+   "card_index": 7,
+   "symbol": "e32",
+   "name": "紫外线消毒器",
+   "svg_sha256": "69be9a4f2a37b7030633637a2628995a044f6e59bfa16cf538aa82101c79f9bd"
+  },
+  {
+   "page": "equipment-05-a.html",
+   "card_index": 0,
+   "symbol": "e33",
+   "name": "斜管或斜板沉淀池",
+   "svg_sha256": "3ffe80506f2f42d5043d84588124ad79d81ffe3f7d58ef39b509892bbfb68b75"
+  },
+  {
+   "page": "equipment-05-b.html",
+   "card_index": 0,
+   "symbol": "e33",
+   "name": "斜管或斜板沉淀池",
+   "svg_sha256": "4a4ff71efb07be765083dbaf61cbee5b86bf1d85c5b92c598404dd585519bdd2"
+  },
+  {
+   "page": "equipment-05-c.html",
+   "card_index": 0,
+   "symbol": "e33",
+   "name": "斜管或斜板沉淀池",
+   "svg_sha256": "a3be741d020b9526632af9803569cb10bc2498fec8162259dd0ffba55c8296ed"
+  },
+  {
+   "page": "equipment-05-a.html",
+   "card_index": 1,
+   "symbol": "e34",
+   "name": "溶气气浮机",
+   "svg_sha256": "e7cea8b4a819cf23adfecdb22cef71cf053ccd80deea661d11ef1c7ca27e9056"
+  },
+  {
+   "page": "equipment-05-b.html",
+   "card_index": 1,
+   "symbol": "e34",
+   "name": "溶气气浮机",
+   "svg_sha256": "2bdff42e54b847f2b9e2abe816a9fe2845aa85c445c06d2a6ba89625d896f173"
+  },
+  {
+   "page": "equipment-05-c.html",
+   "card_index": 1,
+   "symbol": "e34",
+   "name": "溶气气浮机",
+   "svg_sha256": "ea47ad4f41583f2fdaa9e9cc8e4e648dc2e32156fb2751e72358f7d5f2f1e693"
+  },
+  {
+   "page": "equipment-05-a.html",
+   "card_index": 2,
+   "symbol": "e35",
+   "name": "辐流式二沉池",
+   "svg_sha256": "ec9fc4e1535a51de8e6c5d81279343a22d34d9a6d796a57db39e46f8e0cacee0"
+  },
+  {
+   "page": "equipment-05-b.html",
+   "card_index": 2,
+   "symbol": "e35",
+   "name": "辐流式二沉池",
+   "svg_sha256": "847524ff5ebe6e0898e089b60f3a5a673eeeb94ff14fa7757576a3e77ce0a62d"
+  },
+  {
+   "page": "equipment-05-c.html",
+   "card_index": 2,
+   "symbol": "e35",
+   "name": "辐流式二沉池",
+   "svg_sha256": "032808fb3f1117f75ff1268c43f9268bbe54704bd8606b5e007205525baf7f25"
+  },
+  {
+   "page": "equipment-05-a.html",
+   "card_index": 3,
+   "symbol": "e36",
+   "name": "污泥浓缩机",
+   "svg_sha256": "2f90d1271b5514459b03786607c2b9dac8f98474d24334a58114d343686643f3"
+  },
+  {
+   "page": "equipment-05-b.html",
+   "card_index": 3,
+   "symbol": "e36",
+   "name": "污泥浓缩机",
+   "svg_sha256": "328b6aab4552f61e2f9c506343d16590418a1ec6d882b892f4c712ad23f22564"
+  },
+  {
+   "page": "equipment-05-c.html",
+   "card_index": 3,
+   "symbol": "e36",
+   "name": "污泥浓缩机",
+   "svg_sha256": "51aa53b6663550406aaf730eaf919464fc05b9042313ea981d55afa81ad2b485"
+  },
+  {
+   "page": "equipment-05-a.html",
+   "card_index": 4,
+   "symbol": "e37",
+   "name": "带式压滤机",
+   "svg_sha256": "99bbf455199a0d3a727b5dde70ca906ca4af214eafc0af7f8b312defb2e3083f"
+  },
+  {
+   "page": "equipment-05-b.html",
+   "card_index": 4,
+   "symbol": "e37",
+   "name": "带式压滤机",
+   "svg_sha256": "f91b5894727d4e779fc02f6db8098b900964b8aa6cabb9848faf59ab900491be"
+  },
+  {
+   "page": "equipment-05-c.html",
+   "card_index": 4,
+   "symbol": "e37",
+   "name": "带式压滤机",
+   "svg_sha256": "0b35a63f0564a2c0fafd6adeb4ca72f906f4804c170549317921e5ed8645118c"
+  },
+  {
+   "page": "equipment-05-a.html",
+   "card_index": 5,
+   "symbol": "e38",
+   "name": "板框压滤机",
+   "svg_sha256": "63066b66541cc2f879bdaca3096c68194edc34ac199cc1235f467f960cb51544"
+  },
+  {
+   "page": "equipment-05-b.html",
+   "card_index": 5,
+   "symbol": "e38",
+   "name": "板框压滤机",
+   "svg_sha256": "450c21a7e85bca02fffefc1a10979158190ca11c78711ccf5c5fc70719c95566"
+  },
+  {
+   "page": "equipment-05-c.html",
+   "card_index": 5,
+   "symbol": "e38",
+   "name": "板框压滤机",
+   "svg_sha256": "3fef197adfcd8e0d29c79489b77988cbd1af0122f9014e72cb5df32937fb1bd3"
+  },
+  {
+   "page": "equipment-05-a.html",
+   "card_index": 6,
+   "symbol": "e39",
+   "name": "卧螺离心脱水机",
+   "svg_sha256": "acf3b8161ec0d4bbee9b45e135d3a1803b553ce3ba8f3a87b2b2f315612af29d"
+  },
+  {
+   "page": "equipment-05-b.html",
+   "card_index": 6,
+   "symbol": "e39",
+   "name": "卧螺离心脱水机",
+   "svg_sha256": "88770f3fc11f1c2cb99236f4249d2ce31916ae85b0c2c0b42c1f703be2267e68"
+  },
+  {
+   "page": "equipment-05-c.html",
+   "card_index": 6,
+   "symbol": "e39",
+   "name": "卧螺离心脱水机",
+   "svg_sha256": "88e0617a55d3356bd34ff82f434be04d56b97818fb7123a414d5be24b444949b"
+  },
+  {
+   "page": "equipment-05-a.html",
+   "card_index": 7,
+   "symbol": "e40",
+   "name": "MVR蒸发装置",
+   "svg_sha256": "cb73ed45873b778b86233c3bcc2d6547802a0175615190f59c07cfbcc0d1379d"
+  },
+  {
+   "page": "equipment-05-b.html",
+   "card_index": 7,
+   "symbol": "e40",
+   "name": "MVR蒸发装置",
+   "svg_sha256": "ce08d2cb039bb0e47fe9f1c089d3a6118ea3ad978f56ef7af62e97e96dc593d3"
+  },
+  {
+   "page": "equipment-05-c.html",
+   "card_index": 7,
+   "symbol": "e40",
+   "name": "MVR蒸发装置",
+   "svg_sha256": "15e1d4f9199f901d638d9591c015429a9aa9b4f13e28ebc9f66a4252cbc0ba84"
+  },
+  {
+   "page": "equipment-06-a.html",
+   "card_index": 0,
+   "symbol": "e41",
+   "name": "电磁流量计",
+   "svg_sha256": "4b8536cff5a0916cd27ffd6551f461dc99e07fec12ad4bdbbe01a51754224b41"
+  },
+  {
+   "page": "equipment-06-b.html",
+   "card_index": 0,
+   "symbol": "e41",
+   "name": "电磁流量计",
+   "svg_sha256": "9bb4840089499fdb98fc1ae2b6b9957af470bce01028c52d7c4dca710f3ecdb2"
+  },
+  {
+   "page": "equipment-06-c.html",
+   "card_index": 0,
+   "symbol": "e41",
+   "name": "电磁流量计",
+   "svg_sha256": "99a264c2a75fdf1a79dd4c07914ea0284d02229055203eb748b965d8bcd37b30"
+  },
+  {
+   "page": "equipment-06-a.html",
+   "card_index": 1,
+   "symbol": "e42",
+   "name": "压力仪表",
+   "svg_sha256": "71f601b342c6a8e85f0141ee0acf4f6add7b06db3d957205ec640af009ea4380"
+  },
+  {
+   "page": "equipment-06-b.html",
+   "card_index": 1,
+   "symbol": "e42",
+   "name": "压力仪表",
+   "svg_sha256": "195d7410d92beb861f6588d7902d5f97dd9e21a31faebe38878440a55f03dffd"
+  },
+  {
+   "page": "equipment-06-c.html",
+   "card_index": 1,
+   "symbol": "e42",
+   "name": "压力仪表",
+   "svg_sha256": "69931e337015751d4a695fdb0c5f58d4e743eb6f9c043b74dbdae0f80899f110"
+  },
+  {
+   "page": "equipment-06-a.html",
+   "card_index": 2,
+   "symbol": "e43",
+   "name": "连续液位仪表",
+   "svg_sha256": "67a5ab4340969b9ee91c7ac9fe2d08b8e8431fbb96e10c3ac4f9f7956ab6e278"
+  },
+  {
+   "page": "equipment-06-b.html",
+   "card_index": 2,
+   "symbol": "e43",
+   "name": "连续液位仪表",
+   "svg_sha256": "b01e1761475ebc9121ae79f800615e81eb46be9233c0dd078bfe65e3f7e2829a"
+  },
+  {
+   "page": "equipment-06-c.html",
+   "card_index": 2,
+   "symbol": "e43",
+   "name": "连续液位仪表",
+   "svg_sha256": "ae68d154cb609044fe312a9deda679c973ae083d6e5239be64584bd95f126d24"
+  },
+  {
+   "page": "equipment-06-a.html",
+   "card_index": 3,
+   "symbol": "e44",
+   "name": "pH/ORP电极仪表",
+   "svg_sha256": "f4190a843155b69dd13d7e5fe24fdf01ff94760b2ee1ff359daaa4446e9eda3e"
+  },
+  {
+   "page": "equipment-06-b.html",
+   "card_index": 3,
+   "symbol": "e44",
+   "name": "pH/ORP电极仪表",
+   "svg_sha256": "bc5fd867fdf7bf89fe76f15c0ac61c350a3aee40e4b40468533b970eb19da36f"
+  },
+  {
+   "page": "equipment-06-c.html",
+   "card_index": 3,
+   "symbol": "e44",
+   "name": "pH/ORP电极仪表",
+   "svg_sha256": "1279ae030025f0dbf904fed82b828845f5557ef7b53410f1bc1841010b44b357"
+  },
+  {
+   "page": "equipment-06-a.html",
+   "card_index": 4,
+   "symbol": "e45",
+   "name": "电导率/电阻率仪表",
+   "svg_sha256": "03bc5707f7ce6d7bfefa75118ec813dfc98ead9401bb15b3b105e2c06aeff6d9"
+  },
+  {
+   "page": "equipment-06-b.html",
+   "card_index": 4,
+   "symbol": "e45",
+   "name": "电导率/电阻率仪表",
+   "svg_sha256": "35ae6f0b310e5220f2bbca1a8ba64c2355c91c4f34f2befc9de445eb663a59cb"
+  },
+  {
+   "page": "equipment-06-c.html",
+   "card_index": 4,
+   "symbol": "e45",
+   "name": "电导率/电阻率仪表",
+   "svg_sha256": "8c4fc1be9eba62b59f69a60a58073161d1a6edd5a63b1829b0303747d5bc21c1"
+  },
+  {
+   "page": "equipment-06-a.html",
+   "card_index": 5,
+   "symbol": "e46",
+   "name": "浊度仪",
+   "svg_sha256": "e201d3b8832c6503b3cb18395a4035ca4eb9c46831a2ba8c89cef71e4514282a"
+  },
+  {
+   "page": "equipment-06-b.html",
+   "card_index": 5,
+   "symbol": "e46",
+   "name": "浊度仪",
+   "svg_sha256": "e3578909dd94cf2244e63bc715ba9cdfafeaf78efcea3a12aa29d08839e5036c"
+  },
+  {
+   "page": "equipment-06-c.html",
+   "card_index": 5,
+   "symbol": "e46",
+   "name": "浊度仪",
+   "svg_sha256": "5959e55494644c01ea9d64bd4d4182af33a60efbaba4bf1394f1efa21cedfe6d"
+  },
+  {
+   "page": "equipment-06-a.html",
+   "card_index": 6,
+   "symbol": "e47",
+   "name": "溶解氧仪",
+   "svg_sha256": "35b5516c45125e806362b91d74d5648fff10e0ad9733174960ffb7972fd23c82"
+  },
+  {
+   "page": "equipment-06-b.html",
+   "card_index": 6,
+   "symbol": "e47",
+   "name": "溶解氧仪",
+   "svg_sha256": "56efa9e8bda9a5d80f33811f255cb4805ccba5b04cb799ef6087c7d85d7251b9"
+  },
+  {
+   "page": "equipment-06-c.html",
+   "card_index": 6,
+   "symbol": "e47",
+   "name": "溶解氧仪",
+   "svg_sha256": "8ae3ee31b2261f8cdac9443c257253ead76bbb513bc64d3589e19f2d95ac0804"
+  },
+  {
+   "page": "equipment-06-a.html",
+   "card_index": 7,
+   "symbol": "e48",
+   "name": "在线水质分析柜",
+   "svg_sha256": "3c5351128472b8d3ab13e2eee4e4a6bbca9fe9b40c89674e87073181790d2a1e"
+  },
+  {
+   "page": "equipment-06-b.html",
+   "card_index": 7,
+   "symbol": "e48",
+   "name": "在线水质分析柜",
+   "svg_sha256": "527d2e11d7a8adb3d75d414ce40dbc17c7d6a890d2c31d5861f2525e842184f4"
+  },
+  {
+   "page": "equipment-06-c.html",
+   "card_index": 7,
+   "symbol": "e48",
+   "name": "在线水质分析柜",
+   "svg_sha256": "9dc2ab434d236158126f676e75fbfd95ab4773a90a08ce4121eeb39b5e9891f3"
+  },
+  {
+   "page": "equipment-07-a.html",
+   "card_index": 0,
+   "symbol": "e49",
+   "name": "叠螺脱水机",
+   "svg_sha256": "2ed273e7340f919e295021bdafe1deb4fd0a5291c2fcac7e08ffd8a5ccee6e3c"
+  },
+  {
+   "page": "equipment-07-b.html",
+   "card_index": 0,
+   "symbol": "e49",
+   "name": "叠螺脱水机",
+   "svg_sha256": "5d7c587a388cbedd42481b75e92fe919d6d1d76dc4ed2c47467250ac80ca5901"
+  },
+  {
+   "page": "equipment-07-c.html",
+   "card_index": 0,
+   "symbol": "e49",
+   "name": "叠螺脱水机",
+   "svg_sha256": "67d0a231454d8b3bd6e6c16983526fc736ead0d51adcf680bc5dbf4523535957"
+  },
+  {
+   "page": "equipment-07-a.html",
+   "card_index": 1,
+   "symbol": "e50",
+   "name": "污泥干化机",
+   "svg_sha256": "493083fc58b9ebd019839e1f13ffc500685eb62e70cfaf06fc7dd20ad8a7509e"
+  },
+  {
+   "page": "equipment-07-b.html",
+   "card_index": 1,
+   "symbol": "e50",
+   "name": "污泥干化机",
+   "svg_sha256": "4ba1545c483c5086a6213e8370b1013e6a0eac7e98503493bec9ec224433b63a"
+  },
+  {
+   "page": "equipment-07-c.html",
+   "card_index": 1,
+   "symbol": "e50",
+   "name": "污泥干化机",
+   "svg_sha256": "058ab2cd9b96b1d17ab2e3834c7ddedf764ccc871cab7a924ac1f139e6d30711"
+  },
+  {
+   "page": "equipment-07-a.html",
+   "card_index": 2,
+   "symbol": "e51",
+   "name": "螺旋输送机",
+   "svg_sha256": "69a7008b4aa440100048af4cba0b7ada239b2746fdae857a53fa994f9e674504"
+  },
+  {
+   "page": "equipment-07-b.html",
+   "card_index": 2,
+   "symbol": "e51",
+   "name": "螺旋输送机",
+   "svg_sha256": "cd2be2b7817ec56e3c358450f67fb3365f206169eeeb5cb926fd78334b150dc0"
+  },
+  {
+   "page": "equipment-07-c.html",
+   "card_index": 2,
+   "symbol": "e51",
+   "name": "螺旋输送机",
+   "svg_sha256": "a7c4949dfe1236f28da200271290c8cf961971ed8b1fe2444449c143113df210"
+  },
+  {
+   "page": "equipment-07-a.html",
+   "card_index": 3,
+   "symbol": "e52",
+   "name": "厌氧消化池",
+   "svg_sha256": "8edd8d4a7a71a66e11f8097750f0232718c83eb3c1df6c7f99a4c30b36390f77"
+  },
+  {
+   "page": "equipment-07-b.html",
+   "card_index": 3,
+   "symbol": "e52",
+   "name": "厌氧消化池",
+   "svg_sha256": "3769cea55d4eed23cd34f9b4f7db7b4f56da853e23515bbbc03d59f91e54dfb2"
+  },
+  {
+   "page": "equipment-07-c.html",
+   "card_index": 3,
+   "symbol": "e52",
+   "name": "厌氧消化池",
+   "svg_sha256": "a966e0089c88791e599b7b33149fab18d1301e73271f16f41c4e06d2cf6aed6e"
+  },
+  {
+   "page": "equipment-07-a.html",
+   "card_index": 4,
+   "symbol": "e53",
+   "name": "双膜储气柜",
+   "svg_sha256": "cb6d5d6eddc8d72cca490e51b7c845023d5038d4c1730fbe3f73c9cf98bce63b"
+  },
+  {
+   "page": "equipment-07-b.html",
+   "card_index": 4,
+   "symbol": "e53",
+   "name": "双膜储气柜",
+   "svg_sha256": "fd188092f00d92d87ae78e2723e8104acf95236e19199d7f2c55fe757d33371d"
+  },
+  {
+   "page": "equipment-07-c.html",
+   "card_index": 4,
+   "symbol": "e53",
+   "name": "双膜储气柜",
+   "svg_sha256": "69a97a787b0f0e10639a47bf4f0aba68ce1656598f82a7173ec27eb0c8689420"
+  },
+  {
+   "page": "equipment-07-a.html",
+   "card_index": 5,
+   "symbol": "e54",
+   "name": "沼气火炬",
+   "svg_sha256": "87662d31320258b209b50813b844f7fdc87800dfb978cb49b5f6198ac74f712c"
+  },
+  {
+   "page": "equipment-07-b.html",
+   "card_index": 5,
+   "symbol": "e54",
+   "name": "沼气火炬",
+   "svg_sha256": "f21e121b4b95d1e5be587ba21960e6b740270d965610c66a926c4134e7a9d630"
+  },
+  {
+   "page": "equipment-07-c.html",
+   "card_index": 5,
+   "symbol": "e54",
+   "name": "沼气火炬",
+   "svg_sha256": "96150a658da0c668585d8a9f3738f7dc751fdd24cc6e5d43d5ab7580aa8785fe"
+  },
+  {
+   "page": "equipment-07-a.html",
+   "card_index": 6,
+   "symbol": "e55",
+   "name": "结晶器",
+   "svg_sha256": "7884d494dd75c38f97e50976a36904f69c94f15733d5039deb50534d4e76b38d"
+  },
+  {
+   "page": "equipment-07-b.html",
+   "card_index": 6,
+   "symbol": "e55",
+   "name": "结晶器",
+   "svg_sha256": "fbab06e9e0dd26709c266f74f985606611f663594007d7c4e323fd74ff92ab20"
+  },
+  {
+   "page": "equipment-07-c.html",
+   "card_index": 6,
+   "symbol": "e55",
+   "name": "结晶器",
+   "svg_sha256": "642b767f300cc8a07d609ecd9776e862262e2e9323e4f6e089eda2f83b149268"
+  },
+  {
+   "page": "equipment-07-a.html",
+   "card_index": 7,
+   "symbol": "e56",
+   "name": "盐浆离心机",
+   "svg_sha256": "94a1299cb815e249f640c0eb10a975e4c571986d7cdf171e81426621f1d827fe"
+  },
+  {
+   "page": "equipment-07-b.html",
+   "card_index": 7,
+   "symbol": "e56",
+   "name": "盐浆离心机",
+   "svg_sha256": "28603db4fb9c03f2a49eedf22f5fb407595728d75c013292331551a4cb051770"
+  },
+  {
+   "page": "equipment-07-c.html",
+   "card_index": 7,
+   "symbol": "e56",
+   "name": "盐浆离心机",
+   "svg_sha256": "07f7aebc9f811b64f9cf4f6a1179a4bff5ffcc8e0f339c7f19dbb4aa6384157c"
+  },
+  {
+   "page": "equipment-08-a.html",
+   "card_index": 0,
+   "symbol": "e57",
+   "name": "纳滤膜架",
+   "svg_sha256": "8cbd0fa52a7f52228d6ae126b19d0c3704a5bd684b2828d4e0706700f9b97c3b"
+  },
+  {
+   "page": "equipment-08-b.html",
+   "card_index": 0,
+   "symbol": "e57",
+   "name": "纳滤膜架",
+   "svg_sha256": "824f16fd29b0ccdd97a957b36b083886afb780908860f42b7e7cb48f79ef77eb"
+  },
+  {
+   "page": "equipment-08-c.html",
+   "card_index": 0,
+   "symbol": "e57",
+   "name": "纳滤膜架",
+   "svg_sha256": "b0dbee3ceedd96abde2c4116b56a05277c05342ed42092fbc1334f61222e020e"
+  },
+  {
+   "page": "equipment-08-a.html",
+   "card_index": 1,
+   "symbol": "e58",
+   "name": "EDR电渗析膜堆",
+   "svg_sha256": "56392888c755ee463940c9635f68bfff313f35515b5a7201eb204541038bd05e"
+  },
+  {
+   "page": "equipment-08-b.html",
+   "card_index": 1,
+   "symbol": "e58",
+   "name": "EDR电渗析膜堆",
+   "svg_sha256": "01945e7a502f4094889e6984afa153159e15bd5b59fbf3f2b383fae89ac715fd"
+  },
+  {
+   "page": "equipment-08-c.html",
+   "card_index": 1,
+   "symbol": "e58",
+   "name": "EDR电渗析膜堆",
+   "svg_sha256": "6062193bed52f43ce60b38616d6ed728879542fd7aaba64923156fd11f2a553c"
+  },
+  {
+   "page": "equipment-08-a.html",
+   "card_index": 2,
+   "symbol": "e59",
+   "name": "MED多效蒸馏装置",
+   "svg_sha256": "2036d09d4188b48313faf6108e169234c9375db2efd05ecee255a05d6f3ac7b7"
+  },
+  {
+   "page": "equipment-08-b.html",
+   "card_index": 2,
+   "symbol": "e59",
+   "name": "MED多效蒸馏装置",
+   "svg_sha256": "c7abd4e9f2be9e64bcabaf40c19c98af95b32b095b3828dd2ac4e536cb6eb97e"
+  },
+  {
+   "page": "equipment-08-c.html",
+   "card_index": 2,
+   "symbol": "e59",
+   "name": "MED多效蒸馏装置",
+   "svg_sha256": "3481a53612c1d1cdec588bcf556c490a7b8e400ad3d369c57b2d895bb64e6f2e"
+  },
+  {
+   "page": "equipment-08-a.html",
+   "card_index": 3,
+   "symbol": "e60",
+   "name": "膜反洗装置",
+   "svg_sha256": "aded500a1c27af424a44c9b51d21ac6d07807245a0af4cd80348364b92c7856b"
+  },
+  {
+   "page": "equipment-08-b.html",
+   "card_index": 3,
+   "symbol": "e60",
+   "name": "膜反洗装置",
+   "svg_sha256": "feb8340f3d1b6c1094c444cf960668cf0cd97374394345a94df2163641e2593f"
+  },
+  {
+   "page": "equipment-08-c.html",
+   "card_index": 3,
+   "symbol": "e60",
+   "name": "膜反洗装置",
+   "svg_sha256": "0d862ebf6df53847eb8c7c2fc966a2878a8e64671e5e06750ed28ca8dc4e43fc"
+  },
+  {
+   "page": "equipment-08-a.html",
+   "card_index": 4,
+   "symbol": "e61",
+   "name": "CIP清洗装置",
+   "svg_sha256": "5b382820c7076797479402c6e4a2b4c0c62300482cccbe05e28ad63e14170d14"
+  },
+  {
+   "page": "equipment-08-b.html",
+   "card_index": 4,
+   "symbol": "e61",
+   "name": "CIP清洗装置",
+   "svg_sha256": "7d7496a73eda78e15e928badd9e8de0b7569c9860479add30e7c5479eaf51e1a"
+  },
+  {
+   "page": "equipment-08-c.html",
+   "card_index": 4,
+   "symbol": "e61",
+   "name": "CIP清洗装置",
+   "svg_sha256": "d4516bb0b958928568fe837c1a0d39e4045cc127c2a9168613ae101ecfc987e0"
+  },
+  {
+   "page": "equipment-08-a.html",
+   "card_index": 5,
+   "symbol": "e62",
+   "name": "SWRO能量回收器",
+   "svg_sha256": "27e9d3476a39e7117876d53178679307592458a644147c7c1892f8b74276b295"
+  },
+  {
+   "page": "equipment-08-b.html",
+   "card_index": 5,
+   "symbol": "e62",
+   "name": "SWRO能量回收器",
+   "svg_sha256": "bc5e3658ce37526b362f8b987609e285c91a011916fefe4ac4199747dd12b5f4"
+  },
+  {
+   "page": "equipment-08-c.html",
+   "card_index": 5,
+   "symbol": "e62",
+   "name": "SWRO能量回收器",
+   "svg_sha256": "dc59f32c670ac31655be37f4c9c5494d9c3b57cc84a2d795269edf2c9d0960c2"
+  },
+  {
+   "page": "equipment-08-a.html",
+   "card_index": 6,
+   "symbol": "e63",
+   "name": "SBR滗水器",
+   "svg_sha256": "f174a3725f88244e7ba1e5d2a8391def33ec75eca564051744f93d2eca420e9f"
+  },
+  {
+   "page": "equipment-08-b.html",
+   "card_index": 6,
+   "symbol": "e63",
+   "name": "SBR滗水器",
+   "svg_sha256": "c233fa2c085ca5ecb98772a09a83a995f7784a3428fb255ab41b9411395a9aa0"
+  },
+  {
+   "page": "equipment-08-c.html",
+   "card_index": 6,
+   "symbol": "e63",
+   "name": "SBR滗水器",
+   "svg_sha256": "de5e3f87f8804f00f38df58cd9746b8d1ab2a4d188d0f2257c172daac09fdcc2"
+  },
+  {
+   "page": "equipment-08-a.html",
+   "card_index": 7,
+   "symbol": "e64",
+   "name": "MBBR载体与拦截筛",
+   "svg_sha256": "9c3fd1246a3b8561190e838832b39aedb901cd76097ced47244ad2d37512366e"
+  },
+  {
+   "page": "equipment-08-b.html",
+   "card_index": 7,
+   "symbol": "e64",
+   "name": "MBBR载体与拦截筛",
+   "svg_sha256": "4a79acd2b6322adfee239cc7dcf13a67881375ad3689e3d069f51ca85d0251ea"
+  },
+  {
+   "page": "equipment-08-c.html",
+   "card_index": 7,
+   "symbol": "e64",
+   "name": "MBBR载体与拦截筛",
+   "svg_sha256": "bd9a552a7339dbbf5c48a7d543ec9da13d985e241535a3d98d64a462a0bebb44"
+  }
+ ],
+ "themes": {
+  "A": {
+   "--bg": "#081a2c",
+   "--panel": "#10273b",
+   "--panel2": "#142e43",
+   "--edge": "#2e485b",
+   "--ink": "#edf7fc",
+   "--muted": "#acc1d1",
+   "--accent": "#67d9ed",
+   "--accent-wash": "#164357",
+   "--steel-a": "#365c72",
+   "--steel-b": "#9bbac9",
+   "--steel-c": "#2f5169",
+   "--equip-stroke": "#b4cdd9",
+   "--water": "#3cabc5",
+   "--waste": "#d3ab78",
+   "--alert": "#ffaca3",
+   "--good": "#a7d1c6"
+  },
+  "B": {
+   "--bg": "#edf3f1",
+   "--panel": "#fff",
+   "--panel2": "#f4f8f6",
+   "--edge": "#c7d9d4",
+   "--ink": "#213f45",
+   "--muted": "#566e72",
+   "--accent": "#087c70",
+   "--accent-wash": "#dceee8",
+   "--steel-a": "#9db3b3",
+   "--steel-b": "#f6fbfb",
+   "--steel-c": "#9bb3b1",
+   "--equip-stroke": "#537879",
+   "--water": "#69b6a7",
+   "--waste": "#88632e",
+   "--alert": "#aa4038",
+   "--good": "#176f5e"
+  },
+  "C": {
+   "--bg": "#1a2025",
+   "--panel": "#252d34",
+   "--panel2": "#2b333a",
+   "--edge": "#45505a",
+   "--ink": "#f1f3f4",
+   "--muted": "#bbc5ce",
+   "--accent": "#efbb70",
+   "--accent-wash": "#493b2b",
+   "--steel-a": "#536573",
+   "--steel-b": "#bac7ce",
+   "--steel-c": "#465965",
+   "--equip-stroke": "#c6cfd5",
+   "--water": "#79aebb",
+   "--waste": "#d3b18a",
+   "--alert": "#ffada3",
+   "--good": "#b4d6bd"
+  }
+ },
+ "fallback_normalisation": {
+  "theme": "A",
+  "symbols_touched": 32,
+  "detail": "bare-page-variant symbols shipped var(--x) with no fallback; every symbol is normalised to var(--x,#A-value) so it renders standalone",
+  "sample": [
+   {
+    "id": "e01",
+    "edits": 16,
+    "sample": [
+     "--steel-a",
+     "#3a596b",
+     "#365c72"
+    ]
+   },
+   {
+    "id": "e02",
+    "edits": 13,
+    "sample": [
+     "--steel-a",
+     "#3a596b",
+     "#365c72"
+    ]
+   },
+   {
+    "id": "e03",
+    "edits": 14,
+    "sample": [
+     "--steel-a",
+     "#3a596b",
+     "#365c72"
+    ]
+   },
+   {
+    "id": "e04",
+    "edits": 15,
+    "sample": [
+     "--steel-a",
+     "#3a596b",
+     "#365c72"
+    ]
+   },
+   {
+    "id": "e05",
+    "edits": 17,
+    "sample": [
+     "--steel-a",
+     "#3a596b",
+     "#365c72"
+    ]
+   },
+   {
+    "id": "e06",
+    "edits": 18,
+    "sample": [
+     "--steel-a",
+     "#3a596b",
+     "#365c72"
+    ]
+   }
+  ]
+ }
+}

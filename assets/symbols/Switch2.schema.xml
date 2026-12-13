@@ -1,0 +1,38 @@
+<hwsymbol id="Switch2"><group text="设置" text-zh-cn="设置" text-zh-tw="設置" text-en="Setting"><property name="BackColor1" text="填充颜色1" type="color" default="#ABC327" scriptid="BackColor1Change" onchange="BackColor1Change()" text-zh-cn="填充颜色1" text-zh-tw="填充顏色1" text-en="Fill color 1" /><property name="BackColor2" text="填充颜色2" type="color" default="#E5E5E5" scriptid="BackColor2Change" onchange="BackColor2Change()" text-zh-cn="填充颜色2" text-zh-tw="填充顏色2" text-en="Fill color 2" /><property name="BackColor3" text="填充颜色3" type="color" default="#999999" scriptid="BackColor3Change" onchange="BackColor3Change()" text-zh-cn="填充颜色3" text-zh-tw="填充顏色3" text-en="Fill color 3" /><property name="BackColor4" text="填充颜色4" type="color" default="#4C4C4C" scriptid="BackColor4Change" onchange="BackColor4Change()" text-zh-cn="填充颜色4" text-zh-tw="填充顏色4" text-en="Fill color 4" /><property name="BackColor5" text="填充颜色5" type="color" default="#7F7F7F" scriptid="BackColor5Change" onchange="BackColor5Change()" text-zh-cn="填充颜色5" text-zh-tw="填充顏色5" text-en="Fill color 5" /></group><scripts><script id="BackColor1Change"><![CDATA[
+						function BackColor1Change(){
+							var value = CurrentElement.GetSymbolAttr("BackColor1");
+							CurrentElement.SelectByLocalId("symcolor1").SetAttr("stroke",value);
+							CurrentElement.SelectByLocalId("symcolor1").SetAttr("fill",value);
+							CurrentElement.SelectByLocalId("symcolor2").SetAttr("stroke",value);
+							CurrentElement.SelectByLocalId("symcolor3").SetAttr("stroke",value);
+							CurrentElement.SelectByLocalId("symcolor3").SetAttr("fill",value);
+							CurrentElement.SelectByLocalId("symcolor6").SetAttr("stroke",value);
+							CurrentElement.SelectByLocalId("symcolor7").SetAttr("stroke",value);
+							CurrentElement.SelectByLocalId("symcolor11").SetAttr("stroke",value);
+						}
+					]]></script><script id="BackColor2Change"><![CDATA[
+						function BackColor2Change(){
+							var value = CurrentElement.GetSymbolAttr("BackColor2");
+							CurrentElement.SelectByLocalId("symcolor2").SetAttr("fill",value);
+							CurrentElement.SelectByLocalId("symcolor11").SetAttr("fill",value);
+						}
+					]]></script><script id="BackColor3Change"><![CDATA[
+						function BackColor3Change(){
+							var value = CurrentElement.GetSymbolAttr("BackColor3");
+							CurrentElement.SelectByLocalId("symcolor4").SetAttr("stroke",value);
+							CurrentElement.SelectByLocalId("symcolor5").SetAttr("stroke",value);
+							CurrentElement.SelectByLocalId("symcolor8").SetAttr("stroke",value);
+							CurrentElement.SelectByLocalId("symcolor9").SetAttr("stroke",value);
+							
+						}
+					]]></script><script id="BackColor4Change"><![CDATA[
+						function BackColor4Change(){
+							var value = CurrentElement.GetSymbolAttr("BackColor4");
+							CurrentElement.SelectByLocalId("symcolor10").SetAttr("fill",value);
+						}
+					]]></script><script id="BackColor5Change"><![CDATA[
+						function BackColor5Change(){
+							var value = CurrentElement.GetSymbolAttr("BackColor5");
+							CurrentElement.SelectByLocalId("symcolor10").SetAttr("stroke",value);
+						}
+					]]></script></scripts></hwsymbol>

@@ -1,0 +1,11 @@
+<hwsymbol id="HWLight8"><group text="颜色" text-zh-cn="颜色" text-zh-tw="顏色" text-en="Color"><property name="HWStateColor" text="状态颜色" type="color" default="#006000" scriptid="HWStateColorChange" onchange="HWStateColorChange()" text-zh-cn="状态颜色" text-zh-tw="狀態顏色" text-en="The color of state" /><property name="HWBorderColor" text="边框颜色" type="color" default="#DDDDDD" scriptid="HWBorderColorChange" onchange="HWBorderColorChange()" text-zh-cn="边框颜色" text-zh-tw="邊框顏色" text-en="Border color" /></group><scripts><script id="HWStateColorChange"><![CDATA[
+						function HWStateColorChange(){
+							var value = CurrentElement.GetSymbolAttr("HWStateColor");
+							CurrentElement.SelectByLocalId("One1").SetAttr("stop-color",value);
+						}
+					]]></script><script id="HWBorderColorChange"><![CDATA[
+						function HWBorderColorChange(){
+							var value = CurrentElement.GetSymbolAttr("HWBorderColor");
+							CurrentElement.SelectByLocalId("HWLightType1").SetAttr("fill",value);
+						}
+					]]></script></scripts></hwsymbol>

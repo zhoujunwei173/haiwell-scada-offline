@@ -1,0 +1,49 @@
+<hwsymbol id="HWNewSwitch2"><group text="设置" text-zh-cn="设置" text-zh-tw="設置" text-en="Setting"><property name="HWBorderWidth" text="边框宽度" type="num" Minimum="0" default="2" scriptid="HWBorderChange" onchange="HWBorderChange()" text-zh-cn="边框宽度" text-zh-tw="邊框寬度" text-en="BoardWidth" /></group><group ColCount="1" text="颜色" text-zh-cn="颜色" text-zh-tw="顏色" text-en="Color"><property name="HWStateColor" text="状态颜色" type="color" default="#750000" scriptid="HWStateColorChange" onchange="HWStateColorChange()" text-zh-cn="状态颜色" text-zh-tw="狀態顏色" text-en="The color of state" /><property name="HWBackColor1" text="填充颜色1" type="color" default="#DDDDDD" scriptid="HWBackColor1Change" onchange="HWBackColor1Change()" text-zh-cn="填充颜色1" text-zh-tw="填充顏色1" text-en="Fill color1" /><property name="HWBackColor2" text="填充颜色2" type="color" default="#666666" scriptid="HWBackColor2Change" onchange="HWBackColor2Change()" text-zh-cn="填充颜色2" text-zh-tw="填充顏色2" text-en="Fill color2" /><property name="HWStrokeColor" text="线条颜色" type="color" default="#000000" scriptid="HWStrokeColorChange" onchange="HWStrokeColorChange()" text-zh-cn="线条颜色" text-zh-tw="線條顏色" text-en="Stroke color" /></group><scripts><script id="HWStateColorChange"><![CDATA[
+						function HWStateColorChange(){
+							var value = CurrentElement.GetSymbolAttr("HWStateColor");
+							CurrentElement.SelectByLocalId("HWNewSwitch2Change1").SetAttr("fill",value);
+							CurrentElement.SelectByLocalId("HWNewSwitch2Change3").SetAttr("fill",value);
+						}
+					]]></script><script id="HWBackColor1Change"><![CDATA[
+						function HWBackColor1Change(){
+							var value = CurrentElement.GetSymbolAttr("HWBackColor1");
+							CurrentElement.SelectByLocalId("HWNewSwitch2Change4").SetAttr("fill",value);
+						}
+					]]></script><script id="HWBackColor2Change"><![CDATA[
+						function HWBackColor2Change(){
+							var value = CurrentElement.GetSymbolAttr("HWBackColor2");
+							for(var i = 1; i < 5; i++)
+							{
+								CurrentElement.SelectByLocalId("Type" + i).SetAttr("stop-color",value);
+							}
+						}
+					]]></script><script id="HWStrokeColorChange"><![CDATA[
+						function HWStrokeColorChange(){
+							var value = CurrentElement.GetSymbolAttr("HWStrokeColor");
+							CurrentElement.SelectByLocalId("HWNewSwitch2Change1").SetAttr("stroke",value);
+							CurrentElement.SelectByLocalId("HWNewSwitch2Change5").SetAttr("stroke",value);
+						}
+					]]></script><script id="HWBorderChange"><![CDATA[
+						function HWBorderChange(){
+								
+							var boardWidth = parseFloat(CurrentElement.GetSymbolAttr("HWBorderWidth"));
+								
+							var OldBoardWidth = CurrentElement.SelectByLocalId("HWBorder");
+							var NewBoardWidth = CurrentElement.CreateElement("g",{"localid":"HWBorder"});
+							var a = parseFloat(140 + boardWidth);
+							var b = parseFloat(40 - boardWidth);
+							var c = parseFloat(20 - boardWidth);
+							var d = parseFloat(160 + boardWidth);
+							{
+								var p = new String();
+								p = "M " + a + " " + b + " L " + c + " " + b + " L " + c + " " + d + " L " + "20 " + "160" + " L " + "20 " + "40" + " L " + "140 " + "40" + " L " + a + " " + b; 
+								var attr = {"d":p,"stroke":"none","fill":"#FFFFFF"};
+								NewBoardWidth.AddChild("path",attr);
+									
+								p = "M " + a + " " + b + " L " + a + " " + d + " L " + c + " " + d + " L " + "20 " + "160" + " L " + "140 " + "160" + " L " + "140 " + "40" + " L " + a + " " + b;
+								var attr = {"d":p,"stroke":"none","fill":"#666666"};
+								NewBoardWidth.AddChild("path",attr);
+							}
+							OldBoardWidth.ReplaceElement(NewBoardWidth);
+						}
+					]]></script></scripts></hwsymbol>
